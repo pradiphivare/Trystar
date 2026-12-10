@@ -1,0 +1,93 @@
+SITEBOSS LIVE DASHBOARD PANEL RULES
+==================================
+
+All values are queried from the configured PostgreSQL datasource. The current
+All / group / site selection scopes site health and alarms. Multi-site
+aggregates are loaded for All or group selections; sensor discovery, readings,
+and per-sensor trends are loaded only for a single-site selection. The Grafana
+time range scopes sensor snapshots and time series.
+
+Summary panels
+-------------
+
+- Sites in selection: number of active Sites rows in scope.
+- Online: latest telemetry within 30 minutes and no active connectivity alarm.
+- Offline: an AlarmListVw2 row for sensorcode 99 with severity > 1.
+- Stale data: latest Sensors timestamp is older than 30 minutes.
+- No readings: no Sensors row exists for the site.
+- Active alarms: AlarmListVw2 rows with severity > 1.
+
+Alarm severity
+--------------
+
+The reference dashboards define severity codes as 0 = Info, 1 = Normal,
+2 = Warning, 3 = Minor, 4 = Major, and 5 = Critical. Counts use the
+reference's AlarmListVw2 active-alarm view and include Info and severities
+2-5, with reference colors: blue, purple, yellow, orange, and red respectively.
+The Active alarms KPI counts severities greater than 1.
+
+Multi-site panels
+-----------------
+
+All / group selections use a curated set of real-data panels from
+multi-site.json: total and average fuel level, sites currently running on
+generator, total power draw, average power factor, total fuel and power trends,
+and the lowest recent fuel levels by site. They use the reference sensor codes
+145 (fuel), 101 (DG frequency), 137 (active power), and 129 (power factor).
+Fuel and power trends sum per-site bucket averages; power is converted from W
+to kW. Current fuel, generator, and power readings are bounded to 20 minutes;
+power factor uses the reference's 3-hour window and 0-1 range. Only these
+group-level queries run for a group selection; the full discovered sensor
+catalog and its per-sensor trends are not queried or rendered.
+
+Site sensor panels
+------------------
+
+For a single site, sensor definitions are discovered from SensorNames for that
+site, plus sensor codes observed in Sensors during the previous 24 hours.
+Only codes present in the sensor catalog get generated panels. All matching
+panels are shown, and sensor queries are batched in groups of at most 32 codes.
+
+Panel definitions are selected by numeric sensor code from
+`src/config/sensorRules.json`, which contains all 273 actual codes listed in
+the workbook export. `panel-definitions.ts` converts those rules into the app's
+Gauge, Stat, Status, Time Series, and Timeline definitions. Codes outside the
+catalog are not rendered as individual sensor panels. PostgreSQL still
+provides the live readings; the catalog controls panel presentation and
+metadata, not the query source.
+
+Catalog visualization rules:
+- Fuel-level measurements, including codes 145 and 151, use numeric time
+  series and show the latest selected-range reading. Code 145's catalog unit
+  varies between Gallons and Liters; the selected site's SensorNames unit is
+  preferred and the catalog conflict is flagged.
+- Contact-closure and relay sensors use timelines. Only observed values with
+  consistent labels get state mappings; unresolved labels stay unmapped and
+  receive a catalog-review flag.
+- System and explicit disconnect/change indicators without a measurement unit
+  use Status panels. Run Hours uses Stat. Percentage sensors use a 0–100 gauge.
+- Catalog rules include no alarm thresholds or equipment-specific ranges
+  without approved specifications.
+
+Catalog conflicts are distinct from live metadata conflicts. Catalog-review
+badges identify source fields that differ across sites but do not suppress a
+valid single-site reading. Live selection-specific conflicts continue to be
+flagged by the query layer. Missing metadata is displayed with a fallback
+sensor-code label and a warning.
+
+Map and selector
+----------------
+
+The coordinate map uses Sites.latitude and Sites.longitude. Sites without valid
+coordinates remain in the selector and health table and are not plotted.
+Selecting a map marker or health-table row selects the same site in the tree.
+Map colors represent online, offline, stale, and no-reading states.
+
+Refresh and data behavior
+-------------------------
+
+The page uses Grafana's native TimeRangePicker and RefreshPicker. Current
+site-health, alarm, and multi-site snapshots update on auto-refresh. Site sensor
+discovery is cached for 30 seconds; site trends and multi-site trends are
+cached for 30 seconds. Manual refresh bypasses trend caches. Query errors are
+surfaced in the page; no generated or sample readings are used.

@@ -1,0 +1,6083 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "id": "sensor-83",
+      "match": {
+        "sensorCode": "83",
+        "sensorName": "Firmware Update"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Firmware Update",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-84",
+      "match": {
+        "sensorCode": "84",
+        "sensorName": "Site Security Zone 1"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Site Security Zone 1",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-85",
+      "match": {
+        "sensorCode": "85",
+        "sensorName": "Site Security Zone 2"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Site Security Zone 2",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-86",
+      "match": {
+        "sensorCode": "86",
+        "sensorName": "Site Security Zone 3"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Site Security Zone 3",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-87",
+      "match": {
+        "sensorCode": "87",
+        "sensorName": "Site Security Zone 4"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Site Security Zone 4",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-88",
+      "match": {
+        "sensorCode": "88",
+        "sensorName": "Site Security"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Site Security",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-89",
+      "match": {
+        "sensorCode": "89",
+        "sensorName": "Maintenance Mode"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Maintenance Mode",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-90",
+      "match": {
+        "sensorCode": "90",
+        "sensorName": "Access Control - Reader 1"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Access Control - Reader 1",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-91",
+      "match": {
+        "sensorCode": "91",
+        "sensorName": "Access Control - Reader 2"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Access Control - Reader 2",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-92",
+      "match": {
+        "sensorCode": "92",
+        "sensorName": "Access Control - Reader 3"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Access Control - Reader 3",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-93",
+      "match": {
+        "sensorCode": "93",
+        "sensorName": "Duplicate Sensor ID"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Duplicate Sensor ID",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": null,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-94",
+      "match": {
+        "sensorCode": "94",
+        "sensorName": "Duplicate Sensor Name"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Duplicate Sensor Name",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": null,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-95",
+      "match": {
+        "sensorCode": "95",
+        "sensorName": "Firmware Version Too Low"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Firmware Version Too Low",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": null,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-96",
+      "match": {
+        "sensorCode": "96",
+        "sensorName": "Auth Failure"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Auth Failure",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": null,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-97",
+      "match": {
+        "sensorCode": "97",
+        "sensorName": "Status"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Status",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": null,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-98",
+      "match": {
+        "sensorCode": "98",
+        "sensorName": "Access Control"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Access Control",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": null,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-99",
+      "match": {
+        "sensorCode": "99",
+        "sensorName": "Site Heartbeat"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Site Heartbeat",
+        "group": "System",
+        "sensorType": null,
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": null,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-100",
+      "match": {
+        "sensorCode": "100",
+        "sensorName": "Oil Temp"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Oil Temp",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group"
+        ]
+      }
+    },
+    {
+      "id": "sensor-101",
+      "match": {
+        "sensorCode": "101",
+        "sensorName": "Gen Frequency"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Gen Frequency",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-102",
+      "match": {
+        "sensorCode": "102",
+        "sensorName": "Engine RPM"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Engine RPM",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group"
+        ]
+      }
+    },
+    {
+      "id": "sensor-103",
+      "match": {
+        "sensorCode": "103",
+        "sensorName": "Run Hours"
+      },
+      "visualization": "stat",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Run Hours",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group"
+        ]
+      }
+    },
+    {
+      "id": "sensor-104",
+      "match": {
+        "sensorCode": "104",
+        "sensorName": "Coolant Temp"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Coolant Temp",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-105",
+      "match": {
+        "sensorCode": "105",
+        "sensorName": "Oil Pressure"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Oil Pressure",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group"
+        ]
+      }
+    },
+    {
+      "id": "sensor-106",
+      "match": {
+        "sensorCode": "106",
+        "sensorName": "Coolant Level"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Coolant Level",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-107",
+      "match": {
+        "sensorCode": "107",
+        "sensorName": "Battery Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Battery Voltage",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group"
+        ]
+      }
+    },
+    {
+      "id": "sensor-108",
+      "match": {
+        "sensorCode": "108",
+        "sensorName": "Aveg Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Aveg Current",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-109",
+      "match": {
+        "sensorCode": "109",
+        "sensorName": "Aveg Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Aveg Voltage",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group"
+        ]
+      }
+    },
+    {
+      "id": "sensor-110",
+      "match": {
+        "sensorCode": "110",
+        "sensorName": "Total Power KW"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Total Power KW",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-111",
+      "match": {
+        "sensorCode": "111",
+        "sensorName": "Total PF"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Total PF",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group"
+        ]
+      }
+    },
+    {
+      "id": "sensor-112",
+      "match": {
+        "sensorCode": "112",
+        "sensorName": "Shelter Door"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Shelter Door",
+        "verifyInactiveIdentity": true,
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Closed",
+        "stateOptions": [
+          "Closed",
+          "Open"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-113",
+      "match": {
+        "sensorCode": "113",
+        "sensorName": "Motion Sensor"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Motion Sensor",
+        "verifyInactiveIdentity": true,
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Motion Cleared",
+        "stateOptions": [
+          "Motion Cleared",
+          "Motion Detected"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-114",
+      "match": {
+        "sensorCode": "114",
+        "sensorName": "AC Monitor Average Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Average Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-115",
+      "match": {
+        "sensorCode": "115",
+        "sensorName": "AC Monitor Phase A Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Phase A Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-116",
+      "match": {
+        "sensorCode": "116",
+        "sensorName": "AC Monitor Phase B Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Phase B Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-117",
+      "match": {
+        "sensorCode": "117",
+        "sensorName": "AC Monitor Phase C Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Phase C Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-118",
+      "match": {
+        "sensorCode": "118",
+        "sensorName": "AC Monitor Energy VA Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Energy VA Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-119",
+      "match": {
+        "sensorCode": "119",
+        "sensorName": "AC Monitor Energy VAR TOTAL"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Energy VAR TOTAL",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-120",
+      "match": {
+        "sensorCode": "120",
+        "sensorName": "AC Monitor WH Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor WH Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-121",
+      "match": {
+        "sensorCode": "121",
+        "sensorName": "AC Monitor Frequency"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Frequency",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "Hz",
+        "exampleState": "High",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "Hz"
+    },
+    {
+      "id": "sensor-122",
+      "match": {
+        "sensorCode": "122",
+        "sensorName": "AC Monitor VA Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor VA Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-123",
+      "match": {
+        "sensorCode": "123",
+        "sensorName": "AC Monitor VA Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor VA Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-124",
+      "match": {
+        "sensorCode": "124",
+        "sensorName": "AC Monitor VA Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor VA Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-125",
+      "match": {
+        "sensorCode": "125",
+        "sensorName": "AC Monitor Ap Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Ap Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-126",
+      "match": {
+        "sensorCode": "126",
+        "sensorName": "AC Monitor PF Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor PF Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-127",
+      "match": {
+        "sensorCode": "127",
+        "sensorName": "AC Monitor PF Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor PF Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-128",
+      "match": {
+        "sensorCode": "128",
+        "sensorName": "AC Monitor PF Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor PF Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-129",
+      "match": {
+        "sensorCode": "129",
+        "sensorName": "AC Monitor PF Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor PF Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-130",
+      "match": {
+        "sensorCode": "130",
+        "sensorName": "AC Monitor VAR Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor VAR Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-131",
+      "match": {
+        "sensorCode": "131",
+        "sensorName": "AC Monitor VAR Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor VAR Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-132",
+      "match": {
+        "sensorCode": "132",
+        "sensorName": "AC Monitor VAR Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor VAR Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-133",
+      "match": {
+        "sensorCode": "133",
+        "sensorName": "AC Monitor VAR Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor VAR Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-134",
+      "match": {
+        "sensorCode": "134",
+        "sensorName": "AC Monitor Watts Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Watts Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-135",
+      "match": {
+        "sensorCode": "135",
+        "sensorName": "AC Monitor Watts Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Watts Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-136",
+      "match": {
+        "sensorCode": "136",
+        "sensorName": "AC Monitor Watts Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Watts Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-137",
+      "match": {
+        "sensorCode": "137",
+        "sensorName": "AC Monitor Watts Total (Real)"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Watts Total (Real)",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": "Very High",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-138",
+      "match": {
+        "sensorCode": "138",
+        "sensorName": "AC Monitor Average Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Average Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-139",
+      "match": {
+        "sensorCode": "139",
+        "sensorName": "AC Monitor Phase A Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Phase A Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-140",
+      "match": {
+        "sensorCode": "140",
+        "sensorName": "AC Monitor Phase B Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Phase B Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-141",
+      "match": {
+        "sensorCode": "141",
+        "sensorName": "AC Monitor Phase C Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor Phase C Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-142",
+      "match": {
+        "sensorCode": "142",
+        "sensorName": "Diesel Level Disconnect"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel Level Disconnect",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": "Reconnected",
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-143",
+      "match": {
+        "sensorCode": "143",
+        "sensorName": "Diesel Level Slow Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel Level Slow Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": "Slow Change",
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-144",
+      "match": {
+        "sensorCode": "144",
+        "sensorName": "Diesel Level Sudden Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel Level Sudden Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-145",
+      "match": {
+        "sensorCode": "145",
+        "sensorName": "Diesel Level"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel Level",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "unit",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-146",
+      "match": {
+        "sensorCode": "146",
+        "sensorName": "Heat Detector"
+      },
+      "visualization": "timeseries",
+      "preferTimeSeries": true,
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Heat Detector",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "High Temperature",
+        "stateOptions": [
+          "High Temperature",
+          "Temperature Normal"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "High Temperature"
+      }
+    },
+    {
+      "id": "sensor-147",
+      "match": {
+        "sensorCode": "147",
+        "sensorName": "Water Leak Sensor"
+      },
+      "visualization": "timeseries",
+      "preferTimeSeries": true,
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Water Leak Sensor",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "No Water Leak",
+        "stateOptions": [
+          "No Water Leak",
+          "Water Leak Detected"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "No Water Leak"
+      }
+    },
+    {
+      "id": "sensor-148",
+      "match": {
+        "sensorCode": "148",
+        "sensorName": "Fuel X Disconnect Disconnect"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Fuel X Disconnect Disconnect",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-149",
+      "match": {
+        "sensorCode": "149",
+        "sensorName": "Fuel X Disconnect Slow Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Fuel X Disconnect Slow Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-150",
+      "match": {
+        "sensorCode": "150",
+        "sensorName": "Fuel X Disconnect Sudden Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Fuel X Disconnect Sudden Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-151",
+      "match": {
+        "sensorCode": "151",
+        "sensorName": "Fuel X Disconnect"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Fuel X Disconnect",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": "Liters",
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "Liters"
+    },
+    {
+      "id": "sensor-152",
+      "match": {
+        "sensorCode": "152",
+        "sensorName": "Smoke / Fire"
+      },
+      "visualization": "timeseries",
+      "preferTimeSeries": true,
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Smoke / Fire",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Present",
+        "stateOptions": [
+          "Present",
+          "Not Present"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Present",
+        "1": "Not Present"
+      }
+    },
+    {
+      "id": "sensor-153",
+      "match": {
+        "sensorCode": "153",
+        "sensorName": "Battery"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Battery",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [
+          "Discharging",
+          "Normal"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Discharging",
+        "1": "Normal"
+      }
+    },
+    {
+      "id": "sensor-154",
+      "match": {
+        "sensorCode": "154",
+        "sensorName": "Multiple Rectifier"
+      },
+      "visualization": "timeseries",
+      "preferTimeSeries": true,
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Multiple Rectifier",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Failure",
+          "Okay"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-155",
+      "match": {
+        "sensorCode": "155",
+        "sensorName": "Rectifier"
+      },
+      "visualization": "timeseries",
+      "preferTimeSeries": true,
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Rectifier",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Failure",
+          "Okay"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-156",
+      "match": {
+        "sensorCode": "156",
+        "sensorName": "Temperature 2"
+      },
+      "visualization": "timeseries",
+      "preferTimeSeries": true,
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Temperature 2",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Not Too Low",
+        "stateOptions": [
+          "Too Low",
+          "Not Too Low"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-157",
+      "match": {
+        "sensorCode": "157",
+        "sensorName": "Surge Suppressor / Lightning Arrestor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Surge Suppressor / Lightning Arrestor",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "In Alarm",
+          "Okay"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "In Alarm",
+        "1": "Okay"
+      }
+    },
+    {
+      "id": "sensor-158",
+      "match": {
+        "sensorCode": "158",
+        "sensorName": "Tower Light"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Tower Light",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Operational",
+        "stateOptions": [
+          "Failure",
+          "Operational"
+        ],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "1": "Operational"
+      }
+    },
+    {
+      "id": "sensor-159",
+      "match": {
+        "sensorCode": "159",
+        "sensorName": "Tower Light Beacon"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Tower Light Beacon",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "On",
+        "stateOptions": [
+          "On",
+          "Off - Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "On",
+        "1": "Off - Failure"
+      }
+    },
+    {
+      "id": "sensor-160",
+      "match": {
+        "sensorCode": "160",
+        "sensorName": "Tower Light Strobe"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Tower Light Strobe",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "On",
+        "stateOptions": [
+          "On",
+          "Off - Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "On",
+        "1": "Off - Failure"
+      }
+    },
+    {
+      "id": "sensor-161",
+      "match": {
+        "sensorCode": "161",
+        "sensorName": "Tower Light Power"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Tower Light Power",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Okay",
+          "Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-162",
+      "match": {
+        "sensorCode": "162",
+        "sensorName": "Tower Light Side"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Tower Light Side",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "On",
+        "stateOptions": [
+          "On",
+          "Off - Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "On",
+        "1": "Off - Failure"
+      }
+    },
+    {
+      "id": "sensor-163",
+      "match": {
+        "sensorCode": "163",
+        "sensorName": "Commercial Power"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Commercial Power",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [
+          "Failure",
+          "Normal"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Failure",
+        "1": "Normal"
+      }
+    },
+    {
+      "id": "sensor-164",
+      "match": {
+        "sensorCode": "164",
+        "sensorName": "Converter"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Converter",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Failure",
+          "Okay"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Failure",
+        "1": "Okay"
+      }
+    },
+    {
+      "id": "sensor-165",
+      "match": {
+        "sensorCode": "165",
+        "sensorName": "Tower Mounted Amplifier"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Tower Mounted Amplifier",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Failure",
+          "Okay"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-166",
+      "match": {
+        "sensorCode": "166",
+        "sensorName": "Explosive Gas"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Explosive Gas",
+        "verifyInactiveIdentity": true,
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Not Present",
+        "stateOptions": [
+          "Present",
+          "Not Present"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-167",
+      "match": {
+        "sensorCode": "167",
+        "sensorName": "2nd HVAC Compressor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "2nd HVAC Compressor",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Off",
+        "stateOptions": [
+          "On",
+          "Off"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "On",
+        "1": "Off"
+      }
+    },
+    {
+      "id": "sensor-168",
+      "match": {
+        "sensorCode": "168",
+        "sensorName": "HVAC"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "HVAC",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Failure",
+          "Okay"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Failure",
+        "1": "Okay"
+      }
+    },
+    {
+      "id": "sensor-169",
+      "match": {
+        "sensorCode": "169",
+        "sensorName": "HVAC 2"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "HVAC 2",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Okay",
+          "Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Okay",
+        "1": "Failure"
+      }
+    },
+    {
+      "id": "sensor-170",
+      "match": {
+        "sensorCode": "170",
+        "sensorName": "Temperature 3"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Temperature 3",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Not Too Low",
+        "stateOptions": [
+          "Not Too Low",
+          "Too Low"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Not Too Low"
+      }
+    },
+    {
+      "id": "sensor-171",
+      "match": {
+        "sensorCode": "171",
+        "sensorName": "AC Power"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Power",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "OPEN",
+        "stateOptions": [
+          "OPEN",
+          "CLOSE"
+        ],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-172",
+      "match": {
+        "sensorCode": "172",
+        "sensorName": "Microwave Major"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Microwave Major",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Okay",
+          "Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Okay",
+        "1": "Failure"
+      }
+    },
+    {
+      "id": "sensor-173",
+      "match": {
+        "sensorCode": "173",
+        "sensorName": "Microwave Minor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Microwave Minor",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Okay",
+          "Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Okay",
+        "1": "Failure"
+      }
+    },
+    {
+      "id": "sensor-174",
+      "match": {
+        "sensorCode": "174",
+        "sensorName": "Door"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Door",
+        "group": "Security",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Closed",
+        "stateOptions": [
+          "Open",
+          "Closed"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Open",
+        "1": "Closed"
+      }
+    },
+    {
+      "id": "sensor-175",
+      "match": {
+        "sensorCode": "175",
+        "sensorName": "RRH Power"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "RRH Power",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Okay",
+          "Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Okay",
+        "1": "Failure"
+      }
+    },
+    {
+      "id": "sensor-176",
+      "match": {
+        "sensorCode": "176",
+        "sensorName": "RRH Humidity"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "RRH Humidity",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [
+          "Normal",
+          "Alarm"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Normal"
+      }
+    },
+    {
+      "id": "sensor-177",
+      "match": {
+        "sensorCode": "177",
+        "sensorName": "RRH Intrusion"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "RRH Intrusion",
+        "group": "Security",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Not Detected",
+        "stateOptions": [
+          "Not Detected",
+          "Detected"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Not Detected",
+        "1": "Detected"
+      }
+    },
+    {
+      "id": "sensor-178",
+      "match": {
+        "sensorCode": "178",
+        "sensorName": "Tech"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Tech",
+        "group": "Security",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Not On Site",
+        "stateOptions": [
+          "Not On Site",
+          "On Site"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Not On Site",
+        "1": "On Site"
+      }
+    },
+    {
+      "id": "sensor-179",
+      "match": {
+        "sensorCode": "179",
+        "sensorName": "Generator Status"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Generator Status",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [
+          "Failure",
+          "Normal"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Failure",
+        "1": "Normal"
+      }
+    },
+    {
+      "id": "sensor-180",
+      "match": {
+        "sensorCode": "180",
+        "sensorName": "Generator Fuel"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Generator Fuel",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Fuel Not Too Low",
+        "stateOptions": [
+          "Fuel Low",
+          "Fuel Not Too Low"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Fuel Low",
+        "1": "Fuel Not Too Low"
+      }
+    },
+    {
+      "id": "sensor-181",
+      "match": {
+        "sensorCode": "181",
+        "sensorName": "Generator On/Off"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Generator On/Off",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Running",
+        "stateOptions": [
+          "Running",
+          "Not Running"
+        ],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Running",
+        "1": "Not Running"
+      }
+    },
+    {
+      "id": "sensor-182",
+      "match": {
+        "sensorCode": "182",
+        "sensorName": "Temperature 1"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Temperature 1",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Not Too High",
+        "stateOptions": [
+          "High",
+          "Not Too High"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "High",
+        "1": "Not Too High"
+      }
+    },
+    {
+      "id": "sensor-183",
+      "match": {
+        "sensorCode": "183",
+        "sensorName": "Fuse C/B"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Fuse C/B",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Okay",
+          "Alarm"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Okay",
+        "1": "Alarm"
+      }
+    },
+    {
+      "id": "sensor-184",
+      "match": {
+        "sensorCode": "184",
+        "sensorName": "Humidity Sensor"
+      },
+      "visualization": "gauge",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Humidity Sensor",
+        "group": "Environment",
+        "sensorType": "h",
+        "unit": "%",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "%"
+    },
+    {
+      "id": "sensor-185",
+      "match": {
+        "sensorCode": "185",
+        "sensorName": "Temperature Sensor"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Temperature Sensor",
+        "group": "Environment",
+        "sensorType": "t",
+        "unit": "F",
+        "exampleState": "Info",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "F"
+    },
+    {
+      "id": "sensor-186",
+      "match": {
+        "sensorCode": "186",
+        "sensorName": "AirGradient CO2"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AirGradient CO2",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-187",
+      "match": {
+        "sensorCode": "187",
+        "sensorName": "AirGradient VOC"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AirGradient VOC",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-188",
+      "match": {
+        "sensorCode": "188",
+        "sensorName": "Smoke Detector"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Smoke Detector",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Smoke Detected",
+        "stateOptions": [
+          "Smoke Detected",
+          "No Smoke"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-189",
+      "match": {
+        "sensorCode": "189",
+        "sensorName": "Diesel level Disconnect"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel level Disconnect",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-190",
+      "match": {
+        "sensorCode": "190",
+        "sensorName": "Diesel level Slow Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel level Slow Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-191",
+      "match": {
+        "sensorCode": "191",
+        "sensorName": "Diesel level Sudden Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel level Sudden Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-192",
+      "match": {
+        "sensorCode": "192",
+        "sensorName": "Water Leak Detector"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Water Leak Detector",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Water Leak Detected",
+        "stateOptions": [
+          "Water Leak Detected",
+          "No Water Leak"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Water Leak Detected"
+      }
+    },
+    {
+      "id": "sensor-193",
+      "match": {
+        "sensorCode": "193",
+        "sensorName": "Smoke Sensor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Smoke Sensor",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Smoke Detected",
+        "stateOptions": [
+          "Smoke Detected",
+          "No Smoke"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-194",
+      "match": {
+        "sensorCode": "194",
+        "sensorName": "sdsdsdadsdss23232"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "sdsdsdadsdss23232",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-195",
+      "match": {
+        "sensorCode": "195",
+        "sensorName": "shelter door"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "shelter door",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Active",
+        "stateOptions": [
+          "Close",
+          "Open"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Active"
+      }
+    },
+    {
+      "id": "sensor-196",
+      "match": {
+        "sensorCode": "196",
+        "sensorName": "Grid X Average Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Average Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": [
+          "state"
+        ]
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-197",
+      "match": {
+        "sensorCode": "197",
+        "sensorName": "AC1"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC1",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Active",
+        "stateOptions": [
+          "Motion Detected",
+          "Motion Cleared"
+        ],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-198",
+      "match": {
+        "sensorCode": "198",
+        "sensorName": "coolant Level"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "coolant Level",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-199",
+      "match": {
+        "sensorCode": "199",
+        "sensorName": "Motion Detector"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Motion Detector",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Motion Detected",
+        "stateOptions": [
+          "Motion Detected",
+          "No Motion"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group"
+        ]
+      },
+      "valueMappings": {
+        "0": "Motion Detected"
+      }
+    },
+    {
+      "id": "sensor-200",
+      "match": {
+        "sensorCode": "200",
+        "sensorName": "Propane Tank Level Disconnect"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Propane Tank Level Disconnect",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-201",
+      "match": {
+        "sensorCode": "201",
+        "sensorName": "Propane Tank Level Slow Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Propane Tank Level Slow Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-202",
+      "match": {
+        "sensorCode": "202",
+        "sensorName": "Propane Tank Level Sudden Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Propane Tank Level Sudden Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-203",
+      "match": {
+        "sensorCode": "203",
+        "sensorName": "Propane Tank Level"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Propane Tank Level",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": "Liters",
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "Liters"
+    },
+    {
+      "id": "sensor-204",
+      "match": {
+        "sensorCode": "204",
+        "sensorName": "smoke"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "smoke",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-205",
+      "match": {
+        "sensorCode": "205",
+        "sensorName": "fire"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "fire",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Active",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Active"
+      }
+    },
+    {
+      "id": "sensor-206",
+      "match": {
+        "sensorCode": "206",
+        "sensorName": "Humidity"
+      },
+      "visualization": "gauge",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Humidity",
+        "group": "Environment",
+        "sensorType": "h",
+        "unit": "%",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "%"
+    },
+    {
+      "id": "sensor-207",
+      "match": {
+        "sensorCode": "207",
+        "sensorName": "Temperature"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Temperature",
+        "group": "Environment",
+        "sensorType": "t",
+        "unit": "F",
+        "exampleState": "Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "F"
+    },
+    {
+      "id": "sensor-208",
+      "match": {
+        "sensorCode": "208",
+        "sensorName": "Surge Suppressor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Surge Suppressor",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [
+          "In Alarm",
+          "Normal"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "1": "Normal"
+      }
+    },
+    {
+      "id": "sensor-209",
+      "match": {
+        "sensorCode": "209",
+        "sensorName": "Power Converter"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Power Converter",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [
+          "Failure",
+          "Normal"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "1": "Normal"
+      }
+    },
+    {
+      "id": "sensor-210",
+      "match": {
+        "sensorCode": "210",
+        "sensorName": "Technician"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Technician",
+        "group": "Security",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Left Site",
+        "stateOptions": [
+          "Left Site",
+          "On Site"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Left Site"
+      }
+    },
+    {
+      "id": "sensor-211",
+      "match": {
+        "sensorCode": "211",
+        "sensorName": "Water Sensor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Water Sensor",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Flooding Detected",
+        "stateOptions": [
+          "Flooding Detected",
+          "Flooding Cleared"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Flooding Detected"
+      }
+    },
+    {
+      "id": "sensor-212",
+      "match": {
+        "sensorCode": "212",
+        "sensorName": "Airflow"
+      },
+      "visualization": "timeseries",
+      "preferTimeSeries": true,
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Airflow",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Detected",
+        "stateOptions": [
+          "Not Detected",
+          "Detected"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "1": "Detected"
+      }
+    },
+    {
+      "id": "sensor-213",
+      "match": {
+        "sensorCode": "213",
+        "sensorName": "Circuit Breaker"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Circuit Breaker",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [
+          "Normal",
+          "Alarm"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Normal"
+      }
+    },
+    {
+      "id": "sensor-214",
+      "match": {
+        "sensorCode": "214",
+        "sensorName": "Oil Temperature"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Oil Temperature",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-215",
+      "match": {
+        "sensorCode": "215",
+        "sensorName": "Generator Frequency"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Generator Frequency",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-216",
+      "match": {
+        "sensorCode": "216",
+        "sensorName": "Coolant Temperature"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Coolant Temperature",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-217",
+      "match": {
+        "sensorCode": "217",
+        "sensorName": "Average Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Average Current",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-218",
+      "match": {
+        "sensorCode": "218",
+        "sensorName": "Average Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Average Voltage",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-219",
+      "match": {
+        "sensorCode": "219",
+        "sensorName": "Total Power Factor"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Total Power Factor",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-220",
+      "match": {
+        "sensorCode": "220",
+        "sensorName": "Load Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Load Current",
+        "group": "Analog Inputs",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-221",
+      "match": {
+        "sensorCode": "221",
+        "sensorName": "AC -2"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC -2",
+        "group": "Environment",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Okay",
+        "stateOptions": [
+          "Okay",
+          "Failure"
+        ],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Okay"
+      }
+    },
+    {
+      "id": "sensor-222",
+      "match": {
+        "sensorCode": "222",
+        "sensorName": "Diesel Level Disconnect Disconnect Disconnect"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel Level Disconnect Disconnect Disconnect",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-223",
+      "match": {
+        "sensorCode": "223",
+        "sensorName": "Door Sensor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Door Sensor",
+        "group": "HVAC",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Door Closed",
+        "stateOptions": [
+          "Door Closed",
+          "Door Open"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": [
+          "group",
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-224",
+      "match": {
+        "sensorCode": "224",
+        "sensorName": "Diesel Level Disconnect Disconnect"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel Level Disconnect Disconnect",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-225",
+      "match": {
+        "sensorCode": "225",
+        "sensorName": "test Coolant lvl"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "test Coolant lvl",
+        "group": "Environment",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-226",
+      "match": {
+        "sensorCode": "226",
+        "sensorName": "Gasoline Tank Level Disconnect"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Gasoline Tank Level Disconnect",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-227",
+      "match": {
+        "sensorCode": "227",
+        "sensorName": "Gasoline Tank Level Slow Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Gasoline Tank Level Slow Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-228",
+      "match": {
+        "sensorCode": "228",
+        "sensorName": "Gasoline Tank Level Sudden Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Gasoline Tank Level Sudden Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-229",
+      "match": {
+        "sensorCode": "229",
+        "sensorName": "Gasoline Tank Level"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Gasoline Tank Level",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": "Liters",
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "Liters"
+    },
+    {
+      "id": "sensor-230",
+      "match": {
+        "sensorCode": "230",
+        "sensorName": "Fuel X Slow Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Fuel X Slow Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-231",
+      "match": {
+        "sensorCode": "231",
+        "sensorName": "Fuel X Sudden Change"
+      },
+      "visualization": "status",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Fuel X Sudden Change",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-232",
+      "match": {
+        "sensorCode": "232",
+        "sensorName": "Fuel X"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Fuel X",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": "Liters",
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "Liters"
+    },
+    {
+      "id": "sensor-233",
+      "match": {
+        "sensorCode": "233",
+        "sensorName": "test sensor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "test sensor",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "close",
+        "stateOptions": [
+          "close",
+          "open"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "close"
+      }
+    },
+    {
+      "id": "sensor-234",
+      "match": {
+        "sensorCode": "234",
+        "sensorName": "Diesel level"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Diesel level",
+        "group": "Genset",
+        "sensorType": "f",
+        "unit": "Liters",
+        "exampleState": "Very Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "Liters"
+    },
+    {
+      "id": "sensor-235",
+      "match": {
+        "sensorCode": "235",
+        "sensorName": "Channel 1"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 1",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-236",
+      "match": {
+        "sensorCode": "236",
+        "sensorName": "Channel 10"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 10",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-237",
+      "match": {
+        "sensorCode": "237",
+        "sensorName": "Channel 11"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 11",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-238",
+      "match": {
+        "sensorCode": "238",
+        "sensorName": "Channel 12"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 12",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-239",
+      "match": {
+        "sensorCode": "239",
+        "sensorName": "Channel 13"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 13",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-240",
+      "match": {
+        "sensorCode": "240",
+        "sensorName": "Channel 14"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 14",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-241",
+      "match": {
+        "sensorCode": "241",
+        "sensorName": "Channel 15"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 15",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-242",
+      "match": {
+        "sensorCode": "242",
+        "sensorName": "Channel 16"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 16",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-243",
+      "match": {
+        "sensorCode": "243",
+        "sensorName": "Channel 17"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 17",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-244",
+      "match": {
+        "sensorCode": "244",
+        "sensorName": "Channel 18"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 18",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-245",
+      "match": {
+        "sensorCode": "245",
+        "sensorName": "Channel 19"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 19",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-246",
+      "match": {
+        "sensorCode": "246",
+        "sensorName": "Channel 2"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 2",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-247",
+      "match": {
+        "sensorCode": "247",
+        "sensorName": "Channel 20"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 20",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-248",
+      "match": {
+        "sensorCode": "248",
+        "sensorName": "Channel 21"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 21",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-249",
+      "match": {
+        "sensorCode": "249",
+        "sensorName": "Channel 22"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 22",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-250",
+      "match": {
+        "sensorCode": "250",
+        "sensorName": "Channel 23"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 23",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-251",
+      "match": {
+        "sensorCode": "251",
+        "sensorName": "Channel 24"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 24",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-252",
+      "match": {
+        "sensorCode": "252",
+        "sensorName": "Channel 25"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 25",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-253",
+      "match": {
+        "sensorCode": "253",
+        "sensorName": "Channel 26"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 26",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-254",
+      "match": {
+        "sensorCode": "254",
+        "sensorName": "Channel 27"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 27",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-255",
+      "match": {
+        "sensorCode": "255",
+        "sensorName": "Channel 28"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 28",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-256",
+      "match": {
+        "sensorCode": "256",
+        "sensorName": "Channel 29"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 29",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-257",
+      "match": {
+        "sensorCode": "257",
+        "sensorName": "Channel 3"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 3",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-258",
+      "match": {
+        "sensorCode": "258",
+        "sensorName": "Channel 30"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 30",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-259",
+      "match": {
+        "sensorCode": "259",
+        "sensorName": "Channel 31"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 31",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-260",
+      "match": {
+        "sensorCode": "260",
+        "sensorName": "Channel 32"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 32",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-261",
+      "match": {
+        "sensorCode": "261",
+        "sensorName": "Channel 4"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 4",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-262",
+      "match": {
+        "sensorCode": "262",
+        "sensorName": "Channel 5"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 5",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-263",
+      "match": {
+        "sensorCode": "263",
+        "sensorName": "Channel 6"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 6",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-264",
+      "match": {
+        "sensorCode": "264",
+        "sensorName": "Channel 7"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 7",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-265",
+      "match": {
+        "sensorCode": "265",
+        "sensorName": "Channel 8"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 8",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-266",
+      "match": {
+        "sensorCode": "266",
+        "sensorName": "Channel 9"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Channel 9",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-267",
+      "match": {
+        "sensorCode": "267",
+        "sensorName": "AC Monitor X1 Average Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Average Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-268",
+      "match": {
+        "sensorCode": "268",
+        "sensorName": "AC Monitor X2 Average Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Average Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-269",
+      "match": {
+        "sensorCode": "269",
+        "sensorName": "AC Monitor X1 Phase A Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Phase A Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-270",
+      "match": {
+        "sensorCode": "270",
+        "sensorName": "AC Monitor X2 Phase A Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Phase A Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-271",
+      "match": {
+        "sensorCode": "271",
+        "sensorName": "AC Monitor X1 Phase B Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Phase B Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-272",
+      "match": {
+        "sensorCode": "272",
+        "sensorName": "AC Monitor X2 Phase B Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Phase B Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-273",
+      "match": {
+        "sensorCode": "273",
+        "sensorName": "AC Monitor X1 Phase C Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Phase C Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-274",
+      "match": {
+        "sensorCode": "274",
+        "sensorName": "AC Monitor X2 Phase C Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Phase C Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-275",
+      "match": {
+        "sensorCode": "275",
+        "sensorName": "AC Monitor X1 Energy VA Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Energy VA Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-276",
+      "match": {
+        "sensorCode": "276",
+        "sensorName": "AC Monitor X2 Energy VA Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Energy VA Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-277",
+      "match": {
+        "sensorCode": "277",
+        "sensorName": "AC Monitor X1 Energy VAR TOTAL"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Energy VAR TOTAL",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-278",
+      "match": {
+        "sensorCode": "278",
+        "sensorName": "AC Monitor X2 Energy VAR TOTAL"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Energy VAR TOTAL",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-279",
+      "match": {
+        "sensorCode": "279",
+        "sensorName": "AC Monitor X1 WH Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 WH Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-280",
+      "match": {
+        "sensorCode": "280",
+        "sensorName": "AC Monitor X2 WH Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 WH Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-281",
+      "match": {
+        "sensorCode": "281",
+        "sensorName": "AC Monitor X1 Frequency"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Frequency",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "Hz",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "Hz"
+    },
+    {
+      "id": "sensor-282",
+      "match": {
+        "sensorCode": "282",
+        "sensorName": "AC Monitor X2 Frequency"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Frequency",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "Hz",
+        "exampleState": "High",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "Hz"
+    },
+    {
+      "id": "sensor-283",
+      "match": {
+        "sensorCode": "283",
+        "sensorName": "AC Monitor X1 VA Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 VA Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-284",
+      "match": {
+        "sensorCode": "284",
+        "sensorName": "AC Monitor X2 VA Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 VA Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-285",
+      "match": {
+        "sensorCode": "285",
+        "sensorName": "AC Monitor X1 VA Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 VA Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-286",
+      "match": {
+        "sensorCode": "286",
+        "sensorName": "AC Monitor X2 VA Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 VA Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-287",
+      "match": {
+        "sensorCode": "287",
+        "sensorName": "AC Monitor X1 VA Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 VA Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-288",
+      "match": {
+        "sensorCode": "288",
+        "sensorName": "AC Monitor X2 VA Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 VA Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-289",
+      "match": {
+        "sensorCode": "289",
+        "sensorName": "AC Monitor X1 Ap Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Ap Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-290",
+      "match": {
+        "sensorCode": "290",
+        "sensorName": "AC Monitor X2 Ap Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Ap Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-291",
+      "match": {
+        "sensorCode": "291",
+        "sensorName": "AC Monitor X1 PF Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 PF Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-292",
+      "match": {
+        "sensorCode": "292",
+        "sensorName": "AC Monitor X2 PF Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 PF Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-293",
+      "match": {
+        "sensorCode": "293",
+        "sensorName": "AC Monitor X1 PF Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 PF Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-294",
+      "match": {
+        "sensorCode": "294",
+        "sensorName": "AC Monitor X2 PF Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 PF Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-295",
+      "match": {
+        "sensorCode": "295",
+        "sensorName": "AC Monitor X1 PF Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 PF Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-296",
+      "match": {
+        "sensorCode": "296",
+        "sensorName": "AC Monitor X2 PF Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 PF Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-297",
+      "match": {
+        "sensorCode": "297",
+        "sensorName": "AC Monitor X1 PF Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 PF Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-298",
+      "match": {
+        "sensorCode": "298",
+        "sensorName": "AC Monitor X2 PF Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 PF Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-299",
+      "match": {
+        "sensorCode": "299",
+        "sensorName": "AC Monitor X1 VAR Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 VAR Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-300",
+      "match": {
+        "sensorCode": "300",
+        "sensorName": "AC Monitor X2 VAR Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 VAR Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-301",
+      "match": {
+        "sensorCode": "301",
+        "sensorName": "AC Monitor X1 VAR Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 VAR Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-302",
+      "match": {
+        "sensorCode": "302",
+        "sensorName": "AC Monitor X2 VAR Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 VAR Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-303",
+      "match": {
+        "sensorCode": "303",
+        "sensorName": "AC Monitor X1 VAR Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 VAR Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-304",
+      "match": {
+        "sensorCode": "304",
+        "sensorName": "AC Monitor X2 VAR Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 VAR Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-305",
+      "match": {
+        "sensorCode": "305",
+        "sensorName": "AC Monitor X1 VAR Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 VAR Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-306",
+      "match": {
+        "sensorCode": "306",
+        "sensorName": "AC Monitor X2 VAR Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 VAR Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-307",
+      "match": {
+        "sensorCode": "307",
+        "sensorName": "AC Monitor X1 Watts Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Watts Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-308",
+      "match": {
+        "sensorCode": "308",
+        "sensorName": "AC Monitor X2 Watts Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Watts Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-309",
+      "match": {
+        "sensorCode": "309",
+        "sensorName": "AC Monitor X1 Watts Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Watts Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-310",
+      "match": {
+        "sensorCode": "310",
+        "sensorName": "AC Monitor X2 Watts Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Watts Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-311",
+      "match": {
+        "sensorCode": "311",
+        "sensorName": "AC Monitor X1 Watts Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Watts Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-312",
+      "match": {
+        "sensorCode": "312",
+        "sensorName": "AC Monitor X2 Watts Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Watts Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-313",
+      "match": {
+        "sensorCode": "313",
+        "sensorName": "AC Monitor X1 Watts Total (Real)"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Watts Total (Real)",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-314",
+      "match": {
+        "sensorCode": "314",
+        "sensorName": "AC Monitor X2 Watts Total (Real)"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Watts Total (Real)",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": "Very High",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-315",
+      "match": {
+        "sensorCode": "315",
+        "sensorName": "AC Monitor X1 Average Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Average Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-316",
+      "match": {
+        "sensorCode": "316",
+        "sensorName": "AC Monitor X2 Average Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Average Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-317",
+      "match": {
+        "sensorCode": "317",
+        "sensorName": "AC Monitor X1 Phase A Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Phase A Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-318",
+      "match": {
+        "sensorCode": "318",
+        "sensorName": "AC Monitor X2 Phase A Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Phase A Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-319",
+      "match": {
+        "sensorCode": "319",
+        "sensorName": "AC Monitor X1 Phase B Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Phase B Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-320",
+      "match": {
+        "sensorCode": "320",
+        "sensorName": "AC Monitor X2 Phase B Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Phase B Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-321",
+      "match": {
+        "sensorCode": "321",
+        "sensorName": "AC Monitor X1 Phase C Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X1 Phase C Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-322",
+      "match": {
+        "sensorCode": "322",
+        "sensorName": "AC Monitor X2 Phase C Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "AC Monitor X2 Phase C Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": true,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-323",
+      "match": {
+        "sensorCode": "323",
+        "sensorName": "Generator"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Generator",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-324",
+      "match": {
+        "sensorCode": "324",
+        "sensorName": "Tower Light"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Tower Light",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Active",
+        "stateOptions": [
+          "off",
+          "on"
+        ],
+        "telemetryOnly": false,
+        "disabled": true,
+        "conflictFields": [
+          "state"
+        ]
+      }
+    },
+    {
+      "id": "sensor-325",
+      "match": {
+        "sensorCode": "325",
+        "sensorName": "water sensor"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "water sensor",
+        "group": "AC Meter",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "Close",
+        "stateOptions": [
+          "Close",
+          "Open"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Close"
+      }
+    },
+    {
+      "id": "sensor-326",
+      "match": {
+        "sensorCode": "326",
+        "sensorName": "temperature test"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "temperature test",
+        "group": "Contact Closures",
+        "sensorType": "c",
+        "unit": null,
+        "exampleState": "normal",
+        "stateOptions": [
+          "normal",
+          "high"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "normal"
+      }
+    },
+    {
+      "id": "sensor-327",
+      "match": {
+        "sensorCode": "327",
+        "sensorName": "Light Switch"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Light Switch",
+        "group": "Output/Relay",
+        "sensorType": "r",
+        "unit": null,
+        "exampleState": "Inactive",
+        "stateOptions": [
+          "Active",
+          "Inactive"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "0": "Inactive"
+      }
+    },
+    {
+      "id": "sensor-329",
+      "match": {
+        "sensorCode": "329",
+        "sensorName": "Grid X Average Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Average Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-330",
+      "match": {
+        "sensorCode": "330",
+        "sensorName": "Grid X Phase A Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Phase A Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-331",
+      "match": {
+        "sensorCode": "331",
+        "sensorName": "Grid X Phase B Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Phase B Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-332",
+      "match": {
+        "sensorCode": "332",
+        "sensorName": "Grid X Phase C Current"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Phase C Current",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "A",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "A"
+    },
+    {
+      "id": "sensor-333",
+      "match": {
+        "sensorCode": "333",
+        "sensorName": "Grid X Energy VA Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Energy VA Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-334",
+      "match": {
+        "sensorCode": "334",
+        "sensorName": "Grid X Energy VAR TOTAL"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Energy VAR TOTAL",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-335",
+      "match": {
+        "sensorCode": "335",
+        "sensorName": "Grid X WH Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X WH Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "WH",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "WH"
+    },
+    {
+      "id": "sensor-336",
+      "match": {
+        "sensorCode": "336",
+        "sensorName": "Grid X Frequency"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Frequency",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "Hz",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "Hz"
+    },
+    {
+      "id": "sensor-337",
+      "match": {
+        "sensorCode": "337",
+        "sensorName": "Grid X VA Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X VA Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-338",
+      "match": {
+        "sensorCode": "338",
+        "sensorName": "Grid X VA Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X VA Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-339",
+      "match": {
+        "sensorCode": "339",
+        "sensorName": "Grid X VA Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X VA Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-340",
+      "match": {
+        "sensorCode": "340",
+        "sensorName": "Grid X Ap Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Ap Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-341",
+      "match": {
+        "sensorCode": "341",
+        "sensorName": "Grid X PF Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X PF Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-342",
+      "match": {
+        "sensorCode": "342",
+        "sensorName": "Grid X PF Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X PF Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-343",
+      "match": {
+        "sensorCode": "343",
+        "sensorName": "Grid X PF Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X PF Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": null,
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      }
+    },
+    {
+      "id": "sensor-344",
+      "match": {
+        "sensorCode": "344",
+        "sensorName": "Grid X PF Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X PF Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": "Low",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-345",
+      "match": {
+        "sensorCode": "345",
+        "sensorName": "Grid X VAR Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X VAR Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-346",
+      "match": {
+        "sensorCode": "346",
+        "sensorName": "Grid X VAR Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X VAR Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-347",
+      "match": {
+        "sensorCode": "347",
+        "sensorName": "Grid X VAR Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X VAR Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-348",
+      "match": {
+        "sensorCode": "348",
+        "sensorName": "Grid X VAR Total"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X VAR Total",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-349",
+      "match": {
+        "sensorCode": "349",
+        "sensorName": "Grid X Watts Phase A"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Watts Phase A",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-350",
+      "match": {
+        "sensorCode": "350",
+        "sensorName": "Grid X Watts Phase B"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Watts Phase B",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-351",
+      "match": {
+        "sensorCode": "351",
+        "sensorName": "Grid X Watts Phase C"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Watts Phase C",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-352",
+      "match": {
+        "sensorCode": "352",
+        "sensorName": "Grid X Watts Total (Real)"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Watts Total (Real)",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "W",
+        "exampleState": "Normal",
+        "stateOptions": [],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "W"
+    },
+    {
+      "id": "sensor-353",
+      "match": {
+        "sensorCode": "353",
+        "sensorName": "Grid X Phase A Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Phase A Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-354",
+      "match": {
+        "sensorCode": "354",
+        "sensorName": "Grid X Phase B Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Phase B Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-355",
+      "match": {
+        "sensorCode": "355",
+        "sensorName": "Grid X Phase C Voltage"
+      },
+      "visualization": "timeseries",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "Grid X Phase C Voltage",
+        "group": "AC Meter",
+        "sensorType": "a",
+        "unit": "V",
+        "exampleState": null,
+        "stateOptions": [],
+        "telemetryOnly": true,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "unit": "V"
+    },
+    {
+      "id": "sensor-356",
+      "match": {
+        "sensorCode": "356",
+        "sensorName": "siren"
+      },
+      "visualization": "state-timeline",
+      "decimals": 2,
+      "metadata": {
+        "sensorName": "siren",
+        "group": "Output/Relay",
+        "sensorType": "r",
+        "unit": null,
+        "exampleState": "Active",
+        "stateOptions": [
+          "Active",
+          "Inactive"
+        ],
+        "telemetryOnly": false,
+        "disabled": false,
+        "conflictFields": []
+      },
+      "valueMappings": {
+        "1": "Active"
+      }
+    }
+  ],
+  "fallback": {
+    "visualization": "timeseries",
+    "unit": "",
+    "decimals": 2
+  },
+  "notes": [
+    "Generated from the 273 actual code rows in the workbook Unique Sensor List; its cached summary formula says 274.",
+    "Catalog metadata is a reference snapshot. Telemetry-only and disabled flags are not runtime connectivity or alarm states.",
+    "Conflicting source metadata is retained in metadata.conflictFields; code 145 has no canonical unit because Gallons and Liters conflict.",
+    "Discrete value labels are included only for observed contact/relay values without conflicting labels; unobserved values remain unmapped.",
+    "No alarm thresholds or equipment ranges are configured without approved specifications.",
+    "Missing readings are NO DATA; determine OFFLINE separately using a last-seen/freshness rule."
+  ]
+}

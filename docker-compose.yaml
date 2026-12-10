@@ -1,0 +1,19 @@
+services:
+  grafana:
+    image: grafana/grafana:12.4.16
+    container_name: siteboss-grafana-dev
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: siteboss-dynamic-app
+      GF_LOG_LEVEL: info
+      GF_SECURITY_ALLOW_EMBEDDING: "true"
+    volumes:
+      - ./dist:/var/lib/grafana/plugins/siteboss-dynamic-app
+      - ./provisioning/dashboards:/etc/grafana/provisioning/dashboards
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+volumes:
+  grafana-data:

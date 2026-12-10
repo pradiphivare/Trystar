@@ -1,0 +1,408 @@
+.sb-layout-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 2px 0 4px;
+}
+
+.sb-layout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sb-layout-actions {
+  margin-left: auto;
+}
+
+.sb-custom-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  container-type: inline-size;
+}
+
+.sb-measurement-row {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sb-measurement-row > .sb-panel-frame {
+  grid-column: auto;
+}
+
+.sb-measurement-row .sb-dashboard-panel {
+  padding: 8px !important;
+}
+
+.sb-measurement-row .sb-panel-frame .sb-multisite-trend .sb-chart-compact .sb-chart-interactive {
+  height: 145px;
+}
+
+.sb-measurement-row .sb-chart-legend {
+  max-height: 48px;
+  margin-left: 8px;
+}
+
+.sb-measurement-row .sb-chart-empty {
+  min-height: 50px;
+}
+
+.sb-site-sensors-with-measurements {
+  grid-column: span 12;
+  min-width: 0;
+}
+
+.sb-site-sensors-with-measurements > .sb-sensor-sidebar {
+  grid-column: span 2;
+  grid-row: span 2;
+  height: 100%;
+  contain: size;
+}
+
+.sb-site-sensors-with-measurements > .sb-measurement-row {
+  grid-column: span 10;
+}
+
+.sb-panel-frame[data-panel-id^="measurement-"] {
+  align-self: stretch;
+}
+
+.sb-sensor-layout {
+  grid-column: span 12;
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.sb-sensor-sidebar-list {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sb-sensor-sidebar {
+  display: flex;
+  min-width: 0;
+  max-height: 772px;
+  flex-direction: column;
+}
+
+.sb-sensor-sidebar-list {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.sb-sensor-sidebar-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 8px;
+  color: var(--theme-text-secondary);
+  font-size: 11px;
+}
+
+.sb-sensor-layout {
+  grid-template-columns: minmax(185px, 18%) minmax(0, 1fr);
+  align-items: start;
+}
+
+.sb-sensor-chart-grid {
+  align-items: start;
+}
+
+.sb-sensor-layout.sb-sensor-flow {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: minmax(380px, auto);
+}
+
+.sb-sensor-flow > .sb-sensor-sidebar {
+  grid-column: span 2;
+  grid-row: span 2;
+  height: 100%;
+}
+
+.sb-panel-sensor-visual:not(.sb-panel-fixed-height) {
+  align-self: stretch;
+  height: 380px;
+}
+
+.sb-panel-sensor-visual:not(.sb-panel-fixed-height) > .sb-dashboard-panel {
+  min-height: 0;
+  overflow: auto;
+}
+
+.sb-panel-sensor-visual .sb-sensor-timeseries .sb-chart-wrap,
+.sb-panel-sensor-visual .sb-sensor-timeseries .sb-chart-empty,
+.sb-panel-sensor-visual .sb-sensor-timeline .sb-chart-wrap,
+.sb-panel-sensor-visual .sb-sensor-timeline .sb-chart-empty {
+  margin-top: auto;
+}
+
+.sb-panel-frame {
+  position: relative;
+  min-width: 0;
+  grid-column: span var(--panel-columns);
+  container-type: inline-size;
+}
+
+.sb-panel-frame[data-panel-id="global-globe"],
+.sb-panel-frame[data-panel-id="global-attention"],
+.sb-panel-frame[data-panel-id="total-fuel"],
+.sb-panel-frame[data-panel-id="average-fuel"],
+.sb-panel-frame[data-panel-id="generator-sites"],
+.sb-panel-frame[data-panel-id="power-draw"],
+.sb-panel-frame[data-panel-id="power-factor"],
+.sb-panel-frame[data-panel-id="power-reporting"] {
+  align-self: stretch;
+}
+
+.sb-panel-frame > .sb-dashboard-panel {
+  height: 100%;
+}
+
+.sb-panel-frame:not(.sb-panel-fixed-height) > .sb-sensor-status {
+  height: auto;
+}
+
+.sb-panel-fixed-height > .sb-dashboard-panel {
+  min-height: 0;
+  overflow: auto;
+}
+
+.sb-panel-frame .sb-sensor-timeseries {
+  min-height: 0;
+}
+
+.sb-panel-frame .sb-sensor-timeseries .sb-chart-compact .sb-chart {
+  height: 180px;
+  min-height: 0;
+}
+
+.sb-panel-frame .sb-multisite-trend .sb-chart-wrap:not(.sb-chart-compact) .sb-chart-interactive {
+  height: 240px;
+  min-height: 0;
+}
+
+.sb-panel-frame .sb-multisite-trend .sb-chart-compact .sb-chart-interactive {
+  height: 180px;
+  min-height: 0;
+}
+
+.sb-panel-frame .sb-sensor-timeseries .sb-sensor-current {
+  min-height: 0;
+  margin-top: 4px;
+}
+
+@container (max-width: 260px) {
+  .sb-sensor-timeseries .sb-chart-summary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .sb-sensor-timeseries .sb-chart-summary > div {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 4px;
+  }
+}
+
+@container (max-width: 1260px) {
+  .sb-custom-grid > .sb-panel-sensor-visual:not(.sb-panel-custom-width) {
+    grid-column: span max(3, var(--panel-columns));
+  }
+}
+
+@container (max-width: 836px) {
+  .sb-custom-grid > .sb-panel-sensor-visual:not(.sb-panel-custom-width) {
+    grid-column: span max(4, var(--panel-columns));
+  }
+}
+
+@container (max-width: 624px) {
+  .sb-custom-grid > .sb-panel-sensor-visual:not(.sb-panel-custom-width) {
+    grid-column: span max(6, var(--panel-columns));
+  }
+}
+
+@container (max-width: 412px) {
+  .sb-custom-grid > .sb-panel-sensor-visual:not(.sb-panel-custom-width) {
+    grid-column: span 12;
+  }
+}
+
+@container (min-width: 951px) {
+  .sb-site-sensors-with-measurements > .sb-panel-sensor-visual:not(.sb-panel-custom-width) {
+    grid-column: span var(--panel-columns);
+  }
+}
+
+.sb-panel-actions {
+  position: absolute;
+  z-index: 1;
+  top: 3px;
+  right: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  opacity: 0;
+}
+
+.sb-panel-info {
+  position: absolute;
+  z-index: 2;
+  top: 5px;
+  right: 28px;
+}
+
+.sb-panel-info-expanded {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 4px;
+}
+
+.sb-panel-info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--theme-text-secondary);
+  cursor: pointer;
+}
+
+.sb-panel-info-button:hover,
+.sb-panel-info-button:focus-visible {
+  background: var(--border-weak);
+  color: var(--theme-text);
+}
+
+.sb-panel-editing .sb-panel-info {
+  visibility: hidden;
+}
+
+.sb-panel-info-content {
+  display: grid;
+  gap: 5px;
+  max-width: 340px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.sb-panel-frame > .sb-dashboard-panel .sb-panel-title h3,
+.sb-panel-frame > .sb-multisite-metric h3,
+.sb-panel-frame > .sb-summary-panel > span,
+.sb-panel-frame > .sb-dashboard-panel .sb-global-heading,
+.sb-panel-frame > .sb-dashboard-panel .sb-global-section-heading,
+.sb-panel-frame > .sb-dashboard-panel .sb-sites-table-heading {
+  padding-right: 42px;
+}
+
+.sb-panel-frame > .sb-equipment-status .sb-equipment-line {
+  padding-right: 44px;
+}
+
+.sb-panel-frame:hover .sb-panel-actions,
+.sb-panel-frame:focus-within .sb-panel-actions {
+  opacity: 1;
+}
+
+.sb-panel-actions button {
+  padding: 2px 4px;
+  border: 1px solid var(--border-weak);
+  background: var(--background-primary);
+  color: var(--theme-text);
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.sb-panel-actions button[draggable="true"] {
+  cursor: grab;
+}
+
+.sb-panel-modal {
+  width: min(94vw, 1200px);
+}
+
+@media (max-width: 700px) {
+  .sb-site-sensors-with-measurements > .sb-sensor-sidebar {
+    grid-column: span 12;
+    grid-row: span 1;
+    height: auto;
+    contain: none;
+  }
+
+  .sb-site-sensors-with-measurements > .sb-measurement-row {
+    grid-column: span 12;
+  }
+
+  .sb-sensor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sb-sensor-layout.sb-sensor-flow {
+    grid-auto-rows: auto;
+  }
+
+  .sb-sensor-flow > .sb-sensor-sidebar {
+    grid-column: span 12;
+    grid-row: span 1;
+    height: auto;
+  }
+
+  .sb-panel-frame {
+    grid-column: span 12;
+  }
+
+  .sb-custom-grid > .sb-panel-sensor-visual {
+    grid-column: span 12;
+  }
+
+  .sb-custom-grid > .sb-panel-sensor-visual[data-panel-id="fuel-trend"],
+  .sb-custom-grid > .sb-panel-sensor-visual[data-panel-id="fuel-by-site"],
+  .sb-custom-grid > .sb-panel-sensor-visual[data-panel-id="power-trend"],
+  .sb-custom-grid > .sb-panel-sensor-visual[data-panel-id="power-by-site"] {
+    grid-column: span 12;
+  }
+
+  .sb-custom-grid > .sb-panel-frame[data-panel-id^="summary-"],
+  .sb-custom-grid > .sb-panel-frame[data-panel-id="total-fuel"],
+  .sb-custom-grid > .sb-panel-frame[data-panel-id="average-fuel"],
+  .sb-custom-grid > .sb-panel-frame[data-panel-id="generator-sites"],
+  .sb-custom-grid > .sb-panel-frame[data-panel-id="power-draw"] {
+    grid-column: span 6;
+  }
+}
+
+@container (max-width: 950px) {
+  .sb-measurement-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 650px) {
+  .sb-measurement-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 420px) {
+  .sb-measurement-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

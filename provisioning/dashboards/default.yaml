@@ -1,0 +1,14 @@
+apiVersion: 1
+
+providers:
+  - name: SiteBoss dashboards
+    orgId: 1
+    folder: Site
+    folderUid: site
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/dashboards/Site
+      foldersFromFilesStructure: false
