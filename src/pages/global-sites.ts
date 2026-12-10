@@ -70,6 +70,13 @@ function normalizedUnit(unit: string): string {
     : ['gal', 'gallon', 'gallons'].includes(normalized) ? 'gal' : unit.trim();
 }
 
+function fuelReading(value: number, unit: string): { value: number; unit: string } {
+  const normalized = normalizedUnit(unit);
+  return normalized === 'gal'
+    ? { value: value * 3.785411784, unit: 'L' }
+    : { value, unit: normalized === 'L' ? 'L' : unit.trim() };
+}
+
 export function fuelSiteBars(rows: QueryRow[], sites: SiteHealth[]): {
   bars: SiteBar[];
   omitted: number;
@@ -177,9 +184,13 @@ export function equipmentBySite(rows: QueryRow[]): Map<string, EquipmentMetric[]
     const unit = typeof row.unit === 'string' ? row.unit.trim() : '';
     const displayUnit = unit || (name.trim().toLowerCase() === 'total power kw' ? 'kW' : '');
     const state = typeof row.state === 'string' ? row.state.trim() : '';
+    const normalizedFuel = row.metric === 'fuel' && numeric !== undefined
+      ? fuelReading(numeric, displayUnit)
+      : undefined;
     const value = conflict ? 'Unverified metadata' : isState
       ? state || (row.state_time == null ? 'No alarm history' : 'Unknown state')
-      : numeric === undefined ? (row.reading_time == null ? 'No recent reading' : 'No valid reading') : `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(numeric)}${displayUnit ? ` ${displayUnit}` : ''}`;
+      : numeric === undefined ? (row.reading_time == null ? 'No recent reading' : 'No valid reading')
+        : `${new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 }).format(normalizedFuel?.value ?? numeric)}${normalizedFuel ? ` ${normalizedFuel.unit}` : displayUnit ? ` ${displayUnit}` : ''}`;
     const rawTime = isState ? row.state_time : row.reading_time;
     const metric: EquipmentMetric = {
       metric: row.metric,
@@ -189,7 +200,9 @@ export function equipmentBySite(rows: QueryRow[]): Map<string, EquipmentMetric[]
       severity: !conflict && isState && state ? numberValue(row.severity) : undefined,
       isState,
       available: conflict || (isState ? !!state || row.state_time != null : numeric !== undefined),
-      ...(!conflict && !isState && numeric !== undefined ? { numericValue: numeric, unit: displayUnit } : {}),
+      ...(!conflict && !isState && numeric !== undefined
+        ? { numericValue: normalizedFuel?.value ?? numeric, unit: normalizedFuel?.unit ?? displayUnit }
+        : {}),
     };
     const existing = sites.get(row.serial_no) ?? [];
     existing.push(metric);

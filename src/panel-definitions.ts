@@ -82,7 +82,6 @@ export function timeSeriesAxisLabel(unit: string, sensorName = ''): string {
     wh: ['Energy', 'Wh'], kwh: ['Energy', 'kWh'],
     hz: ['Frequency', 'Hz'], hertz: ['Frequency', 'Hz'],
     liters: ['Volume', 'L'], litres: ['Volume', 'L'], liter: ['Volume', 'L'], litre: ['Volume', 'L'],
-    gallons: ['Volume', 'gal'], gallon: ['Volume', 'gal'],
     percent: ['Percentage', '%'], percentage: ['Percentage', '%'],
     rpm: ['Speed', 'rpm'], psi: ['Pressure', 'psi'],
   };

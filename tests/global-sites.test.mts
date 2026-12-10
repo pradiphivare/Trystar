@@ -57,8 +57,8 @@ test('sorts fuel and power numerically within units and leaves ambiguous reading
     { serial_no: 'b', metric: 'power', value: 0, unit: 'kW' },
     { serial_no: 'c', metric: 'power', value: 2, unit: 'kW' },
   ]);
-  assert.deepEqual(sortSiteHealth(sites, 'fuel', 'asc', metrics).map(row => row.serial_no), ['c', 'b', 'a', 'd', 'e', 'f']);
-  assert.deepEqual(sortSiteHealth(sites, 'fuel', 'desc', metrics).map(row => row.serial_no), ['c', 'a', 'b', 'd', 'e', 'f']);
+  assert.deepEqual(sortSiteHealth(sites, 'fuel', 'asc', metrics).map(row => row.serial_no), ['b', 'd', 'c', 'a', 'e', 'f']);
+  assert.deepEqual(sortSiteHealth(sites, 'fuel', 'desc', metrics).map(row => row.serial_no), ['a', 'c', 'd', 'b', 'e', 'f']);
   assert.deepEqual(sortSiteHealth(sites, 'power', 'desc', metrics).map(row => row.serial_no), ['a', 'c', 'b', 'd', 'e', 'f']);
 });
 
@@ -97,7 +97,7 @@ test('formats only observed equipment values and reports conflicting metadata', 
     { serial_no: 's2', metric: 'power', sensor_name: 'Total Power KW', value: null, reading_time: '1767225600000' },
   ];
   const grouped = equipmentBySite(rows);
-  assert.equal(grouped.get('s1')?.[0].value, '0 Gallons');
+  assert.equal(grouped.get('s1')?.[0].value, '0 L');
   assert.equal(grouped.get('s1')?.[1].value, 'Running');
   assert.equal(grouped.get('s1')?.[1].severity, 3);
   assert.equal(grouped.get('s1')?.[2].value, 'No recent reading');
