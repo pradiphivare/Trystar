@@ -38,7 +38,7 @@
 .sb-summary-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
 }
@@ -77,7 +77,7 @@
 
 .sb-summary-row .sb-multisite-metric,
 .sb-summary-row .sb-summary-panel {
-  min-height: 88px;
+  min-height: 82px;
   height: auto;
   padding: 10px !important;
 }
