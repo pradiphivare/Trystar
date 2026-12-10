@@ -198,7 +198,14 @@ export function DashboardPanelGrid({ panels, storageKey }: {
         ids.push(visibleOrder[index]);
         index++;
       }
-      items.push(<div className="sb-bar-row" key={`bar-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      const fuelEvents = ids.find(id => id === 'fuel-events');
+      const regularIds = ids.filter(id => id !== 'fuel-events');
+      if (regularIds.length > 0) {
+        items.push(<div className="sb-bar-row" key={`bar-${regularIds.join('-')}`}>{regularIds.map(renderPanel)}</div>);
+      }
+      if (fuelEvents) {
+        items.push(<div className="sb-fuel-events-row" key="fuel-events-row">{renderPanel(fuelEvents)}</div>);
+      }
       continue;
     }
     if (combineSiteLayouts && measurementRange && sensorRange && index === measurementRange.start) {

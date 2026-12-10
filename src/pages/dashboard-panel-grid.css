@@ -38,7 +38,7 @@
 .sb-summary-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
 }
@@ -60,6 +60,16 @@
   grid-column: span 12;
 }
 
+.sb-fuel-events-row {
+  grid-column: span 12;
+  min-width: 0;
+}
+
+.sb-fuel-events-row > .sb-panel-frame {
+  grid-column: span 12;
+  min-width: 0;
+}
+
 .sb-summary-row > .sb-panel-frame {
   grid-column: auto;
   min-width: 0;
@@ -67,8 +77,8 @@
 
 .sb-summary-row .sb-multisite-metric,
 .sb-summary-row .sb-summary-panel {
-  min-height: 96px;
-  height: 96px;
+  min-height: 104px;
+  height: 104px;
   padding: 10px !important;
 }
 
