@@ -192,13 +192,22 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     items.push(summaryRow);
   }
   for (let index = 0; index < contentOrder.length;) {
+    const startIndex = index;
+    if (items.length > contentOrder.length + 2) {
+      // Safety net: never build more rows than there are panels.
+      break;
+    }
     if (mapThenSummary && index === 2 && summaryRow) {
       items.push(summaryRow);
     }
     const chartPanel = panelById.get(contentOrder[index]);
-    if (chartPanel?.group === 'chart' || chartPanel?.group === 'visual') {
+    // Full-width panels must be handled before chart rows. A panel can be both
+    // group 'chart' and rowGroup 'full' (e.g. fuel-events); the chart loop below
+    // stops at full panels, so handling it there would never advance `index`.
+    if (chartPanel?.rowGroup !== 'full' && (chartPanel?.group === 'chart' || chartPanel?.group === 'visual')) {
       const ids: string[] = [];
-      while (ids.length < 6 && index < contentOrder.length) {
+      const perRow = 6;
+      while (ids.length < perRow && index < contentOrder.length) {
         const candidate = panelById.get(contentOrder[index]);
         if (candidate?.rowGroup === 'full'
           || (candidate?.group !== 'chart' && candidate?.group !== 'visual')) {
@@ -207,13 +216,17 @@ export function DashboardPanelGrid({ panels, storageKey }: {
         ids.push(contentOrder[index]);
         index++;
       }
-      items.push(<div className="sb-six-chart-row" key={`chart-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      if (ids.length === 0) {
+        ids.push(contentOrder[index]);
+        index++;
+      }
+      items.push(<div className={`sb-six-chart-row sb-chart-row-${perRow}`} key={`chart-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
     const fullPanel = panelById.get(contentOrder[index]);
     if (fullPanel?.rowGroup === 'full') {
       const ids: string[] = [];
-      while (panelById.get(contentOrder[index])?.rowGroup === 'full') {
+      while (index < contentOrder.length && panelById.get(contentOrder[index])?.rowGroup === 'full') {
         ids.push(contentOrder[index]);
         index++;
       }
@@ -223,7 +236,7 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     const barPanel = panelById.get(contentOrder[index]);
     if (barPanel?.rowGroup === 'bar-chart') {
       const ids: string[] = [];
-      while (ids.length < 6 && panelById.get(contentOrder[index])?.rowGroup === 'bar-chart') {
+      while (ids.length < 6 && index < contentOrder.length && panelById.get(contentOrder[index])?.rowGroup === 'bar-chart') {
         ids.push(contentOrder[index]);
         index++;
       }
@@ -239,18 +252,19 @@ export function DashboardPanelGrid({ panels, storageKey }: {
           </div>
         </div>
         <div className="sb-measurement-row">
-          {contentOrder.slice(index, measurementRange.end).map(renderPanel)}
+          {contentOrder.slice(index, Math.min(index + 5, measurementRange.end)).map(renderPanel)}
         </div>
+        {contentOrder.slice(Math.min(index + 5, measurementRange.end), measurementRange.end).map(renderPanel)}
         {contentOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)}
       </div>);
-      index = sensorRange.end;
+      index = Math.max(sensorRange.end, startIndex + 1);
       continue;
     }
     if (measurementRange && index === measurementRange.start) {
       items.push(<div className="sb-measurement-row" key="site-measurements">
         {contentOrder.slice(index, measurementRange.end).map(renderPanel)}
       </div>);
-      index = measurementRange.end;
+      index = Math.max(measurementRange.end, startIndex + 1);
       continue;
     }
     if (sensorRange && index === sensorRange.start) {
@@ -266,7 +280,7 @@ export function DashboardPanelGrid({ panels, storageKey }: {
           ? contentOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)
           : <div className="sb-custom-grid sb-sensor-chart-grid">{contentOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)}</div>}
       </div>);
-      index = sensorRange.end;
+      index = Math.max(sensorRange.end, startIndex + 1);
       continue;
     }
     items.push(renderPanel(contentOrder[index]));
