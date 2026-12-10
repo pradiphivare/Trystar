@@ -1067,11 +1067,72 @@ function pendingPanel(title: string, failed: boolean): React.ReactNode {
   </Card>;
 }
 
+function phaseImbalanceRows(rows: QueryRow[], kind: 'phase-voltage-imbalance' | 'phase-current-imbalance'): QueryRow[] {
+  const sourceKind = kind === 'phase-voltage-imbalance' ? 'phase-voltage' : 'phase-current';
+  const phaseRows = rows.filter(row => row.kind === sourceKind);
+  const grouped = new Map<string, Map<number, QueryRow>>();
+  for (const row of phaseRows) {
+    if (!row.serial_no || row.time == null) {
+      continue;
+    }
+    const text = `${String(row.metric ?? '')} ${String(row.sensor_code ?? '')}`.toLowerCase();
+    let phase: 'a' | 'b' | 'c' | undefined;
+    if (/\bphase a\b|phase1| \(a\)|\ba\b voltage|\ba\b current/.test(text)) {
+      phase = 'a';
+    } else if (/\bphase b\b|phase2|\(b\)|\bb\b voltage|\bb\b current/.test(text)) {
+      phase = 'b';
+    } else if (/\bphase c\b|phase3|\(c\)|\bc\b voltage|\bc\b current/.test(text)) {
+      phase = 'c';
+    }
+    if (!phase) {
+      continue;
+    }
+    const time = numericValue(row.time);
+    if (time === undefined) {
+      continue;
+    }
+    const key = `${String(row.serial_no)}|${time}`;
+    const entries = grouped.get(key) ?? new Map<number, QueryRow>();
+    entries.set(phase === 'a' ? 1 : phase === 'b' ? 2 : 3, row);
+    grouped.set(key, entries);
+  }
+
+  const output: QueryRow[] = [];
+  for (const [key, phases] of grouped) {
+    if (!phases.has(1) || !phases.has(2) || !phases.has(3)) {
+      continue;
+    }
+    const values = [phases.get(1), phases.get(2), phases.get(3)]
+      .map(row => numericValue(row?.value)).filter((value): value is number => value !== undefined);
+    if (values.length !== 3) {
+      continue;
+    }
+    const average = values.reduce((sum, value) => sum + value, 0) / values.length;
+    if (average === 0) {
+      continue;
+    }
+    const imbalance = (Math.max(...values) - Math.min(...values)) / average * 100;
+    const [serialNo, timeText] = key.split('|');
+    output.push({
+      time: Number(timeText),
+      kind: kind,
+      serial_no: serialNo,
+      sensor_code: kind,
+      metric: serialNo,
+      value: imbalance,
+    });
+  }
+  return output;
+}
+
 function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: boolean,
   onTimeRangeSelect: (startTime: number, endTime: number) => void, failed: boolean): DashboardPanel[] {
   const definitions = [
     { kind: 'phase-voltage', title: 'Phase voltage comparison', unit: 'V' },
     { kind: 'phase-current', title: 'Phase current comparison', unit: 'A' },
+    { kind: 'phase-voltage-imbalance', title: 'Phase voltage imbalance', unit: '%' },
+    { kind: 'phase-current-imbalance', title: 'Phase current imbalance', unit: '%' },
+    { kind: 'ac-energy', title: 'AC energy trend', unit: 'kWh' },
     { kind: 'frequency', title: 'Frequency comparison', unit: 'Hz' },
     { kind: 'runtime', title: 'Generator runtime', unit: 'h' },
     { kind: 'battery-voltage', title: 'Battery voltage', unit: 'V' },
@@ -1082,7 +1143,10 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
     definitions.push({ kind: 'power-factor', title: 'Power factor comparison', unit: 'PF' });
   }
   return definitions.filter(({ kind }) => !kind.startsWith('temperature-')
-    || rows?.some(row => row.kind === kind && row.serial_no != null)).map(({ kind, title, unit }) => ({
+    || rows?.some(row => row.kind === kind && row.serial_no != null)).filter(({ kind }) =>
+      kind !== 'ac-energy'
+        || rows?.some(row => row.kind === kind && row.serial_no != null)
+      ).map(({ kind, title, unit }) => ({
     id: `measurement-${kind}`,
     title,
     info: kind === 'power-factor' ? panelInformation.powerFactorComparison : measurementInformation(title, singleSite),
@@ -1093,7 +1157,10 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
     content: rows ? <Card className="sb-dashboard-panel sb-multisite-trend">
       <div className="sb-panel-title"><div><h3>{title}</h3>
       </div></div>
-      <TimeSeriesChart rows={rows.filter(row => row.kind === kind && row.serial_no != null)} unit={unit}
+    <TimeSeriesChart rows={kind === 'phase-voltage-imbalance' || kind === 'phase-current-imbalance'
+      ? phaseImbalanceRows(rows, kind)
+      : rows.filter(row => row.kind === (kind === 'ac-energy' ? 'ac-energy' : kind) && row.serial_no != null)}
+      unit={unit}
         onTimeRangeSelect={onTimeRangeSelect} compact showLegend />
     </Card> : pendingPanel(title, failed),
   }));

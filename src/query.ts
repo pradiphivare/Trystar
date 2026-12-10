@@ -66,6 +66,7 @@ const inFlightRequests = new Map<string, Promise<unknown>>();
 const MAX_CACHE_ENTRIES = 160;
 const STATE_TIMELINE_CODES = [
   112, 113, 146, 147, 142, 144, 152, 153, 154, 155, 156, 157,
+  143, 149, 150, 189, 190, 191, 200, 201, 202, 222, 224, 226, 227, 228, 230, 231,
   158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169,
   170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181,
   182, 183, 188, 192, 193, 194, 195, 197, 199, 204, 205, 208,
@@ -295,6 +296,7 @@ classified AS (
         AND unit IN ('pf', 'ratio', '1', 'unitless') THEN 'power-factor'
       WHEN LOWER(sensor_name) ~ '(^| )phase [abc] voltage$' AND unit IN ('v', 'volt', 'volts') THEN 'phase-voltage'
       WHEN LOWER(sensor_name) ~ '(^| )phase [abc] current$' AND unit IN ('a', 'amp', 'amps', 'ampere', 'amperes') THEN 'phase-current'
+      WHEN LOWER(sensor_name) LIKE '%wh total' AND unit IN ('wh', 'watt-hour', 'watt hours') THEN 'ac-energy'
       WHEN (LOWER(sensor_name) = 'frequency' OR LOWER(sensor_name) LIKE '% frequency')
         AND unit IN ('hz', 'hertz') THEN 'frequency'
       WHEN LOWER(sensor_name) IN ('run hours', 'runtime', 'generator run hours')
@@ -308,6 +310,7 @@ classified AS (
     END AS kind,
     CASE
       WHEN unit IN ('w', 'watt', 'watts') THEN 0.001
+      WHEN unit IN ('wh', 'watt-hour', 'watt hours') THEN 0.001
       WHEN unit IN ('gal', 'gallon', 'gallons') THEN 3.785411784
       ELSE 1.0
     END AS scale
@@ -423,7 +426,11 @@ totals AS (
 )
 SELECT
   "time",
-  CASE kind WHEN 'fuel' THEN 'Total Fuel Level (L)' ELSE 'Total Power Draw (kW)' END AS metric,
+  CASE
+    WHEN kind = 'fuel' THEN 'Total Fuel Level (L)'
+    WHEN kind = 'ac-energy' THEN 'AC Energy (kWh)'
+    ELSE 'Total Power Draw (kW)'
+  END AS metric,
   value, NULL::text AS serial_no, kind, NULL::text AS sensor_code
 FROM totals
 UNION ALL
