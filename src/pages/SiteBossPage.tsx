@@ -1133,15 +1133,15 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
     && !kind.startsWith('temperature-')
     || rows?.some(row => row.kind === kind && row.serial_no != null)).filter(({ kind }) =>
       kind !== 'ac-energy'
-        || rows?.some(row => row.kind === kind && row.serial_no != null)
-      ).map(({ kind, title, unit }) => ({
+        || (singleSite && rows?.some(row => row.kind === kind && row.serial_no != null))
+      ).filter(({ kind }) => !(singleSite && kind === 'battery-voltage')).map(({ kind, title, unit }) => ({
     id: `measurement-${kind}`,
     title,
     info: kind === 'power-factor' ? panelInformation.powerFactorComparison : measurementInformation(title, singleSite),
     ...(kind === 'power-factor' ? { insertAfter: 'measurement-phase-voltage' } : {}),
     columns: 2,
-    ...(!singleSite ? { group: 'chart' as const } : {}),
-    ...(singleSite && ['phase-voltage', 'phase-current', 'phase-voltage-imbalance', 'phase-current-imbalance', 'frequency', 'ac-energy'].includes(kind)
+    ...(!singleSite ? { group: 'chart' as const, rowGroup: 'timeseries' as const } : {}),
+    ...(singleSite && ['phase-voltage', 'phase-current', 'phase-voltage-imbalance', 'phase-current-imbalance', 'frequency', 'ac-energy', 'runtime'].includes(kind)
       ? { rowGroup: 'site-measurements' as const } : {}),
     content: rows ? <Card className="sb-dashboard-panel sb-multisite-trend">
       <div className="sb-panel-title"><div><h3>{title}</h3>
@@ -1285,10 +1285,6 @@ function FuelBySiteChart({ equipment, sites }: { equipment: QueryRow[]; sites: S
     <div className="sb-panel-title"><div>
       <h3>Fuel level by site</h3>
     </div></div>
-    {omitted > 0 && <details className="sb-bar-availability">
-      <summary>Data availability</summary>
-      <small>{omitted} sensor{omitted === 1 ? '' : 's'} omitted: missing reading or unit, or conflicting metadata.</small>
-    </details>}
     <SiteBarChart bars={bars} axisLabel="Fuel (L)"
       emptyMessage="No verified recent fuel readings with units." />
   </Card>;
@@ -1299,10 +1295,6 @@ function PowerBySiteChart({ bars, ambiguousSites }: { bars: PowerSiteBar[]; ambi
     <div className="sb-panel-title"><div>
       <h3>Power draw by site</h3>
     </div></div>
-    {ambiguousSites > 0 && <details className="sb-bar-availability">
-      <summary>Data availability</summary>
-      <small>{ambiguousSites} site{ambiguousSites === 1 ? '' : 's'} with multiple reporting sensors shown separately and excluded from total power.</small>
-    </details>}
     <SiteBarChart bars={bars} axisLabel="Power (kW)" emptyMessage="No power readings in this time range." />
   </Card>;
 }
@@ -1662,6 +1654,9 @@ function TimelineChart({
   </div>;
 }
 
+const MAX_CHART_SERIES = 40;
+const MAX_POINTS_PER_SERIES = 300;
+
 function TimeSeriesChart({
   rows,
   unit,
@@ -1689,7 +1684,7 @@ function TimeSeriesChart({
   const dragStart = useRef<number | null>(null);
   const chartRef = useRef<HTMLDivElement>(null);
   const [chartWidth, setChartWidth] = useState(720);
-  const { points, series, bounds } = useMemo(() => {
+  const { points, series, bounds, hiddenSeries } = useMemo(() => {
     const points = rows.map(row => ({
       time: timestampValue(row.time),
       metric: String(row.metric ?? 'Series'),
@@ -1697,21 +1692,38 @@ function TimeSeriesChart({
     })).filter((point): point is { time: number; metric: string; value: number } =>
       point.time !== undefined && point.value !== undefined
     );
-    const series = new Map<string, ChartPoint[]>();
+    const allSeries = new Map<string, ChartPoint[]>();
     points.forEach(point => {
-      const values = series.get(point.metric) ?? [];
+      const values = allSeries.get(point.metric) ?? [];
       values.push({ time: point.time, value: point.value });
-      series.set(point.metric, values);
+      allSeries.set(point.metric, values);
     });
-    series.forEach(values => values.sort((left, right) => left.time - right.time));
-    const bounds = points.reduce((result, point) => ({
+    // Bound the work: charts with hundreds of per-site series, each with many points,
+    // exhaust browser memory and make hover/rendering unusable. Keep aggregate
+    // ("Total ...") series first, then cap the series count and thin out dense series.
+    const isAggregate = (name: string) => /^(Total|AC Energy)/.test(name);
+    const keptNames = [...allSeries.keys()]
+      .sort((left, right) => Number(isAggregate(right)) - Number(isAggregate(left)))
+      .slice(0, MAX_CHART_SERIES);
+    const series = new Map<string, ChartPoint[]>();
+    const keptPoints: Array<{ time: number; metric: string; value: number }> = [];
+    keptNames.forEach(name => {
+      const sorted = allSeries.get(name)!.sort((left, right) => left.time - right.time);
+      const stride = Math.max(1, Math.ceil(sorted.length / MAX_POINTS_PER_SERIES));
+      const thinned = stride === 1
+        ? sorted
+        : sorted.filter((_, index) => index % stride === 0 || index === sorted.length - 1);
+      series.set(name, thinned);
+      thinned.forEach(point => keptPoints.push({ ...point, metric: name }));
+    });
+    const bounds = keptPoints.reduce((result, point) => ({
       minTime: Math.min(result.minTime, point.time),
       maxTime: Math.max(result.maxTime, point.time),
       minValue: Math.min(result.minValue, point.value),
       maxValue: Math.max(result.maxValue, point.value),
       total: result.total + point.value,
     }), { minTime: Infinity, maxTime: -Infinity, minValue: Infinity, maxValue: -Infinity, total: 0 });
-    return { points, series, bounds };
+    return { points: keptPoints, series, bounds, hiddenSeries: Math.max(0, allSeries.size - keptNames.length) };
   }, [rows, valueScale, valueOffset]);
   const hasPoints = points.length > 0;
   useEffect(() => {
@@ -1958,6 +1970,7 @@ function TimeSeriesChart({
       {[...series.keys()].map((name, index) => <span key={name}>
         <i style={{ backgroundColor: colors[index % colors.length] }} />{name}
       </span>)}
+      {hiddenSeries > 0 && <span>+{hiddenSeries} more series not drawn (showing the first {MAX_CHART_SERIES})</span>}
     </div>}
     {hover && !selection && <ChartTooltip x={hover.x} y={hover.y} title={hover.metric}
       value={`${new Intl.NumberFormat(undefined, { maximumSignificantDigits: 8 }).format(hover.point.value)}${unit ? ` ${unit}` : ''}`}

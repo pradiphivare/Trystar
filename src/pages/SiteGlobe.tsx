@@ -8,6 +8,7 @@ import type { QueryRow, SiteHealth, SiteSelection } from '../types';
 import { equipmentBySite, powerSource, readingTime, type EquipmentMetric } from './global-sites';
 
 const MAP_LIMIT = 1000;
+const GLOBE_ROTATION_SPEED = 0.3; // radians per second
 
 const COLORS: Record<SiteHealth['status'], string> = {
   online: '#73bf69',
@@ -28,7 +29,17 @@ function position(latitude: number, longitude: number): THREE.Vector3 {
   return new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
 }
 
+// The earth image is static; draw it once and reuse it for every globe instance.
+let earthCanvas: HTMLCanvasElement | undefined;
+
 function createEarthTexture(): THREE.CanvasTexture {
+  earthCanvas ??= drawEarthCanvas();
+  const texture = new THREE.CanvasTexture(earthCanvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+function drawEarthCanvas(): HTMLCanvasElement {
   const canvas = document.createElement('canvas');
   canvas.width = 2048;
   canvas.height = 1024;
@@ -92,9 +103,7 @@ function createEarthTexture(): THREE.CanvasTexture {
       context.fill('evenodd');
     });
   });
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
+  return canvas;
 }
 
 function createGlobeHaloTexture(): THREE.CanvasTexture {
@@ -225,9 +234,10 @@ export function SiteGlobe({ sites, selected, onSelect, focusSiteId, showControls
     const rotation = new THREE.Quaternion();
     let hoveredSerialNo: string | undefined;
     const render = (time: number) => {
-      if (lastFrame !== undefined && !pointer && !hoveredSerialNo && !reducedMotion.matches && !document.hidden) {
+      // Spin continuously (about one turn every 20 s); pause only while dragging, hovering a site or when the tab is hidden.
+      if (lastFrame !== undefined && !pointer && !hoveredSerialNo && !document.hidden) {
         const elapsed = Math.min((time - lastFrame) / 1000, 0.1);
-        globe.quaternion.premultiply(rotation.setFromAxisAngle(rotationAxis, elapsed * 0.08));
+        globe.quaternion.premultiply(rotation.setFromAxisAngle(rotationAxis, elapsed * GLOBE_ROTATION_SPEED));
       }
       lastFrame = time;
       markers.forEach((marker, index) => {
@@ -342,7 +352,10 @@ export function SiteGlobe({ sites, selected, onSelect, focusSiteId, showControls
       texture?.dispose();
       haloMaterial.dispose();
       haloTexture?.dispose();
+      renderer.renderLists.dispose();
       renderer.dispose();
+      // Release the WebGL context immediately; otherwise contexts accumulate on each rebuild.
+      renderer.forceContextLoss();
       globeRef.current = null;
       canvas.remove();
     };

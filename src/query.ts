@@ -63,7 +63,9 @@ export type QueryRowsByRefId = Record<string, QueryRow[]>;
 
 const responseCache = new Map<string, { expiresAt: number; value: unknown }>();
 const inFlightRequests = new Map<string, Promise<unknown>>();
-const MAX_CACHE_ENTRIES = 160;
+const MAX_CACHE_ENTRIES = 40;
+// Hard ceiling on rows converted into objects per query, to avoid exhausting browser memory.
+const MAX_RESULT_ROWS = 200_000;
 const STATE_TIMELINE_CODES = [
   112, 113, 146, 147, 142, 144, 152, 153, 154, 155, 156, 157,
   143, 149, 150, 189, 190, 191, 200, 201, 202, 222, 224, 226, 227, 228, 230, 231,
@@ -246,15 +248,29 @@ WHERE a.severity IN (0, 2, 3, 4, 5)`,
   };
 }
 
-function timeSeriesInterval(timeRange: TimeRange): string {
+function timeSeriesInterval(timeRange: TimeRange, multiSite = false): string {
   const durationMs = timeRange.to.valueOf() - timeRange.from.valueOf();
-  return durationMs <= 6 * 60 * 60 * 1000
+  const hour = 60 * 60 * 1000;
+  if (multiSite) {
+    // Multi-site trends return one series per site and sensor, so use far coarser
+    // buckets (~36-120 points per series) to keep the browser's row count bounded.
+    return durationMs <= 6 * hour
+      ? '10m'
+      : durationMs <= 24 * hour
+        ? '30m'
+        : durationMs <= 7 * 24 * hour
+          ? '3h'
+          : durationMs <= 30 * 24 * hour
+            ? '12h'
+            : '1d';
+  }
+  return durationMs <= 6 * hour
     ? '1m'
-    : durationMs <= 24 * 60 * 60 * 1000
+    : durationMs <= 24 * hour
       ? '5m'
-      : durationMs <= 7 * 24 * 60 * 60 * 1000
+      : durationMs <= 7 * 24 * hour
         ? '15m'
-        : durationMs <= 30 * 24 * 60 * 60 * 1000
+        : durationMs <= 30 * 24 * hour
           ? '1h'
           : '6h';
 }
@@ -339,8 +355,11 @@ fuel_readings AS (
   SELECT s."serialNo", s.sensorcode, s."timestamp",
     s.value * CASE WHEN fm.unit IN ('gal','gallon','gallons') THEN 3.785411784 ELSE 1 END AS value_l
   FROM "Sensors" s
-  JOIN fuel_metadata fm ON fm."serialNo" = s."serialNo" AND fm.sensorcode = s.sensorcode
+  JOIN selected_sites st ON st."serialNo" = s."serialNo"
+  LEFT JOIN fuel_metadata fm ON fm."serialNo" = s."serialNo" AND fm.sensorcode = s.sensorcode
   WHERE s."timestamp" >= NOW() - INTERVAL '24 hours' AND s."timestamp" <= NOW()
+    AND (s.sensorcode = 145 OR fm.sensorcode IS NOT NULL)
+    AND s.sensorcode IN (145,151,232,234)
 ),
 events AS (
   SELECT "serialNo", sensorcode, "timestamp", value_l,
@@ -351,9 +370,7 @@ changes AS (
   SELECT "serialNo", sensorcode, "timestamp", before_l, value_l, value_l - before_l AS change_l
   FROM events
   WHERE before_l IS NOT NULL
-    AND before_l > 0
-    AND value_l > 0
-    AND ABS(value_l - before_l) >= 50
+    AND ABS(value_l - before_l) > 50
 )
 SELECT st.ip AS site,
   c.sensorcode,
@@ -624,6 +641,12 @@ function rowsFromResult(result: QueryResult, refId: string, format: QueryFormat)
   }
 
   const frames = result.frames ?? [];
+  const totalRows = frames.reduce((sum, frame) =>
+    sum + Math.max(0, ...(frame.data?.values ?? []).map(column => column?.length ?? 0)), 0);
+  if (totalRows > MAX_RESULT_ROWS) {
+    throw new Error(`Query ${refId} returned ${totalRows.toLocaleString()} rows, more than the `
+      + `${MAX_RESULT_ROWS.toLocaleString()} the browser can safely display. Select a shorter time range or fewer sites.`);
+  }
   return frames.flatMap((frame) => {
     const fields = frame.schema?.fields;
     const values = frame.data?.values;
@@ -941,7 +964,7 @@ export async function queryMultiSitePanels(
   forceRefresh = false,
   onProgress?: (data: Partial<MultiSitePanelResults>) => void
 ): Promise<MultiSitePanelResults> {
-  const interval = timeSeriesInterval(timeRange);
+  const interval = timeSeriesInterval(timeRange, selection.kind !== 'site');
   const queries = buildMultiSitePanelQueries(selection, interval);
   const [snapshotResult, trendResult] = await Promise.allSettled([
     runSqlQueries(
@@ -1042,7 +1065,8 @@ SELECT t."timestamp" AS time, t.sensorcode AS code,
   t.state, t.severity
 FROM transitions t
 JOIN names ON names."serialNo" = t."serialNo" AND names.sensorcode = t.sensorcode
-ORDER BY t."timestamp", t.sensorcode, t.severity, t.state`,
+ORDER BY t."timestamp", t.sensorcode, t.severity, t.state
+LIMIT 20000`,
   };
   return (await runSqlQueries({ A: query }, datasourceUid, timeRange)).A;
 }

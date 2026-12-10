@@ -29,7 +29,7 @@
 .sb-measurement-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
   min-width: 0;
@@ -125,6 +125,18 @@
   min-width: 0;
 }
 
+.sb-six-chart-row.sb-chart-row-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sb-six-chart-row.sb-chart-row-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.sb-sensor-layout > .sb-sensor-sidebar {
+  position: sticky;
+  top: 8px;
+  align-self: start;
+  height: auto;
+  contain: none;
+  max-height: calc(100vh - 24px);
+}
+
 .sb-six-chart-row > .sb-panel-frame {
   grid-column: span 1;
   min-width: 0;
@@ -185,14 +197,19 @@
 }
 
 .sb-site-sensors-with-measurements > .sb-sensor-sidebar {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+  align-self: start;
   height: 100%;
+  max-height: 772px;
   contain: size;
+  position: static;
 }
 
 .sb-site-sensors-with-measurements > .sb-measurement-row {
-  grid-column: span 10;
+  grid-column: 3 / span 10;
+  grid-row: 1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .sb-panel-frame[data-panel-id^="measurement-"] {
@@ -251,8 +268,9 @@
 }
 
 .sb-sensor-flow > .sb-sensor-sidebar {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 2;
+  align-self: start;
   height: 100%;
 }
 
@@ -484,6 +502,7 @@
 
   .sb-site-sensors-with-measurements > .sb-measurement-row {
     grid-column: span 12;
+    grid-row: auto;
   }
 
   .sb-sensor-layout {

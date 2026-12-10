@@ -19,9 +19,10 @@ test('groups global electrical trends and places fuel and generator panels toget
     'measurement-temperature-c', 'measurement-temperature-f', 'measurement-power-factor', 'power-reporting', 'power-factor'];
   const items = ids.map(id => ({ id }));
   assert.deepEqual(orderGlobalPanels(items).map(panel => panel.id), [
-    'power-factor', 'power-reporting', 'power-trend', 'measurement-phase-voltage', 'measurement-power-factor', 'measurement-phase-current', 'measurement-frequency',
-    'fuel-trend', 'measurement-runtime', 'measurement-battery-voltage', 'power-by-site', 'fuel-by-site',
-    'measurement-temperature-c', 'measurement-temperature-f',
+    'power-factor', 'power-reporting', 'fuel-trend', 'power-trend', 'measurement-battery-voltage',
+    'measurement-phase-voltage', 'measurement-phase-current', 'measurement-frequency',
+    'fuel-by-site', 'power-by-site',
+    'measurement-runtime', 'measurement-temperature-c', 'measurement-temperature-f', 'measurement-power-factor',
   ]);
   assert.deepEqual(items.map(panel => panel.id), ids);
 });
