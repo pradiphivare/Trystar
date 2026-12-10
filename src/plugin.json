@@ -1,12 +1,12 @@
 {
   "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
   "type": "app",
-  "name": "SiteBoss Dynamic Dashboard",
+  "name": "Trystar SiteBoss Dashboard",
   "id": "siteboss-dynamic-app",
   "info": {
     "description": "Site and sensor-aware dashboard with a cascading site selector.",
     "author": {
-      "name": "SiteBoss"
+      "name": "Trystar"
     },
     "keywords": [
       "siteboss",
