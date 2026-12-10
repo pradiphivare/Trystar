@@ -41,8 +41,7 @@ export function measurementRowRange(
     }
     end++;
   }
-  return end - start === 5 && !order.slice(end).some(id => panels.get(id)?.rowGroup === 'site-measurements')
-    ? { start, end } : undefined;
+  return end > start ? { start, end } : undefined;
 }
 
 export function reconcilePanelOrder(
