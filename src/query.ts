@@ -282,6 +282,7 @@ function buildMultiSitePanelQueries(selection: SiteSelection, interval: string):
         AND COUNT(*) FILTER (WHERE NULLIF(BTRIM(n.unit), '') IS NULL) = 0)
       OR (LOWER(MIN(BTRIM(n.name))) = 'total power kw'
         AND COUNT(*) FILTER (WHERE NULLIF(BTRIM(n.unit), '') IS NOT NULL) = 0)
+      OR (LOWER(MIN(BTRIM(n.name))) = 'battery voltage')
     )
 ),
 classified AS (
@@ -302,7 +303,8 @@ classified AS (
         AND unit IN ('hz', 'hertz') THEN 'frequency'
       WHEN LOWER(sensor_name) IN ('run hours', 'runtime', 'generator run hours')
         AND unit IN ('h', 'hr', 'hours', 'hour') THEN 'runtime'
-      WHEN LOWER(sensor_name) = 'battery voltage' AND unit IN ('v', 'volt', 'volts') THEN 'battery-voltage'
+      WHEN LOWER(sensor_name) = 'battery voltage'
+        AND (unit IN ('v', 'volt', 'volts') OR unit IS NULL OR unit = '') THEN 'battery-voltage'
       WHEN LOWER(sensor_name) ~ '(^| )temperature( [0-9]+)?$'
         AND unit IN ('c', '°c', 'celsius') THEN 'temperature-c'
       WHEN LOWER(sensor_name) ~ '(^| )temperature( [0-9]+)?$'
@@ -334,23 +336,24 @@ fuel_metadata AS (
   GROUP BY n."serialNo", n.sensorcode
 ),
 fuel_readings AS (
-  SELECT s."serialNo", s."timestamp",
+  SELECT s."serialNo", s.sensorcode, s."timestamp",
     s.value * CASE WHEN fm.unit IN ('gal','gallon','gallons') THEN 3.785411784 ELSE 1 END AS value_l
   FROM "Sensors" s
   JOIN fuel_metadata fm ON fm."serialNo" = s."serialNo" AND fm.sensorcode = s.sensorcode
   WHERE s."timestamp" >= NOW() - INTERVAL '24 hours' AND s."timestamp" <= NOW()
 ),
 events AS (
-  SELECT "serialNo", "timestamp", value_l,
-    LAG(value_l) OVER (PARTITION BY "serialNo" ORDER BY "timestamp") AS before_l
+  SELECT "serialNo", sensorcode, "timestamp", value_l,
+    LAG(value_l) OVER (PARTITION BY "serialNo", sensorcode ORDER BY "timestamp") AS before_l
   FROM fuel_readings
 ),
 changes AS (
-  SELECT "serialNo", "timestamp", before_l, value_l, value_l - before_l AS change_l
+  SELECT "serialNo", sensorcode, "timestamp", before_l, value_l, value_l - before_l AS change_l
   FROM events
   WHERE before_l IS NOT NULL AND ABS(value_l - before_l) >= 50
 )
 SELECT st.ip AS site,
+  c.sensorcode,
   c."timestamp" AS time,
   ROUND(c.before_l::numeric, 2) AS before_l,
   ROUND(c.value_l::numeric, 2) AS after_l,

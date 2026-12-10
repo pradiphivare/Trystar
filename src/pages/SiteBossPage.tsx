@@ -1278,19 +1278,24 @@ function ReportingAvailabilityPanel({ title, rows, kind, totalSites }: {
 
 function FuelEventTable({ rows }: { rows: QueryRow[] }) {
   return <Card className="sb-dashboard-panel sb-stacked-panel">
-    <div className="sb-panel-title"><div><h3>Fuel refill / sudden-loss events</h3></div></div>
+    <div className="sb-panel-title">
+      <div><h3>Fuel refill / sudden-loss events</h3><p>Consecutive readings on the same fuel sensor; changes are normalized to litres.</p></div>
+    </div>
     {rows.length === 0
       ? <div className="sb-no-data">No fuel changes of at least 50 L found in the last 24 hours.</div>
-      : <div className="sb-global-sites-table">
+      : <div className="sb-fuel-events-table">
         <table>
-          <thead><tr><th>Site</th><th>Time</th><th>Before (L)</th><th>After (L)</th><th>Change (L)</th><th>Event</th></tr></thead>
+          <thead><tr><th>Site</th><th>Time</th><th>Sensor</th><th>Before</th><th>After</th><th>Change</th><th>Event</th></tr></thead>
           <tbody>{rows.map((row, index) => <tr key={`${String(row.site)}-${String(row.time)}-${index}`}>
             <td>{String(row.site ?? '—')}</td>
             <td>{formatTimestamp(row.time)}</td>
-            <td>{formatNumber(row.before_l)}</td>
-            <td>{formatNumber(row.after_l)}</td>
-            <td>{formatNumber(row.change_l)}</td>
-            <td>{String(row.event ?? '—')}</td>
+            <td>{String(row.sensorcode ?? '—')}</td>
+            <td>{formatNumber(row.before_l)} L</td>
+            <td>{formatNumber(row.after_l)} L</td>
+            <td className={numericValue(row.change_l) !== undefined && numericValue(row.change_l)! > 0 ? 'sb-fuel-refill' : 'sb-fuel-loss'}>
+              {numericValue(row.change_l) !== undefined && numericValue(row.change_l)! > 0 ? '+' : ''}{formatNumber(row.change_l)} L
+            </td>
+            <td><span className={`sb-fuel-event-badge ${String(row.event).toLowerCase().includes('refill') ? 'refill' : 'loss'}`}>{String(row.event ?? '—')}</span></td>
           </tr>)}</tbody>
         </table>
       </div>}

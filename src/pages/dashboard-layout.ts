@@ -3,11 +3,13 @@ type GroupablePanel = { group?: SensorGroup };
 
 export function orderGlobalPanels<T extends { id: string }>(panels: T[]): T[] {
   const order = [
-    'total-fuel', 'average-fuel', 'generator-sites', 'power-draw', 'power-factor', 'power-reporting',
-    'fuel-events', 'ac-energy-by-site', 'ac-availability', 'dc-availability', 'battery-voltage-by-site',
-    'power-trend', 'measurement-phase-voltage', 'measurement-phase-voltage-imbalance', 'measurement-power-factor', 'measurement-phase-current', 'measurement-phase-current-imbalance', 'measurement-frequency',
-    'fuel-trend', 'measurement-runtime', 'measurement-battery-voltage',
-    'power-by-site', 'fuel-by-site', 'measurement-temperature-c', 'measurement-temperature-f',
+    'total-fuel', 'average-fuel', 'fuel-trend', 'fuel-by-site', 'fuel-events',
+    'power-draw', 'power-factor', 'power-reporting', 'power-trend', 'power-by-site',
+    'ac-energy-by-site', 'ac-availability', 'measurement-phase-voltage', 'measurement-phase-voltage-imbalance',
+    'measurement-phase-current', 'measurement-phase-current-imbalance', 'measurement-frequency',
+    'dc-availability', 'battery-voltage-by-site', 'measurement-battery-voltage',
+    'generator-sites', 'measurement-runtime',
+    'measurement-temperature-c', 'measurement-temperature-f',
   ];
   const rank = new Map(order.map((id, index) => [id, index]));
   return [...panels].sort((left, right) => (rank.get(left.id) ?? order.length) - (rank.get(right.id) ?? order.length));

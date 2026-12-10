@@ -125,6 +125,72 @@
   color: #f2495c;
 }
 
+.sb-fuel-events-table {
+  width: 100%;
+  max-height: 260px;
+  overflow: auto;
+  border-top: 1px solid var(--sb-global-border);
+}
+
+.sb-fuel-events-table table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 12px;
+}
+
+.sb-fuel-events-table th,
+.sb-fuel-events-table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--sb-global-border);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sb-fuel-events-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--sb-global-background);
+  color: var(--sb-global-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sb-fuel-events-table tbody tr:hover {
+  background: color-mix(in srgb, var(--sb-global-background) 82%, #5794f2);
+}
+
+.sb-fuel-refill {
+  color: #73bf69;
+  font-weight: 600;
+}
+
+.sb-fuel-loss {
+  color: #f2495c;
+  font-weight: 600;
+}
+
+.sb-fuel-event-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 2px 7px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sb-fuel-event-badge.refill {
+  background: rgba(115, 191, 105, 0.16);
+  color: #73bf69;
+}
+
+.sb-fuel-event-badge.loss {
+  background: rgba(242, 73, 92, 0.16);
+  color: #f2495c;
+}
+
 .sb-global-map {
   position: relative;
 }
