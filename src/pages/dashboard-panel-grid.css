@@ -29,7 +29,7 @@
 .sb-measurement-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
   min-width: 0;
@@ -59,10 +59,13 @@
 }
 
 .sb-domain-fuel > .sb-panel-frame,
-.sb-domain-power > .sb-panel-frame,
 .sb-domain-phase-voltage > .sb-panel-frame,
 .sb-domain-phase-current > .sb-panel-frame {
   grid-column: span 6;
+}
+
+.sb-domain-power > .sb-panel-frame {
+  grid-column: span 4;
 }
 
 .sb-domain-frequency > .sb-panel-frame {
@@ -84,7 +87,7 @@
 .sb-bar-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: start;
   gap: 12px;
 }
@@ -115,7 +118,7 @@
 
 .sb-summary-row .sb-multisite-metric,
 .sb-summary-row .sb-summary-panel {
-  min-height: 82px;
+  min-height: 72px;
   height: auto;
   padding: 10px !important;
 }
@@ -302,7 +305,7 @@
 }
 
 .sb-panel-frame .sb-multisite-trend .sb-chart-compact .sb-chart-interactive {
-  height: 180px;
+  height: 150px;
   min-height: 0;
 }
 

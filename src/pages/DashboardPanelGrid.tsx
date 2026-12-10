@@ -177,47 +177,48 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     </div>;
   };
   const items: React.ReactNode[] = [];
-  const sensorRange = sensorLayoutRange(visibleOrder, panelById, layout.sizes);
-  const measurementRange = measurementRowRange(visibleOrder, panelById, layout.sizes);
+  const summaryIds = visibleOrder.filter(id => panelById.get(id)?.rowGroup === 'summary');
+  const contentOrder = visibleOrder.filter(id => panelById.get(id)?.rowGroup !== 'summary');
+  const sensorRange = sensorLayoutRange(contentOrder, panelById, layout.sizes);
+  const measurementRange = measurementRowRange(contentOrder, panelById, layout.sizes);
   const combineSiteLayouts = canCombineSiteLayouts(measurementRange, sensorRange);
-  for (let index = 0; index < visibleOrder.length;) {
-    const summaryPanel = panelById.get(visibleOrder[index]);
-    if (summaryPanel?.rowGroup === 'summary') {
-      const ids: string[] = [];
-      while (panelById.get(visibleOrder[index])?.rowGroup === 'summary') {
-        ids.push(visibleOrder[index]);
-        index++;
-      }
-      const row = ids.slice(0, 6);
-      items.push(<div className="sb-summary-row" key={`summary-${row.join('-')}`}>{row.map(renderPanel)}</div>);
-      continue;
+  const mapThenSummary = contentOrder[0] === 'global-globe' && contentOrder[1] === 'global-attention';
+  const summaryRow = summaryIds.length > 0
+    ? <div className="sb-summary-row" key={`summary-${summaryIds.join('-')}`}>{summaryIds.slice(0, 6).map(renderPanel)}</div>
+    : null;
+  if (summaryRow && !mapThenSummary) {
+    items.push(summaryRow);
+  }
+  for (let index = 0; index < contentOrder.length;) {
+    if (mapThenSummary && index === 2 && summaryRow) {
+      items.push(summaryRow);
     }
-    const domainPanel = panelById.get(visibleOrder[index]);
+    const domainPanel = panelById.get(contentOrder[index]);
     if (domainPanel?.rowGroup && ['fuel', 'power', 'phase-voltage', 'phase-current', 'frequency', 'battery'].includes(domainPanel.rowGroup)) {
       const rowGroup = domainPanel.rowGroup;
       const ids: string[] = [];
-      while (panelById.get(visibleOrder[index])?.rowGroup === rowGroup) {
-        ids.push(visibleOrder[index]);
+      while (panelById.get(contentOrder[index])?.rowGroup === rowGroup) {
+        ids.push(contentOrder[index]);
         index++;
       }
       items.push(<div className={`sb-domain-row sb-domain-${rowGroup}`} key={`domain-${rowGroup}-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
-    const fullPanel = panelById.get(visibleOrder[index]);
+    const fullPanel = panelById.get(contentOrder[index]);
     if (fullPanel?.rowGroup === 'full') {
       const ids: string[] = [];
-      while (panelById.get(visibleOrder[index])?.rowGroup === 'full') {
-        ids.push(visibleOrder[index]);
+      while (panelById.get(contentOrder[index])?.rowGroup === 'full') {
+        ids.push(contentOrder[index]);
         index++;
       }
       items.push(<div className="sb-full-row" key={`full-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
-    const barPanel = panelById.get(visibleOrder[index]);
+    const barPanel = panelById.get(contentOrder[index]);
     if (barPanel?.rowGroup === 'bar-chart') {
       const ids: string[] = [];
-      while (panelById.get(visibleOrder[index])?.rowGroup === 'bar-chart') {
-        ids.push(visibleOrder[index]);
+      while (panelById.get(contentOrder[index])?.rowGroup === 'bar-chart') {
+        ids.push(contentOrder[index]);
         index++;
       }
       const fuelEvents = ids.find(id => id === 'fuel-events');
@@ -235,20 +236,20 @@ export function DashboardPanelGrid({ panels, storageKey }: {
         <div className="sb-sensor-sidebar">
           <div className="sb-sensor-sidebar-heading">Status sensors</div>
           <div className="sb-sensor-sidebar-list" role="region" aria-label="Status sensor panels" tabIndex={0}>
-            {visibleOrder.slice(sensorRange.start, sensorRange.split).map(renderPanel)}
+            {contentOrder.slice(sensorRange.start, sensorRange.split).map(renderPanel)}
           </div>
         </div>
         <div className="sb-measurement-row">
-          {visibleOrder.slice(index, measurementRange.end).map(renderPanel)}
+          {contentOrder.slice(index, measurementRange.end).map(renderPanel)}
         </div>
-        {visibleOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)}
+        {contentOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)}
       </div>);
       index = sensorRange.end;
       continue;
     }
     if (measurementRange && index === measurementRange.start) {
       items.push(<div className="sb-measurement-row" key="site-measurements">
-        {visibleOrder.slice(index, measurementRange.end).map(renderPanel)}
+        {contentOrder.slice(index, measurementRange.end).map(renderPanel)}
       </div>);
       index = measurementRange.end;
       continue;
@@ -259,17 +260,17 @@ export function DashboardPanelGrid({ panels, storageKey }: {
         <div className="sb-sensor-sidebar">
           <div className="sb-sensor-sidebar-heading">Status sensors</div>
           <div className="sb-sensor-sidebar-list" role="region" aria-label="Status sensor panels" tabIndex={0}>
-            {visibleOrder.slice(index, sensorRange.split).map(renderPanel)}
+            {contentOrder.slice(index, sensorRange.split).map(renderPanel)}
           </div>
         </div>
         {flowCharts
-          ? visibleOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)
-          : <div className="sb-custom-grid sb-sensor-chart-grid">{visibleOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)}</div>}
+          ? contentOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)
+          : <div className="sb-custom-grid sb-sensor-chart-grid">{contentOrder.slice(sensorRange.split, sensorRange.end).map(renderPanel)}</div>}
       </div>);
       index = sensorRange.end;
       continue;
     }
-    items.push(renderPanel(visibleOrder[index]));
+    items.push(renderPanel(contentOrder[index]));
     index++;
   }
 

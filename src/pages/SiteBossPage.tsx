@@ -1156,7 +1156,7 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
     title,
     info: kind === 'power-factor' ? panelInformation.powerFactorComparison : measurementInformation(title, singleSite),
     ...(kind === 'power-factor' ? { insertAfter: 'measurement-phase-voltage' } : {}),
-    columns: kind === 'phase-voltage' || kind === 'phase-current' ? 6 : kind === 'power-factor' ? 4 : 3,
+    columns: 2,
     ...(!singleSite && kind === 'phase-voltage' ? { rowGroup: 'phase-voltage' as const } : {}),
     ...(!singleSite && kind === 'phase-current' ? { rowGroup: 'phase-current' as const } : {}),
     ...(!singleSite && kind === 'phase-voltage-imbalance' ? { rowGroup: 'phase-voltage' as const } : {}),
@@ -1164,7 +1164,7 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
     ...(!singleSite && kind === 'frequency' ? { rowGroup: 'frequency' as const } : {}),
     ...(!singleSite && kind === 'power-factor' ? { rowGroup: 'frequency' as const } : {}),
     ...(!singleSite ? { group: 'chart' as const } : {}),
-    ...(singleSite && ['phase-voltage', 'phase-current', 'phase-voltage-imbalance', 'phase-current-imbalance', 'frequency'].includes(kind)
+    ...(singleSite && ['phase-voltage', 'phase-current', 'phase-voltage-imbalance', 'phase-current-imbalance', 'frequency', 'ac-energy'].includes(kind)
       ? { rowGroup: 'site-measurements' as const } : {}),
     content: rows ? <Card className="sb-dashboard-panel sb-multisite-trend">
       <div className="sb-panel-title"><div><h3>{title}</h3>

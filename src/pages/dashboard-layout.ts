@@ -3,11 +3,10 @@ type GroupablePanel = { group?: SensorGroup };
 
 export function orderGlobalPanels<T extends { id: string }>(panels: T[]): T[] {
   const order = [
-    'total-fuel', 'average-fuel', 'generator-sites', 'power-draw', 'power-factor', 'power-reporting',
-    'ac-availability', 'dc-availability',
+    'total-fuel', 'average-fuel', 'power-draw', 'power-factor', 'power-reporting', 'ac-availability',
     'fuel-trend', 'fuel-by-site',
     'power-trend', 'power-by-site',
-    'ac-energy-by-site', 'ac-availability', 'measurement-phase-voltage', 'measurement-phase-voltage-imbalance',
+    'ac-energy-by-site', 'measurement-phase-voltage', 'measurement-phase-voltage-imbalance',
     'measurement-phase-current', 'measurement-phase-current-imbalance', 'measurement-frequency',
     'dc-availability', 'battery-voltage-by-site', 'measurement-battery-voltage',
     'generator-sites', 'measurement-runtime',
@@ -42,10 +41,10 @@ export function measurementRowRange(
     }
     end++;
   }
-  if (end - start === 5) {
+  if (end - start === 6) {
     return { start, end };
   }
-  return end > start ? { start, end: start + 5 } : undefined;
+  return end > start ? { start, end: start + 6 } : undefined;
 }
 
 export function reconcilePanelOrder(
