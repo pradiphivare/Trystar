@@ -38,7 +38,7 @@
 .sb-summary-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
 }
@@ -132,7 +132,7 @@
 
 .sb-summary-row .sb-multisite-metric,
 .sb-summary-row .sb-summary-panel {
-  min-height: 72px;
+  min-height: 64px;
   height: auto;
   padding: 10px !important;
 }
@@ -319,7 +319,7 @@
 }
 
 .sb-panel-frame .sb-multisite-trend .sb-chart-compact .sb-chart-interactive {
-  height: 150px;
+  height: 120px;
   min-height: 0;
 }
 

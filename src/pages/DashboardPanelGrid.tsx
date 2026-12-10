@@ -185,7 +185,7 @@ export function DashboardPanelGrid({ panels, storageKey }: {
   const mapThenSummary = contentOrder[0] === 'global-globe' && contentOrder[1] === 'global-attention';
   const summaryRow = summaryIds.length > 0
     ? <div className="sb-summary-row" key={`summary-${summaryIds.join('-')}`}>{summaryIds
-        .filter(id => ['total-fuel', 'average-fuel', 'power-draw', 'power-reporting', 'ac-availability'].includes(id))
+        .filter(id => ['total-fuel', 'average-fuel', 'power-draw', 'power-reporting', 'ac-availability', 'dc-availability'].includes(id))
         .map(renderPanel)}</div>
     : null;
   if (summaryRow && !mapThenSummary) {
@@ -195,18 +195,19 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     if (mapThenSummary && index === 2 && summaryRow) {
       items.push(summaryRow);
     }
-    const timeseriesPanel = panelById.get(contentOrder[index]);
-    if (timeseriesPanel?.rowGroup === 'timeseries') {
+    const chartPanel = panelById.get(contentOrder[index]);
+    if (chartPanel?.group === 'chart' || chartPanel?.group === 'visual') {
       const ids: string[] = [];
       while (ids.length < 6 && index < contentOrder.length) {
         const candidate = panelById.get(contentOrder[index]);
-        if (candidate?.rowGroup !== 'timeseries') {
+        if (candidate?.rowGroup === 'full'
+          || (candidate?.group !== 'chart' && candidate?.group !== 'visual')) {
           break;
         }
         ids.push(contentOrder[index]);
         index++;
       }
-      items.push(<div className="sb-six-chart-row" key={`timeseries-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      items.push(<div className="sb-six-chart-row" key={`chart-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
     const fullPanel = panelById.get(contentOrder[index]);
