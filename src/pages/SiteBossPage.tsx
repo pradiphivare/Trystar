@@ -768,14 +768,6 @@ export function SiteBossPage({ meta }: AppRootProps<SiteBossPluginSettings>) {
     document.getElementById('sb-global-globe')?.scrollIntoView({ block: 'start' });
   };
   const dashboardPanels: DashboardPanel[] = dashboard && selected ? [
-    ...(selected.kind !== 'site' ? SUMMARY_PANEL_DEFINITIONS.map(definition => ({
-      id: `summary-${definition.id}`,
-      title: definition.title,
-      info: summaryInformation[definition.field],
-      columns: 2,
-      rowGroup: 'summary' as const,
-      content: <SummaryPanel title={definition.title} value={dashboard.summary[definition.field]} tone={definition.tone} />,
-    })) : []),
     ...(selected.kind !== 'site' ? [
       { id: 'global-globe', title: 'Global site globe', columns: 8, info: panelInformation.globe, content: <GlobalGlobePanel
         sites={dashboard.siteHealth} summary={dashboard.summary} alarmCounts={dashboard.alarmSeverityCounts}
@@ -1035,9 +1027,9 @@ function multiSitePanelsForLayout(
       content: <MultiSiteMetricPanel title="Sites reporting power" value={powerSummary.sites} detail="Valid site buckets, selected range" /> },
     { id: 'ac-energy-by-site', title: 'Daily AC energy by site', columns: 6, group: 'chart', rowGroup: 'bar-chart', info: panelInformation.acEnergyBySite,
       content: <ACEnergyBySiteChart rows={data.trends ?? []} sites={sites} /> },
-    { id: 'ac-availability', title: 'AC reporting availability', columns: 2, rowGroup: 'summary', info: panelInformation.acAvailability,
+    { id: 'ac-availability', title: 'AC reporting availability', columns: 2, info: panelInformation.acAvailability,
       content: <ReportingAvailabilityPanel title="AC reporting availability" rows={data.trends ?? []} kind="ac-energy" totalSites={sites.length} /> },
-    { id: 'dc-availability', title: 'Battery/DC reporting availability', columns: 2, rowGroup: 'summary', info: panelInformation.dcAvailability,
+    { id: 'dc-availability', title: 'Battery/DC reporting availability', columns: 2, info: panelInformation.dcAvailability,
       content: <ReportingAvailabilityPanel title="Battery/DC reporting availability" rows={data.trends ?? []} kind="battery-voltage" totalSites={sites.length} /> },
     { id: 'battery-voltage-by-site', title: 'Battery voltage by site', columns: 6, group: 'chart', rowGroup: 'bar-chart', info: panelInformation.batteryVoltageBySite,
       content: <BatteryVoltageBySiteChart rows={data.trends ?? []} sites={sites} /> },
