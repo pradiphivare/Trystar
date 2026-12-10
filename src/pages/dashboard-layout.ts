@@ -3,7 +3,7 @@ type GroupablePanel = { group?: SensorGroup };
 
 export function orderGlobalPanels<T extends { id: string }>(panels: T[]): T[] {
   const order = [
-    'total-fuel', 'average-fuel', 'generator-sites', 'power-draw', 'power-factor', 'power-reporting',
+    'total-fuel', 'average-fuel', 'generator-sites', 'power-draw', 'power-factor', 'power-reporting', 'ac-availability', 'dc-availability',
     'fuel-trend', 'fuel-by-site', 'fuel-events',
     'power-trend', 'power-by-site',
     'ac-energy-by-site', 'ac-availability', 'measurement-phase-voltage', 'measurement-phase-voltage-imbalance',
