@@ -263,6 +263,7 @@ function buildMultiSitePanelQueries(selection: SiteSelection, interval: string):
   current: SqlQuery;
   trends: SqlQuery;
   equipment: SqlQuery;
+  fuelEvents: SqlQuery;
 } {
   const cte = selectedSitesCte(selection);
   const measured = `metadata AS (
@@ -321,6 +322,45 @@ measured AS (
   FROM classified WHERE kind IS NOT NULL
 )`;
   return {
+    fuelEvents: {
+      format: 'table',
+      rawSql: `${cte},
+fuel_metadata AS (
+  SELECT n."serialNo", n.sensorcode, LOWER(MIN(NULLIF(BTRIM(n.unit), ''))) AS unit
+  FROM "SensorNames" n
+  JOIN selected_sites st ON st."serialNo" = n."serialNo"
+  WHERE n.sensorcode IN (145,151,232,234)
+    AND COALESCE(n.disabled, false) = false
+  GROUP BY n."serialNo", n.sensorcode
+),
+fuel_readings AS (
+  SELECT s."serialNo", s."timestamp",
+    s.value * CASE WHEN fm.unit IN ('gal','gallon','gallons') THEN 3.785411784 ELSE 1 END AS value_l
+  FROM "Sensors" s
+  JOIN fuel_metadata fm ON fm."serialNo" = s."serialNo" AND fm.sensorcode = s.sensorcode
+  WHERE s."timestamp" >= NOW() - INTERVAL '24 hours' AND s."timestamp" <= NOW()
+),
+events AS (
+  SELECT "serialNo", "timestamp", value_l,
+    LAG(value_l) OVER (PARTITION BY "serialNo" ORDER BY "timestamp") AS before_l
+  FROM fuel_readings
+),
+changes AS (
+  SELECT "serialNo", "timestamp", before_l, value_l, value_l - before_l AS change_l
+  FROM events
+  WHERE before_l IS NOT NULL AND ABS(value_l - before_l) >= 50
+)
+SELECT st.ip AS site,
+  c."timestamp" AS time,
+  ROUND(c.before_l::numeric, 2) AS before_l,
+  ROUND(c.value_l::numeric, 2) AS after_l,
+  ROUND(c.change_l::numeric, 2) AS change_l,
+  CASE WHEN c.change_l > 0 THEN 'Refill' ELSE 'Possible Theft/Drain' END AS event
+FROM changes c
+JOIN "Sites" st ON st."serialNo" = c."serialNo"
+ORDER BY c."timestamp" DESC
+LIMIT 100`,
+    },
     equipment: {
       format: 'table',
       rawSql: `${cte},
@@ -902,12 +942,13 @@ export async function queryMultiSitePanels(
       {
         A: queries.current,
         C: queries.equipment,
+        E: queries.fuelEvents,
       },
       datasourceUid,
       timeRange,
       { cacheTtlMs: 1_000, forceRefresh }
     ).then(result => {
-      onProgress?.({ current: result.A, equipment: result.C });
+      onProgress?.({ current: result.A, equipment: result.C, fuelEvents: result.E });
       return result;
     }),
     loadCached(
@@ -942,6 +983,7 @@ export async function queryMultiSitePanels(
     current: snapshotResult.value.A,
     trends: trendResult.value.A,
     equipment: snapshotResult.value.C,
+    fuelEvents: snapshotResult.value.E,
   };
 }
 

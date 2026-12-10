@@ -88,6 +88,7 @@ export type MultiSitePanelResults = {
   current: QueryRow[];
   trends: QueryRow[];
   equipment: QueryRow[];
+  fuelEvents: QueryRow[];
 };
 export type SiteAlarmResults = { counts: AlarmSeverityCounts; alarms: QueryRow[] };
 export type SiteBossPluginSettings = KeyValue & {

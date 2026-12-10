@@ -1032,6 +1032,16 @@ function multiSitePanelsForLayout(
       </Card> },
     { id: 'power-reporting', title: 'Sites reporting power', columns: 2, insertAfter: 'power-factor', info: panelInformation.powerReporting,
       content: <MultiSiteMetricPanel title="Sites reporting power" value={powerSummary.sites} detail="Valid site buckets, selected range" /> },
+    { id: 'ac-energy-by-site', title: 'Daily AC energy by site', columns: 6, group: 'chart', info: panelInformation.acEnergyBySite,
+      content: <ACEnergyBySiteChart rows={data.trends ?? []} sites={sites} /> },
+    { id: 'ac-availability', title: 'AC reporting availability', columns: 2, info: panelInformation.acAvailability,
+      content: <ReportingAvailabilityPanel title="AC reporting availability" rows={data.trends ?? []} kind="ac-energy" totalSites={sites.length} /> },
+    { id: 'dc-availability', title: 'Battery/DC reporting availability', columns: 2, info: panelInformation.dcAvailability,
+      content: <ReportingAvailabilityPanel title="Battery/DC reporting availability" rows={data.trends ?? []} kind="battery-voltage" totalSites={sites.length} /> },
+    { id: 'battery-voltage-by-site', title: 'Battery voltage by site', columns: 6, group: 'chart', info: panelInformation.batteryVoltageBySite,
+      content: <BatteryVoltageBySiteChart rows={data.trends ?? []} sites={sites} /> },
+    { id: 'fuel-events', title: 'Fuel refill / sudden-loss events', columns: 12, group: 'chart', info: panelInformation.fuelEvents,
+      content: <FuelEventTable rows={data.fuelEvents ?? []} /> },
     { id: 'fuel-trend', title: 'Total fuel level trend', columns: 3, group: 'chart', info: panelInformation.fuelTrend, content: <Card className="sb-dashboard-panel sb-multisite-trend">
         <div className="sb-panel-title">
           <div>
@@ -1054,8 +1064,10 @@ function multiSitePanelsForLayout(
       content: <PowerBySiteChart bars={powerBars} ambiguousSites={powerSummary.ambiguousSites} /> },
   ];
   return panels.map(panel => {
-    const needsTrends = ['power-draw', 'power-reporting', 'fuel-trend', 'power-trend', 'power-by-site'].includes(panel.id);
-    const ready = needsTrends ? data.trends !== undefined : data.current !== undefined && data.equipment !== undefined;
+    const needsTrends = ['power-draw', 'power-reporting', 'fuel-trend', 'power-trend', 'power-by-site', 'ac-energy-by-site', 'ac-availability', 'dc-availability', 'battery-voltage-by-site'].includes(panel.id);
+    const ready = panel.id === 'fuel-events'
+      ? data.fuelEvents !== undefined
+      : needsTrends ? data.trends !== undefined : data.current !== undefined && data.equipment !== undefined;
     return ready ? panel : { ...panel, content: pendingPanel(panel.title, failed) };
   });
 }
@@ -1164,6 +1176,125 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
         onTimeRangeSelect={onTimeRangeSelect} compact showLegend />
     </Card> : pendingPanel(title, failed),
   }));
+}
+
+function ACEnergyBySiteChart({ rows, sites }: { rows: QueryRow[]; sites: SiteHealth[] }) {
+  const bars = useMemo(() => {
+    const names = new Map(sites.map(site => [site.serial_no, site.ip_address || site.site_name || site.serial_no]));
+    const readings = new Map<string, Array<{ time: number; value: number }>>();
+    for (const row of rows) {
+      if (row.kind !== 'ac-energy' || typeof row.serial_no !== 'string') {
+        continue;
+      }
+      const time = numericValue(row.time);
+      const value = numericValue(row.value);
+      if (time === undefined || value === undefined) {
+        continue;
+      }
+      const entries = readings.get(row.serial_no) ?? [];
+      entries.push({ time, value });
+      readings.set(row.serial_no, entries);
+    }
+    const result: SiteBar[] = [];
+    for (const [serialNo, entries] of readings) {
+      const ordered = [...entries].sort((left, right) => left.time - right.time);
+      if (ordered.length < 2) {
+        continue;
+      }
+      const first = ordered[0];
+      const last = ordered[ordered.length - 1];
+      const elapsedHours = (last.time - first.time) / 3_600_000;
+      if (elapsedHours <= 0) {
+        continue;
+      }
+      const increase = last.value - first.value;
+      if (!Number.isFinite(increase) || increase < 0) {
+        continue;
+      }
+      result.push({
+        key: serialNo,
+        site: names.get(serialNo) ?? serialNo,
+        sensor: 'AC energy',
+        unit: 'kWh',
+        value: increase / elapsedHours * 24,
+        time: last.time,
+      });
+    }
+    return result.sort((left, right) => left.site.localeCompare(right.site, undefined, { numeric: true }));
+  }, [rows, sites]);
+  return <Card className="sb-dashboard-panel sb-multisite-trend">
+    <div className="sb-panel-title"><div><h3>Daily AC energy by site</h3></div></div>
+    <SiteBarChart bars={bars} axisLabel="AC energy (kWh/day)" emptyMessage="Not enough cumulative AC energy readings to calculate daily values." />
+  </Card>;
+}
+
+function BatteryVoltageBySiteChart({ rows, sites }: { rows: QueryRow[]; sites: SiteHealth[] }) {
+  const bars = useMemo(() => {
+    const names = new Map(sites.map(site => [site.serial_no, site.ip_address || site.site_name || site.serial_no]));
+    const latest = new Map<string, { time: number; value: number }>();
+    for (const row of rows) {
+      if (row.kind !== 'battery-voltage' || typeof row.serial_no !== 'string') {
+        continue;
+      }
+      const time = numericValue(row.time);
+      const value = numericValue(row.value);
+      if (time === undefined || value === undefined) {
+        continue;
+      }
+      const previous = latest.get(row.serial_no);
+      if (!previous || time > previous.time) {
+        latest.set(row.serial_no, { time, value });
+      }
+    }
+    return [...latest.entries()].map(([serialNo, reading]) => ({
+      key: serialNo,
+      site: names.get(serialNo) ?? serialNo,
+      sensor: 'Battery voltage',
+      unit: 'V',
+      value: reading.value,
+      time: reading.time,
+    })).sort((left, right) => left.site.localeCompare(right.site, undefined, { numeric: true }));
+  }, [rows, sites]);
+  return <Card className="sb-dashboard-panel sb-multisite-trend">
+    <div className="sb-panel-title"><div><h3>Battery voltage by site</h3></div></div>
+    <SiteBarChart bars={bars} axisLabel="Battery voltage (V)" emptyMessage="No battery-voltage readings in the selected range." />
+  </Card>;
+}
+
+function ReportingAvailabilityPanel({ title, rows, kind, totalSites }: {
+  title: string;
+  rows: QueryRow[];
+  kind: 'ac-energy' | 'battery-voltage';
+  totalSites: number;
+}) {
+  const reportingSites = new Set(rows.filter(row => row.kind === kind && typeof row.serial_no === 'string').map(row => String(row.serial_no))).size;
+  const percent = totalSites > 0 ? reportingSites / totalSites * 100 : undefined;
+  return <Card className="sb-dashboard-panel sb-multisite-metric">
+    <h3>{title}</h3>
+    <strong>{percent === undefined ? '—' : `${formatNumber(percent)}%`}</strong>
+    <small>{reportingSites} of {totalSites} sites report this measurement in the selected range</small>
+  </Card>;
+}
+
+function FuelEventTable({ rows }: { rows: QueryRow[] }) {
+  return <Card className="sb-dashboard-panel sb-stacked-panel">
+    <div className="sb-panel-title"><div><h3>Fuel refill / sudden-loss events</h3></div></div>
+    {rows.length === 0
+      ? <div className="sb-no-data">No fuel changes of at least 50 L found in the last 24 hours.</div>
+      : <div className="sb-global-sites-table">
+        <table>
+          <thead><tr><th>Site</th><th>Time</th><th>Before (L)</th><th>After (L)</th><th>Change (L)</th><th>Event</th></tr></thead>
+          <tbody>{rows.map((row, index) => <tr key={`${String(row.site)}-${String(row.time)}-${index}`}>
+            <td>{String(row.site ?? '—')}</td>
+            <td>{formatTimestamp(row.time)}</td>
+            <td>{formatNumber(row.before_l)}</td>
+            <td>{formatNumber(row.after_l)}</td>
+            <td>{formatNumber(row.change_l)}</td>
+            <td>{String(row.event ?? '—')}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>}
+  </Card>;
 }
 
 function FuelBySiteChart({ equipment, sites }: { equipment: QueryRow[]; sites: SiteHealth[] }) {

@@ -28,6 +28,11 @@ export const panelInformation = {
   powerTrend: { shows: 'Total power draw in kW over time.', source: 'Bucket averages in the selected time range; sites with multiple reporting sensors in the range are excluded. W values are converted to kW.' },
   fuelBySite: { shows: 'Latest reported fuel reading for each qualifying sensor, displayed in litres.', source: 'Readings from the last 20 minutes; gallons are converted at 1 US gallon = 3.785411784 litres. Conflicting metadata and missing units are excluded.', note: 'Scroll to see all sites.' },
   powerBySite: { shows: 'Latest valid power bucket average for each reporting site and sensor.', source: 'Selected time range; W values are converted to kW. An empty unit is treated as kW only for the exact sensor name Total Power KW.', note: 'Multiple sensors are shown separately; sites with multiple reporting sensors are excluded from total power.' },
+  fuelEvents: { shows: 'Fuel refill and sudden-loss events detected from consecutive fuel readings.', source: 'Fuel sensor codes 145, 151, 232 and 234 over the last 24 hours; gallon readings are converted to litres.', note: 'A change of at least 50 litres is shown. Possible theft/drain is a heuristic, not an alarm verdict.' },
+  acEnergyBySite: { shows: 'Estimated AC energy for the selected time range and per reporting site.', source: 'Cumulative WH-total AC meter readings converted to kWh using the first and last reading for each sensor.' },
+  acAvailability: { shows: 'Percentage of selected sites with a recent AC-energy sensor reading.', source: 'Reporting availability only; not mains availability or grid uptime.' },
+  dcAvailability: { shows: 'Percentage of selected sites with a recent battery/DC sensor reading.', source: 'Reporting availability only; not rectifier uptime or DC service availability.' },
+  batteryVoltageBySite: { shows: 'Latest battery voltage available for reporting sites.', source: 'Battery-voltage sensor readings averaged in time buckets within the selected range.' },
   stateTimeline: { shows: 'Recorded sensor alarm and clear transitions over time.', source: 'Alarm and cleared-alarm events within the selected time range.' },
 };
 
