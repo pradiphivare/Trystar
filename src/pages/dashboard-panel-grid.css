@@ -35,6 +35,43 @@
   min-width: 0;
 }
 
+.sb-summary-row {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+
+.sb-bar-row {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+}
+
+.sb-bar-row > .sb-panel-frame {
+  grid-column: span 6;
+  min-width: 0;
+}
+
+.sb-bar-row > .sb-panel-frame[data-panel-id="fuel-events"] {
+  grid-column: span 12;
+}
+
+.sb-summary-row > .sb-panel-frame {
+  grid-column: auto;
+  min-width: 0;
+}
+
+.sb-summary-row .sb-multisite-metric,
+.sb-summary-row .sb-summary-panel {
+  min-height: 112px;
+  height: 112px;
+  padding: 10px !important;
+}
+
 .sb-measurement-row > .sb-panel-frame {
   grid-column: auto;
 }

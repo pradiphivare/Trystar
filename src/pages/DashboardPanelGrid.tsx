@@ -11,7 +11,7 @@ export type DashboardPanel = {
   content: React.ReactNode;
   info: PanelInformation;
   group?: 'stat' | 'chart' | 'visual';
-  rowGroup?: 'site-measurements';
+  rowGroup?: 'site-measurements' | 'summary' | 'bar-chart';
   insertAfter?: string;
 };
 
@@ -181,6 +181,26 @@ export function DashboardPanelGrid({ panels, storageKey }: {
   const measurementRange = measurementRowRange(visibleOrder, panelById, layout.sizes);
   const combineSiteLayouts = canCombineSiteLayouts(measurementRange, sensorRange);
   for (let index = 0; index < visibleOrder.length;) {
+    const summaryPanel = panelById.get(visibleOrder[index]);
+    if (summaryPanel?.rowGroup === 'summary') {
+      const ids: string[] = [];
+      while (panelById.get(visibleOrder[index])?.rowGroup === 'summary') {
+        ids.push(visibleOrder[index]);
+        index++;
+      }
+      items.push(<div className="sb-summary-row" key={`summary-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      continue;
+    }
+    const barPanel = panelById.get(visibleOrder[index]);
+    if (barPanel?.rowGroup === 'bar-chart') {
+      const ids: string[] = [];
+      while (panelById.get(visibleOrder[index])?.rowGroup === 'bar-chart') {
+        ids.push(visibleOrder[index]);
+        index++;
+      }
+      items.push(<div className="sb-bar-row" key={`bar-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      continue;
+    }
     if (combineSiteLayouts && measurementRange && sensorRange && index === measurementRange.start) {
       items.push(<div className="sb-custom-grid sb-site-sensors-with-measurements" key="site-sensors-with-measurements">
         <div className="sb-sensor-sidebar">
