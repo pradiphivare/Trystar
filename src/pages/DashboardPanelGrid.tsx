@@ -184,7 +184,7 @@ export function DashboardPanelGrid({ panels, storageKey }: {
   const combineSiteLayouts = canCombineSiteLayouts(measurementRange, sensorRange);
   const mapThenSummary = contentOrder[0] === 'global-globe' && contentOrder[1] === 'global-attention';
   const summaryRow = summaryIds.length > 0
-    ? <div className="sb-summary-row" key={`summary-${summaryIds.join('-')}`}>{summaryIds.slice(0, 6).map(renderPanel)}</div>
+    ? <div className="sb-summary-row" key={`summary-${summaryIds.join('-')}`}>{summaryIds.slice(0, 5).map(renderPanel)}</div>
     : null;
   if (summaryRow && !mapThenSummary) {
     items.push(summaryRow);
@@ -193,15 +193,23 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     if (mapThenSummary && index === 2 && summaryRow) {
       items.push(summaryRow);
     }
-    const domainPanel = panelById.get(contentOrder[index]);
-    if (domainPanel?.rowGroup && ['fuel', 'power', 'phase-voltage', 'phase-current', 'frequency', 'battery'].includes(domainPanel.rowGroup)) {
-      const rowGroup = domainPanel.rowGroup;
+    const chartPanel = panelById.get(contentOrder[index]);
+    if (chartPanel?.group === 'chart'
+      || ['fuel', 'power', 'phase-voltage', 'phase-current', 'frequency', 'battery', 'bar-chart'].includes(chartPanel?.rowGroup ?? '')) {
       const ids: string[] = [];
-      while (panelById.get(contentOrder[index])?.rowGroup === rowGroup) {
+      while (ids.length < 6 && index < contentOrder.length) {
+        const candidate = panelById.get(contentOrder[index]);
+        if (candidate?.rowGroup === 'full') {
+          break;
+        }
+        if (!(candidate?.group === 'chart'
+          || ['fuel', 'power', 'phase-voltage', 'phase-current', 'frequency', 'battery', 'bar-chart'].includes(candidate?.rowGroup ?? ''))) {
+          break;
+        }
         ids.push(contentOrder[index]);
         index++;
       }
-      items.push(<div className={`sb-domain-row sb-domain-${rowGroup}`} key={`domain-${rowGroup}-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      items.push(<div className="sb-six-chart-row" key={`chart-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
     const fullPanel = panelById.get(contentOrder[index]);

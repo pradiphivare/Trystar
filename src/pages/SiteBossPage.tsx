@@ -1007,13 +1007,13 @@ function multiSitePanelsForLayout(
   const panels: DashboardPanel[] = [
     { id: 'total-fuel', title: 'Reported fuel total', columns: 3, rowGroup: 'summary', info: panelInformation.totalFuel, content: <MultiSiteMetricPanel title="Reported fuel total" value={fuelTotal} unit="L" detail="One qualifying litre sensor per site, last 20 minutes" /> },
     { id: 'average-fuel', title: 'Average reported fuel per site', columns: 3, rowGroup: 'summary', info: panelInformation.averageFuel, content: <MultiSiteMetricPanel title="Average reported fuel per site" value={fuelAverage} unit="L" detail="One qualifying litre sensor per reporting site" /> },
-    { id: 'generator-sites', title: 'Sites running on generator', columns: 3, rowGroup: 'battery', info: panelInformation.generatorSites, content: <MultiSiteMetricPanel
+    { id: 'generator-sites', title: 'Sites running on generator', columns: 2, rowGroup: 'summary', info: panelInformation.generatorSites, content: <MultiSiteMetricPanel
         title="Sites running on generator"
         value={generatorSites}
         detail={generator.reporting > 0 ? `${formatNumber(generator.reporting)} sites with recognized generator state` : 'No recognized generator states'}
       /> },
     { id: 'power-draw', title: 'Total power draw', columns: 3, rowGroup: 'summary', info: panelInformation.powerDraw, content: <MultiSiteMetricPanel title="Total power draw" value={powerSummary.total} unit="kW" detail="Unambiguous site buckets, selected range" /> },
-    { id: 'power-factor', title: 'Average power factor', columns: 3, rowGroup: 'summary', info: panelInformation.powerFactor, content: <Card className="sb-dashboard-panel sb-multisite-metric">
+    { id: 'power-factor', title: 'Average power factor', columns: 2, rowGroup: 'summary', info: panelInformation.powerFactor, content: <Card className="sb-dashboard-panel sb-multisite-metric">
         <h3>Average power factor</h3>
         <ThresholdGauge
           value={powerFactor ?? undefined}
@@ -1029,7 +1029,7 @@ function multiSitePanelsForLayout(
       content: <ACEnergyBySiteChart rows={data.trends ?? []} sites={sites} /> },
     { id: 'ac-availability', title: 'AC reporting availability', columns: 3, rowGroup: 'summary', info: panelInformation.acAvailability,
       content: <ReportingAvailabilityPanel title="AC reporting availability" rows={data.trends ?? []} kind="ac-energy" totalSites={sites.length} /> },
-    { id: 'dc-availability', title: 'Battery/DC reporting availability', columns: 3, rowGroup: 'battery', info: panelInformation.dcAvailability,
+    { id: 'dc-availability', title: 'Battery/DC reporting availability', columns: 2, rowGroup: 'summary', info: panelInformation.dcAvailability,
       content: <ReportingAvailabilityPanel title="Battery/DC reporting availability" rows={data.trends ?? []} kind="battery-voltage" totalSites={sites.length} /> },
     { id: 'battery-voltage-by-site', title: 'Battery voltage by site', columns: 4, rowGroup: 'battery', group: 'chart', info: panelInformation.batteryVoltageBySite,
       content: <BatteryVoltageBySiteChart rows={data.trends ?? []} sites={sites} /> },

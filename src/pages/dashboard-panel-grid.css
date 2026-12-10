@@ -38,7 +38,7 @@
 .sb-summary-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
 }
@@ -47,7 +47,7 @@
 .sb-full-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
   min-width: 0;
@@ -61,11 +61,11 @@
 .sb-domain-fuel > .sb-panel-frame,
 .sb-domain-phase-voltage > .sb-panel-frame,
 .sb-domain-phase-current > .sb-panel-frame {
-  grid-column: span 6;
+  grid-column: span 1;
 }
 
 .sb-domain-power > .sb-panel-frame {
-  grid-column: span 4;
+  grid-column: span 1;
 }
 
 .sb-domain-frequency > .sb-panel-frame {
@@ -113,6 +113,20 @@
 
 .sb-summary-row > .sb-panel-frame {
   grid-column: auto;
+  min-width: 0;
+}
+
+.sb-six-chart-row {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sb-six-chart-row > .sb-panel-frame {
+  grid-column: span 1;
   min-width: 0;
 }
 
@@ -232,7 +246,7 @@
 }
 
 .sb-sensor-layout.sb-sensor-flow {
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   grid-auto-rows: minmax(380px, auto);
 }
 
