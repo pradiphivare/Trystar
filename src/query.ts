@@ -350,7 +350,10 @@ events AS (
 changes AS (
   SELECT "serialNo", sensorcode, "timestamp", before_l, value_l, value_l - before_l AS change_l
   FROM events
-  WHERE before_l IS NOT NULL AND ABS(value_l - before_l) >= 50
+  WHERE before_l IS NOT NULL
+    AND before_l > 0
+    AND value_l > 0
+    AND ABS(value_l - before_l) >= 50
 )
 SELECT st.ip AS site,
   c.sensorcode,
@@ -358,7 +361,7 @@ SELECT st.ip AS site,
   ROUND(c.before_l::numeric, 2) AS before_l,
   ROUND(c.value_l::numeric, 2) AS after_l,
   ROUND(c.change_l::numeric, 2) AS change_l,
-  CASE WHEN c.change_l > 0 THEN 'Refill' ELSE 'Possible Theft/Drain' END AS event
+  CASE WHEN c.change_l > 0 THEN 'Refill' ELSE 'Sudden decrease' END AS event
 FROM changes c
 JOIN "Sites" st ON st."serialNo" = c."serialNo"
 ORDER BY c."timestamp" DESC
