@@ -188,10 +188,8 @@ export function DashboardPanelGrid({ panels, storageKey }: {
         ids.push(visibleOrder[index]);
         index++;
       }
-      for (let start = 0; start < ids.length; start += 6) {
-        const row = ids.slice(start, start + 6);
-        items.push(<div className="sb-summary-row" key={`summary-${row.join('-')}`}>{row.map(renderPanel)}</div>);
-      }
+      const row = ids.slice(0, 6);
+      items.push(<div className="sb-summary-row" key={`summary-${row.join('-')}`}>{row.map(renderPanel)}</div>);
       continue;
     }
     const domainPanel = panelById.get(visibleOrder[index]);
