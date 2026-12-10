@@ -21,7 +21,7 @@
 .sb-custom-grid {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: 12px;
   container-type: inline-size;
 }
@@ -47,7 +47,7 @@
   grid-column: span 12;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: stretch;
+  align-items: start;
   gap: 12px;
 }
 
@@ -77,8 +77,8 @@
 
 .sb-summary-row .sb-multisite-metric,
 .sb-summary-row .sb-summary-panel {
-  min-height: 104px;
-  height: 104px;
+  min-height: 88px;
+  height: auto;
   padding: 10px !important;
 }
 
@@ -91,7 +91,7 @@
 }
 
 .sb-measurement-row .sb-panel-frame .sb-multisite-trend .sb-chart-compact .sb-chart-interactive {
-  height: 145px;
+  height: 132px;
 }
 
 .sb-measurement-row .sb-chart-legend {
@@ -101,6 +101,27 @@
 
 .sb-measurement-row .sb-chart-empty {
   min-height: 50px;
+}
+
+.sb-panel-frame > .sb-multisite-trend,
+.sb-panel-frame > .sb-stacked-panel {
+  height: auto;
+  min-height: 0;
+}
+
+.sb-panel-frame > .sb-multisite-metric {
+  height: auto;
+  min-height: 88px;
+}
+
+.sb-bar-row .sb-panel-frame {
+  align-self: start;
+}
+
+.sb-fuel-events-row,
+.sb-fuel-events-row > .sb-panel-frame,
+.sb-fuel-events-row .sb-stacked-panel {
+  height: auto;
 }
 
 .sb-site-sensors-with-measurements {
