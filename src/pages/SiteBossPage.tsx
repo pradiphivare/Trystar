@@ -1158,7 +1158,7 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
     ...(kind === 'power-factor' ? { insertAfter: 'measurement-phase-voltage' } : {}),
     columns: 3,
     ...(!singleSite ? { group: 'chart' as const } : {}),
-    ...(singleSite && ['phase-voltage', 'phase-current', 'phase-voltage-imbalance', 'phase-current-imbalance', 'frequency', 'runtime', 'battery-voltage'].includes(kind)
+    ...(singleSite && ['phase-voltage', 'phase-current', 'phase-voltage-imbalance', 'phase-current-imbalance', 'frequency'].includes(kind)
       ? { rowGroup: 'site-measurements' as const } : {}),
     content: rows ? <Card className="sb-dashboard-panel sb-multisite-trend">
       <div className="sb-panel-title"><div><h3>{title}</h3>

@@ -42,7 +42,10 @@ export function measurementRowRange(
     }
     end++;
   }
-  return end > start ? { start, end } : undefined;
+  if (end - start === 5) {
+    return { start, end };
+  }
+  return end > start ? { start, end: start + 5 } : undefined;
 }
 
 export function reconcilePanelOrder(
