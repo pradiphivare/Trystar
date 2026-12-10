@@ -11,7 +11,7 @@ export type DashboardPanel = {
   content: React.ReactNode;
   info: PanelInformation;
   group?: 'stat' | 'chart' | 'visual';
-  rowGroup?: 'site-measurements' | 'summary' | 'bar-chart' | 'fuel' | 'power' | 'phase-voltage' | 'phase-current' | 'frequency' | 'battery' | 'full';
+  rowGroup?: 'site-measurements' | 'summary' | 'timeseries' | 'bar-chart' | 'full';
   insertAfter?: string;
 };
 
@@ -184,7 +184,9 @@ export function DashboardPanelGrid({ panels, storageKey }: {
   const combineSiteLayouts = canCombineSiteLayouts(measurementRange, sensorRange);
   const mapThenSummary = contentOrder[0] === 'global-globe' && contentOrder[1] === 'global-attention';
   const summaryRow = summaryIds.length > 0
-    ? <div className="sb-summary-row" key={`summary-${summaryIds.join('-')}`}>{summaryIds.slice(0, 5).map(renderPanel)}</div>
+    ? <div className="sb-summary-row" key={`summary-${summaryIds.join('-')}`}>{summaryIds
+        .filter(id => ['total-fuel', 'average-fuel', 'power-draw', 'power-reporting', 'ac-availability'].includes(id))
+        .map(renderPanel)}</div>
     : null;
   if (summaryRow && !mapThenSummary) {
     items.push(summaryRow);
@@ -193,23 +195,18 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     if (mapThenSummary && index === 2 && summaryRow) {
       items.push(summaryRow);
     }
-    const chartPanel = panelById.get(contentOrder[index]);
-    if (chartPanel?.group === 'chart'
-      || ['fuel', 'power', 'phase-voltage', 'phase-current', 'frequency', 'battery', 'bar-chart'].includes(chartPanel?.rowGroup ?? '')) {
+    const timeseriesPanel = panelById.get(contentOrder[index]);
+    if (timeseriesPanel?.rowGroup === 'timeseries') {
       const ids: string[] = [];
       while (ids.length < 6 && index < contentOrder.length) {
         const candidate = panelById.get(contentOrder[index]);
-        if (candidate?.rowGroup === 'full') {
-          break;
-        }
-        if (!(candidate?.group === 'chart'
-          || ['fuel', 'power', 'phase-voltage', 'phase-current', 'frequency', 'battery', 'bar-chart'].includes(candidate?.rowGroup ?? ''))) {
+        if (candidate?.rowGroup !== 'timeseries') {
           break;
         }
         ids.push(contentOrder[index]);
         index++;
       }
-      items.push(<div className="sb-six-chart-row" key={`chart-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      items.push(<div className="sb-six-chart-row" key={`timeseries-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
     const fullPanel = panelById.get(contentOrder[index]);
@@ -225,18 +222,11 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     const barPanel = panelById.get(contentOrder[index]);
     if (barPanel?.rowGroup === 'bar-chart') {
       const ids: string[] = [];
-      while (panelById.get(contentOrder[index])?.rowGroup === 'bar-chart') {
+      while (ids.length < 6 && panelById.get(contentOrder[index])?.rowGroup === 'bar-chart') {
         ids.push(contentOrder[index]);
         index++;
       }
-      const fuelEvents = ids.find(id => id === 'fuel-events');
-      const regularIds = ids.filter(id => id !== 'fuel-events');
-      if (regularIds.length > 0) {
-        items.push(<div className="sb-bar-row" key={`bar-${regularIds.join('-')}`}>{regularIds.map(renderPanel)}</div>);
-      }
-      if (fuelEvents) {
-        items.push(<div className="sb-bar-row" key="fuel-events-row">{renderPanel(fuelEvents)}</div>);
-      }
+      items.push(<div className="sb-six-chart-row" key={`bar-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
     if (combineSiteLayouts && measurementRange && sensorRange && index === measurementRange.start) {
