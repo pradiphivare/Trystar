@@ -204,7 +204,7 @@ export function DashboardPanelGrid({ panels, storageKey }: {
         items.push(<div className="sb-bar-row" key={`bar-${regularIds.join('-')}`}>{regularIds.map(renderPanel)}</div>);
       }
       if (fuelEvents) {
-        items.push(<div className="sb-fuel-events-row" key="fuel-events-row">{renderPanel(fuelEvents)}</div>);
+        items.push(<div className="sb-bar-row" key="fuel-events-row">{renderPanel(fuelEvents)}</div>);
       }
       continue;
     }

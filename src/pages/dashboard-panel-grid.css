@@ -46,27 +46,27 @@
 .sb-bar-row {
   grid-column: span 12;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
 }
 
 .sb-bar-row > .sb-panel-frame {
-  grid-column: span 6;
+  grid-column: span 1;
   min-width: 0;
 }
 
 .sb-bar-row > .sb-panel-frame[data-panel-id="fuel-events"] {
-  grid-column: span 12;
+  grid-column: span 1;
 }
 
 .sb-fuel-events-row {
-  grid-column: span 12;
+  grid-column: span 3;
   min-width: 0;
 }
 
 .sb-fuel-events-row > .sb-panel-frame {
-  grid-column: span 12;
+  grid-column: span 3;
   min-width: 0;
 }
 
