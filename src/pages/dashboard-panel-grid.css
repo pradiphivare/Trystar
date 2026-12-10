@@ -43,6 +43,44 @@
   gap: 12px;
 }
 
+.sb-domain-row,
+.sb-full-row {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sb-domain-row > .sb-panel-frame,
+.sb-full-row > .sb-panel-frame {
+  min-width: 0;
+}
+
+.sb-domain-fuel > .sb-panel-frame,
+.sb-domain-power > .sb-panel-frame,
+.sb-domain-phase-voltage > .sb-panel-frame,
+.sb-domain-phase-current > .sb-panel-frame {
+  grid-column: span 6;
+}
+
+.sb-domain-frequency > .sb-panel-frame {
+  grid-column: span 8;
+}
+
+.sb-domain-frequency > .sb-panel-frame:last-child {
+  grid-column: span 4;
+}
+
+.sb-domain-battery > .sb-panel-frame {
+  grid-column: span 4;
+}
+
+.sb-full-row > .sb-panel-frame {
+  grid-column: span 12;
+}
+
 .sb-bar-row {
   grid-column: span 12;
   display: grid;
@@ -266,6 +304,18 @@
 .sb-panel-frame .sb-multisite-trend .sb-chart-compact .sb-chart-interactive {
   height: 180px;
   min-height: 0;
+}
+
+.sb-domain-phase-voltage .sb-chart-legend,
+.sb-domain-phase-current .sb-chart-legend {
+  max-height: 48px;
+  overflow-y: auto;
+}
+
+.sb-domain-phase-voltage .sb-chart-interactive,
+.sb-domain-phase-current .sb-chart-interactive {
+  height: 190px;
+  min-height: 190px;
 }
 
 .sb-panel-frame .sb-sensor-timeseries .sb-sensor-current {

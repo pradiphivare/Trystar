@@ -11,7 +11,7 @@ export type DashboardPanel = {
   content: React.ReactNode;
   info: PanelInformation;
   group?: 'stat' | 'chart' | 'visual';
-  rowGroup?: 'site-measurements' | 'summary' | 'bar-chart';
+  rowGroup?: 'site-measurements' | 'summary' | 'bar-chart' | 'fuel' | 'power' | 'phase-voltage' | 'phase-current' | 'frequency' | 'battery' | 'full';
   insertAfter?: string;
 };
 
@@ -192,6 +192,27 @@ export function DashboardPanelGrid({ panels, storageKey }: {
         const row = ids.slice(start, start + 6);
         items.push(<div className="sb-summary-row" key={`summary-${row.join('-')}`}>{row.map(renderPanel)}</div>);
       }
+      continue;
+    }
+    const domainPanel = panelById.get(visibleOrder[index]);
+    if (domainPanel?.rowGroup && ['fuel', 'power', 'phase-voltage', 'phase-current', 'frequency', 'battery'].includes(domainPanel.rowGroup)) {
+      const rowGroup = domainPanel.rowGroup;
+      const ids: string[] = [];
+      while (panelById.get(visibleOrder[index])?.rowGroup === rowGroup) {
+        ids.push(visibleOrder[index]);
+        index++;
+      }
+      items.push(<div className={`sb-domain-row sb-domain-${rowGroup}`} key={`domain-${rowGroup}-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      continue;
+    }
+    const fullPanel = panelById.get(visibleOrder[index]);
+    if (fullPanel?.rowGroup === 'full') {
+      const ids: string[] = [];
+      while (panelById.get(visibleOrder[index])?.rowGroup === 'full') {
+        ids.push(visibleOrder[index]);
+        index++;
+      }
+      items.push(<div className="sb-full-row" key={`full-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
     const barPanel = panelById.get(visibleOrder[index]);

@@ -1025,17 +1025,17 @@ function multiSitePanelsForLayout(
       </Card> },
     { id: 'power-reporting', title: 'Sites reporting power', columns: 3, rowGroup: 'summary', insertAfter: 'power-factor', info: panelInformation.powerReporting,
       content: <MultiSiteMetricPanel title="Sites reporting power" value={powerSummary.sites} detail="Valid site buckets, selected range" /> },
-    { id: 'ac-energy-by-site', title: 'Daily AC energy by site', columns: 3, group: 'chart', rowGroup: 'bar-chart', info: panelInformation.acEnergyBySite,
+    { id: 'ac-energy-by-site', title: 'Daily AC energy by site', columns: 4, rowGroup: 'power', group: 'chart', info: panelInformation.acEnergyBySite,
       content: <ACEnergyBySiteChart rows={data.trends ?? []} sites={sites} /> },
     { id: 'ac-availability', title: 'AC reporting availability', columns: 3, rowGroup: 'summary', info: panelInformation.acAvailability,
       content: <ReportingAvailabilityPanel title="AC reporting availability" rows={data.trends ?? []} kind="ac-energy" totalSites={sites.length} /> },
     { id: 'dc-availability', title: 'Battery/DC reporting availability', columns: 3, rowGroup: 'summary', info: panelInformation.dcAvailability,
       content: <ReportingAvailabilityPanel title="Battery/DC reporting availability" rows={data.trends ?? []} kind="battery-voltage" totalSites={sites.length} /> },
-    { id: 'battery-voltage-by-site', title: 'Battery voltage by site', columns: 3, group: 'chart', rowGroup: 'bar-chart', info: panelInformation.batteryVoltageBySite,
+    { id: 'battery-voltage-by-site', title: 'Battery voltage by site', columns: 4, rowGroup: 'battery', group: 'chart', info: panelInformation.batteryVoltageBySite,
       content: <BatteryVoltageBySiteChart rows={data.trends ?? []} sites={sites} /> },
-    { id: 'fuel-events', title: 'Fuel refill / sudden-loss events', columns: 3, group: 'chart', rowGroup: 'bar-chart', info: panelInformation.fuelEvents,
+    { id: 'fuel-events', title: 'Fuel refill / sudden-loss events', columns: 12, rowGroup: 'full', group: 'chart', info: panelInformation.fuelEvents,
       content: <FuelEventTable rows={data.fuelEvents ?? []} /> },
-    { id: 'fuel-trend', title: 'Total fuel level trend', columns: 3, group: 'chart', info: panelInformation.fuelTrend, content: <Card className="sb-dashboard-panel sb-multisite-trend">
+    { id: 'fuel-trend', title: 'Total fuel level trend', columns: 6, rowGroup: 'fuel', group: 'chart', info: panelInformation.fuelTrend, content: <Card className="sb-dashboard-panel sb-multisite-trend">
         <div className="sb-panel-title">
           <div>
             <h3>Total fuel level trend</h3>
@@ -1043,9 +1043,9 @@ function multiSitePanelsForLayout(
         </div>
         <TimeSeriesChart rows={fuelTrends} unit="L" onTimeRangeSelect={onTimeRangeSelect} compact />
       </Card> },
-    { id: 'fuel-by-site', title: 'Fuel level by site', columns: 3, group: 'chart', info: panelInformation.fuelBySite,
+    { id: 'fuel-by-site', title: 'Fuel level by site', columns: 6, rowGroup: 'fuel', group: 'chart', info: panelInformation.fuelBySite,
       content: <FuelBySiteChart equipment={data.equipment ?? []} sites={sites} /> },
-    { id: 'power-trend', title: 'Total power draw trend', columns: 3, group: 'chart', info: panelInformation.powerTrend, content: <Card className="sb-dashboard-panel sb-multisite-trend">
+    { id: 'power-trend', title: 'Total power draw trend', columns: 4, rowGroup: 'power', group: 'chart', info: panelInformation.powerTrend, content: <Card className="sb-dashboard-panel sb-multisite-trend">
         <div className="sb-panel-title">
           <div>
             <h3>Total power draw trend</h3>
@@ -1053,7 +1053,7 @@ function multiSitePanelsForLayout(
         </div>
         <TimeSeriesChart rows={powerTrends} unit="kW" onTimeRangeSelect={onTimeRangeSelect} compact />
       </Card> },
-    { id: 'power-by-site', title: 'Power draw by site', columns: 3, group: 'chart', info: panelInformation.powerBySite,
+    { id: 'power-by-site', title: 'Power draw by site', columns: 4, rowGroup: 'power', group: 'chart', info: panelInformation.powerBySite,
       content: <PowerBySiteChart bars={powerBars} ambiguousSites={powerSummary.ambiguousSites} /> },
   ];
   return panels.map(panel => {
@@ -1156,7 +1156,13 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
     title,
     info: kind === 'power-factor' ? panelInformation.powerFactorComparison : measurementInformation(title, singleSite),
     ...(kind === 'power-factor' ? { insertAfter: 'measurement-phase-voltage' } : {}),
-    columns: 3,
+    columns: kind === 'phase-voltage' || kind === 'phase-current' ? 6 : kind === 'power-factor' ? 4 : 3,
+    ...(!singleSite && kind === 'phase-voltage' ? { rowGroup: 'phase-voltage' as const } : {}),
+    ...(!singleSite && kind === 'phase-current' ? { rowGroup: 'phase-current' as const } : {}),
+    ...(!singleSite && kind === 'phase-voltage-imbalance' ? { rowGroup: 'phase-voltage' as const } : {}),
+    ...(!singleSite && kind === 'phase-current-imbalance' ? { rowGroup: 'phase-current' as const } : {}),
+    ...(!singleSite && kind === 'frequency' ? { rowGroup: 'frequency' as const } : {}),
+    ...(!singleSite && kind === 'power-factor' ? { rowGroup: 'frequency' as const } : {}),
     ...(!singleSite ? { group: 'chart' as const } : {}),
     ...(singleSite && ['phase-voltage', 'phase-current', 'phase-voltage-imbalance', 'phase-current-imbalance', 'frequency'].includes(kind)
       ? { rowGroup: 'site-measurements' as const } : {}),
