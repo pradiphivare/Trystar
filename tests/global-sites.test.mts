@@ -89,7 +89,7 @@ test('handles Grafana epoch timestamps as well as ISO dates', () => {
 
 test('formats only observed equipment values and reports conflicting metadata', () => {
   const rows = [
-    { serial_no: 's1', metric: 'fuel', sensor_name: 'Diesel Level', value: 0, unit: 'Gallons', metadata_conflict: false },
+    { serial_no: 's1', metric: 'fuel', sensor_name: 'Diesel Level', value: 111.13, unit: 'Gallons', metadata_conflict: false },
     { serial_no: 's1', metric: 'generator', sensor_name: 'Generator Status', is_state: true, state: 'Running', severity: 3 },
     { serial_no: 's1', metric: 'power', sensor_name: 'Total Power KW', value: null, metadata_conflict: false },
     { serial_no: 's2', metric: 'fuel', sensor_name: 'Fuel X', value: 99, metadata_conflict: true },
@@ -97,7 +97,7 @@ test('formats only observed equipment values and reports conflicting metadata', 
     { serial_no: 's2', metric: 'power', sensor_name: 'Total Power KW', value: null, reading_time: '1767225600000' },
   ];
   const grouped = equipmentBySite(rows);
-  assert.equal(grouped.get('s1')?.[0].value, '0 L');
+  assert.equal(grouped.get('s1')?.[0].value, '420.67 L');
   assert.equal(grouped.get('s1')?.[1].value, 'Running');
   assert.equal(grouped.get('s1')?.[1].severity, 3);
   assert.equal(grouped.get('s1')?.[2].value, 'No recent reading');
