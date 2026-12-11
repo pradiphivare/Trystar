@@ -272,12 +272,11 @@ The application has no `sensor.ts`; sensor rules, data, and visualization are sp
 | [`provisioning/dashboards/`](provisioning/dashboards/) | Grafana provisioning configuration and the separate Site Overview dashboard. |
 | [`package.json`](package.json), [`package-lock.json`](package-lock.json), [`tsconfig.json`](tsconfig.json) | Dependencies, build/test commands, lockfile, and TypeScript compiler settings. |
 | [`jest.config.js`](jest.config.js), [`.prettierrc.js`](.prettierrc.js) | Grafana toolkit test/build and formatting configuration. |
-| [`src/REF-CONTENT/`](src/REF-CONTENT/) | Reference dashboard JSON, source sensor export, panel notes, and the readable sensor catalog workbook. These are reference materials, not the live SQL or panel rule source. The workbook has 273 actual codes; its cached summary says 274. |
 | [`tests/`](tests/) | Focused tests for panel definitions, layout, overview, batching, and state timeline. |
 
 ### Common changes
 
-1. **Add/change a sensor panel:** check the code and source unit in the reference catalog, update `sensorRules.json`, then validate `panel-definitions.ts` and the relevant tests. Update the separate workbook only when its reference content needs revision.
+1. **Add/change a sensor panel:** confirm the code and source unit against the live `SensorNames` data, update `sensorRules.json`, then validate `panel-definitions.ts` and the relevant tests.
 2. **Change query data:** modify the relevant builder in `query.ts`, update shared types and the consuming component if the result shape changes, and verify against the actual PostgreSQL schema.
 3. **Change a chart or map:** edit its component and matching stylesheet; keep time-range and missing-data behavior intact.
 4. **Change alarm rules:** inspect both the query filters in `query.ts` and counting/display helpers in `global-sites.ts` and `GlobalOverview.tsx`; distinguish total active alarms from critical-only counts.
