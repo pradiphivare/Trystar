@@ -67,9 +67,10 @@ function readLayout(key: string): { layout: PanelLayout; error: string } {
   }
 }
 
-export function DashboardPanelGrid({ panels, storageKey }: {
+export function DashboardPanelGrid({ panels, storageKey, globalView = false }: {
   panels: DashboardPanel[];
   storageKey: string;
+  globalView?: boolean;
 }) {
   const [initial] = useState(() => readLayout(storageKey));
   const [layout, setLayout] = useState(initial.layout);
@@ -206,7 +207,8 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     // stops at full panels, so handling it there would never advance `index`.
     if (chartPanel?.rowGroup !== 'full' && (chartPanel?.group === 'chart' || chartPanel?.group === 'visual')) {
       const ids: string[] = [];
-      const perRow = 6;
+      // Global view: 4 per row (4 time-series, 4 time-series, then 4 bar charts).
+      const perRow = globalView ? 4 : 6;
       while (ids.length < perRow && index < contentOrder.length) {
         const candidate = panelById.get(contentOrder[index]);
         if (candidate?.rowGroup === 'full'
@@ -236,11 +238,12 @@ export function DashboardPanelGrid({ panels, storageKey }: {
     const barPanel = panelById.get(contentOrder[index]);
     if (barPanel?.rowGroup === 'bar-chart') {
       const ids: string[] = [];
-      while (ids.length < 6 && index < contentOrder.length && panelById.get(contentOrder[index])?.rowGroup === 'bar-chart') {
+      const barPerRow = globalView ? 4 : 6;
+      while (ids.length < barPerRow && index < contentOrder.length && panelById.get(contentOrder[index])?.rowGroup === 'bar-chart') {
         ids.push(contentOrder[index]);
         index++;
       }
-      items.push(<div className="sb-six-chart-row" key={`bar-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
+      items.push(<div className={`sb-six-chart-row sb-chart-row-${barPerRow}`} key={`bar-${ids.join('-')}`}>{ids.map(renderPanel)}</div>);
       continue;
     }
     if (combineSiteLayouts && measurementRange && sensorRange && index === measurementRange.start) {

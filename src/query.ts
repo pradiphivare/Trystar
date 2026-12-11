@@ -966,20 +966,17 @@ export async function queryMultiSitePanels(
 ): Promise<MultiSitePanelResults> {
   const interval = timeSeriesInterval(timeRange, selection.kind !== 'site');
   const queries = buildMultiSitePanelQueries(selection, interval);
+  // Each query is its own request so the fastest panels render immediately
+  // instead of waiting for the slowest query in a combined batch.
+  const runOne = (refId: string, query: SqlQuery) =>
+    runSqlQueries({ [refId]: query }, datasourceUid, timeRange, { cacheTtlMs: 1_000, forceRefresh })
+      .then(result => result[refId]);
   const [snapshotResult, trendResult] = await Promise.allSettled([
-    runSqlQueries(
-      {
-        A: queries.current,
-        C: queries.equipment,
-        E: queries.fuelEvents,
-      },
-      datasourceUid,
-      timeRange,
-      { cacheTtlMs: 1_000, forceRefresh }
-    ).then(result => {
-      onProgress?.({ current: result.A, equipment: result.C, fuelEvents: result.E });
-      return result;
-    }),
+    Promise.all([
+      runOne('A', queries.current).then(rows => { onProgress?.({ current: rows }); return rows; }),
+      runOne('C', queries.equipment).then(rows => { onProgress?.({ equipment: rows }); return rows; }),
+      runOne('E', queries.fuelEvents).then(rows => { onProgress?.({ fuelEvents: rows }); return rows; }),
+    ]).then(([A, C, E]) => ({ A, C, E })),
     loadCached(
       JSON.stringify({
         kind: 'multi-site-trends',
@@ -1085,8 +1082,8 @@ export async function querySensorPanels(
   const batches = sensorCodeBatches(sensorCodes);
   const interval = timeSeriesInterval(timeRange);
   const result: SensorPanelResults = { snapshots: [], trends: [] };
-  for (let index = 0; index < batches.length; index += 3) {
-    const results = await Promise.all(batches.slice(index, index + 3).map(async codes => {
+  for (let index = 0; index < batches.length; index += 6) {
+    const results = await Promise.all(batches.slice(index, index + 6).map(async codes => {
       const queries = buildSensorPanelQueries(selection, codes, interval);
       const [snapshotResults, trendResults] = await Promise.all([
         runSqlQueries({ A: queries.snapshot }, datasourceUid, timeRange),

@@ -373,6 +373,53 @@
   border-radius: 50%;
 }
 
+.sb-chart-wrap .sb-chart-legend.sb-chart-legend-table {
+  display: block;
+  margin: 6px 0 0;
+  max-height: 140px;
+  overflow: auto;
+}
+
+.sb-chart-legend-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  color: var(--theme-text-secondary);
+}
+
+.sb-chart-legend-table th {
+  position: sticky;
+  top: 0;
+  background: var(--background-primary, inherit);
+  text-align: right;
+  font-weight: 600;
+  padding: 2px 6px;
+}
+
+.sb-chart-legend-table th:first-child,
+.sb-chart-legend-table td:first-child {
+  text-align: left;
+}
+
+.sb-chart-legend-table td {
+  padding: 2px 6px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.sb-chart-legend-table td:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-chart-legend-table td i {
+  flex: 0 0 8px;
+}
+
 .sb-no-data,
 .sb-dashboard-loading {
   display: flex;

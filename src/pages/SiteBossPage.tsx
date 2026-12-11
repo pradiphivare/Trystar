@@ -965,7 +965,8 @@ export function SiteBossPage({ meta }: AppRootProps<SiteBossPluginSettings>) {
               } as React.CSSProperties}>
                 <DashboardPanelGrid
                   key={`${datasourceUid ?? ''}|${currentSelectionKey}`}
-                  storageKey={`siteboss-panel-layout:${datasourceUid ?? ''}:${currentSelectionKey}${selected.kind === 'site' ? '' : ':global-v3'}`}
+                  storageKey={`siteboss-panel-layout:${datasourceUid ?? ''}:${currentSelectionKey}${selected.kind === 'site' ? '' : ':global-v4'}`}
+                  globalView={selected.kind !== 'site'}
                   panels={dashboardPanels}
                 />
               </div>
@@ -1253,20 +1254,53 @@ function ReportingAvailabilityPanel({ title, rows, kind, totalSites }: {
   </Card>;
 }
 
+type FuelEventSortKey = 'site' | 'time' | 'before_l' | 'after_l' | 'change_l' | 'event';
+
 function FuelEventTable({ rows }: { rows: QueryRow[] }) {
+  const [sort, setSort] = useState<{ key: FuelEventSortKey; direction: 'asc' | 'desc' }>({ key: 'time', direction: 'desc' });
+  const sortedRows = useMemo(() => {
+    const value = (row: QueryRow): string | number => {
+      if (sort.key === 'time') {
+        return timestampValue(row.time) ?? 0;
+      }
+      if (sort.key === 'site' || sort.key === 'event') {
+        return String(row[sort.key] ?? '').toLowerCase();
+      }
+      return numericValue(row[sort.key]) ?? 0;
+    };
+    const factor = sort.direction === 'asc' ? 1 : -1;
+    return [...rows].sort((left, right) => {
+      const a = value(left);
+      const b = value(right);
+      if (typeof a === 'string' || typeof b === 'string') {
+        return String(a).localeCompare(String(b), undefined, { numeric: true }) * factor;
+      }
+      return (a - b) * factor;
+    });
+  }, [rows, sort]);
+  const columns: Array<[FuelEventSortKey, string]> = [
+    ['site', 'Site'], ['time', 'Time'], ['before_l', 'Before'], ['after_l', 'After'], ['change_l', 'Change'], ['event', 'Event'],
+  ];
+  const toggleSort = (key: FuelEventSortKey) => setSort(current => ({
+    key,
+    direction: current.key === key && current.direction === 'asc' ? 'desc' : 'asc',
+  }));
   return <Card className="sb-dashboard-panel sb-stacked-panel">
     <div className="sb-panel-title">
       <div><h3>Fuel refill / sudden-loss events</h3><p>Consecutive readings on the same fuel sensor; changes are normalized to litres.</p></div>
     </div>
     {rows.length === 0
-      ? <div className="sb-no-data">No fuel changes of at least 50 L found in the last 24 hours.</div>
+      ? <div className="sb-no-data">No fuel changes of more than 50 L found in the last 24 hours.</div>
       : <div className="sb-fuel-events-table">
         <table>
-          <thead><tr><th>Site</th><th>Time</th><th>Sensor</th><th>Before</th><th>After</th><th>Change</th><th>Event</th></tr></thead>
-          <tbody>{rows.map((row, index) => <tr key={`${String(row.site)}-${String(row.time)}-${index}`}>
+          <thead><tr>{columns.map(([key, label]) => <th key={key} aria-sort={sort.key === key ? (sort.direction === 'asc' ? 'ascending' : 'descending') : 'none'}>
+            <button type="button" className="sb-sort-button" onClick={() => toggleSort(key)} title={`Sort by ${label}`}>
+              {label}<span aria-hidden="true">{sort.key === key ? (sort.direction === 'asc' ? ' ▲' : ' ▼') : ' ↕'}</span>
+            </button>
+          </th>)}</tr></thead>
+          <tbody>{sortedRows.map((row, index) => <tr key={`${String(row.site)}-${String(row.time)}-${index}`}>
             <td>{String(row.site ?? '—')}</td>
             <td>{formatTimestamp(row.time)}</td>
-            <td>{String(row.sensorcode ?? '—')}</td>
             <td>{formatNumber(row.before_l)} L</td>
             <td>{formatNumber(row.after_l)} L</td>
             <td className={numericValue(row.change_l) !== undefined && numericValue(row.change_l)! > 0 ? 'sb-fuel-refill' : 'sb-fuel-loss'}>
@@ -1966,10 +2000,27 @@ function TimeSeriesChart({
         {tone}
       </span>)}
     </div>}
-    {(!compact || showLegend) && <div className="sb-chart-legend" role="region" aria-label="Chart series" tabIndex={0}>
-      {[...series.keys()].map((name, index) => <span key={name}>
-        <i style={{ backgroundColor: colors[index % colors.length] }} />{name}
-      </span>)}
+    {(!compact || showLegend) && <div className="sb-chart-legend sb-chart-legend-table" role="region" aria-label="Chart series" tabIndex={0}>
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Min</th><th>Mean</th><th>Max</th><th>Last</th></tr>
+        </thead>
+        <tbody>
+          {[...series.entries()].map(([name, seriesPoints], index) => {
+            const values = seriesPoints.map(point => point.value);
+            const sum = values.reduce((total, value) => total + value, 0);
+            const format = (value: number | undefined) =>
+              value === undefined ? '—' : `${formatNumber(value)}${unit ? ` ${unit}` : ''}`;
+            return <tr key={name}>
+              <td title={name}><i style={{ backgroundColor: colors[index % colors.length] }} />{name}</td>
+              <td>{format(values.length ? Math.min(...values) : undefined)}</td>
+              <td>{format(values.length ? sum / values.length : undefined)}</td>
+              <td>{format(values.length ? Math.max(...values) : undefined)}</td>
+              <td>{format(values.at(-1))}</td>
+            </tr>;
+          })}
+        </tbody>
+      </table>
       {hiddenSeries > 0 && <span>+{hiddenSeries} more series not drawn (showing the first {MAX_CHART_SERIES})</span>}
     </div>}
     {hover && !selection && <ChartTooltip x={hover.x} y={hover.y} title={hover.metric}
