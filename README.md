@@ -1,4 +1,4 @@
-# SiteBoss Dynamic Grafana App
+﻿# SiteBoss Dynamic Grafana App
 
 SiteBoss is a Grafana **app plugin** for monitoring sites, alarms, and sensors stored in PostgreSQL. It renders custom React panels inside a Grafana app page; it does not generate Grafana dashboard JSON or use Grafana Scenes. The included Docker Compose file also provisions a separate Site Overview dashboard.
 
@@ -9,6 +9,32 @@ SiteBoss is a Grafana **app plugin** for monitoring sites, alarms, and sensors s
 - Node.js 22.18 or later and npm. The Node-based tests use type stripping and JSON import attributes.
 - Docker Desktop with Docker Compose.
 - A Grafana PostgreSQL datasource with access to the SiteBoss schema. The app does not supply a database or sample data.
+
+### Install in 6 simple steps
+
+1. **Install the tools.** Install [Node.js](https://nodejs.org) 22.18 or later and Docker Desktop, then start Docker Desktop.
+2. **Get the code.** Clone the repository and open a terminal in its folder:
+   ```sh
+   git clone https://github.com/pradiphivare/Trystar.git
+   cd Trystar
+   ```
+3. **Install dependencies and build the plugin.** This creates the `dist/` folder that Grafana loads:
+   ```sh
+   npm install
+   npm run build
+   ```
+4. **Start Grafana.**
+   ```sh
+   docker compose up -d
+   ```
+5. **Sign in.** Open [http://localhost:3000](http://localhost:3000) and log in with `admin` / `admin` (local development only).
+6. **Connect your database.** Add a PostgreSQL datasource (**Connections > Data sources**), then open **Plugins > SiteBoss Dynamic Dashboard > Configuration**, select that datasource and save. Open **Apps > SiteBoss Dynamic Dashboard** to see your sites.
+
+To update after pulling new code, run `npm run build` again, then `docker compose restart grafana` if `src/plugin.json` changed, and reload the browser. To stop Grafana, run `docker compose down`.
+
+The full commands and extra options are below.
+
+### Detailed commands
 
 From the project directory (PowerShell or a shell on macOS/Linux):
 
@@ -41,6 +67,56 @@ The app stores a datasource UID in Grafana plugin settings. It sends SQL through
 
 ## How the app works
 
+### Architecture at a glance
+
+The plugin runs entirely in the browser inside Grafana. There is no custom backend: every number on screen comes from a read-only SQL query that the page sends to Grafana, which forwards it to PostgreSQL using the configured datasource.
+
+```mermaid
+flowchart LR
+    subgraph Browser["Browser (Grafana app plugin)"]
+        UI["SiteBossPage.tsx<br/>state, refresh, layout"]
+        Q["query.ts<br/>SQL builders, cache, parallel loading"]
+        R["panel-definitions.ts<br/>+ sensorRules.json"]
+        V["Panels<br/>charts, globe, tables, timeline"]
+    end
+    G["Grafana server<br/>POST /api/ds/query"]
+    DB[("PostgreSQL<br/>Groups, Sites, Sensors,<br/>SensorNames, Alarms, ...")]
+
+    UI -->|"scope + time range"| Q
+    Q -->|"SQL text"| G
+    G -->|"datasource credentials"| DB
+    DB -->|"rows"| G
+    G -->|"result frames"| Q
+    Q -->|"typed rows"| UI
+    R -->|"which sensors get panels"| UI
+    UI --> V
+```
+
+| Layer | Files | Role |
+| --- | --- | --- |
+| Page and state | `SiteBossPage.tsx` | Holds the selected scope (All Sites, group or site), time range and refresh interval, starts queries and passes results to panels. |
+| Query layer | `query.ts`, `sensor-query-batches.ts` | Builds SQL, sends it through `/api/ds/query`, parses frames into rows, caches and de-duplicates requests. |
+| Rules | `sensorRules.json`, `panel-definitions.ts`, `equipment-status.ts` | Decide which sensor codes become panels, their units, state mappings and severity labels. |
+| Presentation | `DashboardPanelGrid.tsx`, `GlobalOverview.tsx`, `SiteGlobe.tsx`, `state-timeline.ts`, CSS files | Lay out and draw panels, legends, tables, the globe and the alarm timeline. |
+
+### How data gets to a panel
+
+1. **Choose a scope.** The user picks All Sites, a group or a single site. The selection is turned into a `selected_sites` SQL fragment that every query reuses, so a group automatically includes its child groups.
+2. **Choose a time range and refresh rate.** The time range applies to readings and trends. The page refreshes every 5 seconds by default (options 5s to 5m), and the interval is kept in the URL.
+3. **Query.** Each panel's data is requested as its own SQL query. Queries run in parallel and each panel draws as soon as its own query returns, so one slow query does not hold back the others.
+4. **Parse.** Grafana returns result frames. `query.ts` converts them into typed rows and reports any error instead of substituting sample data.
+5. **Interpret.** For a single site, discovered sensor codes are matched against `sensorRules.json`. Only catalogued codes become individual sensor panels. Multi-site measurement panels (phase voltage and current, frequency, runtime, battery, temperature) are classified in SQL from the live sensor name and reported unit.
+6. **Draw.** `DashboardPanelGrid.tsx` places panels in rows. Time-series panels show a legend table (Min, Mean, Max, Last for each series). Missing or conflicting metadata is excluded and noted, not guessed.
+
+| Request | Cache | Why |
+| --- | --- | --- |
+| Health, alarms, site equipment | 1 second | Keeps the 5-second refresh cheap while staying current. |
+| Multi-site current readings, equipment, fuel events | 1 second | Same as above. |
+| Trends (multi-site and per sensor) | 30 seconds | Trends are heavier; manual refresh bypasses this cache. |
+| Selector (groups and sites) | 30 seconds | Loaded when the selector is opened. |
+
+Identical requests that are already in flight are shared, so two panels asking the same question cause one database query.
+
 ### Simple flow
 
 ```mermaid
@@ -64,51 +140,64 @@ The time range applies to sensor readings, trends, and the state timeline. Site 
 
 ### Query sequence
 
+The sequence below shows who talks to whom. Steps marked "in parallel" are sent at the same time.
+
 ```mermaid
 sequenceDiagram
     actor User
     participant Page as SiteBossPage.tsx
-    participant Data as data.ts
     participant Query as query.ts
-    participant Grafana as Grafana datasource API
+    participant Cache as Cache + in-flight sharing
+    participant Grafana as Grafana /api/ds/query
     participant DB as PostgreSQL
-    participant Rules as panel-definitions.ts / sensorRules.json
-    User->>Page: Open app
-    Page->>Data: Load groups and, when opened, sites
-    Data->>Query: Request selector rows
-    Query->>Grafana: POST /api/ds/query
-    Grafana->>DB: Execute PostgreSQL SQL
+    participant Rules as sensorRules.json / panel-definitions.ts
+    User->>Page: Open app, choose scope and time range
+    Page->>Query: queryDashboard(scope)
+    par in parallel
+        Query->>Grafana: Site health, alarm counts, equipment, active alarms
+    and
+        Query->>Grafana: Sensor discovery (single site only)
+    end
+    Grafana->>DB: SQL
     DB-->>Grafana: Rows
     Grafana-->>Query: Result frames
-    Query-->>Data: Selector rows
-    Data-->>Page: Groups and sites
-    User->>Page: Choose scope and time range
-    Page->>Query: queryDashboard(scope)
-    Query->>Grafana: Health, alarm and optional discovery queries
-    Grafana->>DB: Execute SQL
-    DB-->>Grafana: Health, alarm and discovery rows
-    Grafana-->>Query: Result frames
+    Query-->>Page: Health, alarms, discovered sensors
     alt All Sites or group
-        Query-->>Page: Health and alarm counts
         Page->>Query: queryMultiSitePanels(scope, range)
-        Query->>Grafana: Overview and trend queries
-        Grafana->>DB: Execute SQL
-        DB-->>Grafana: Overview rows
-        Grafana-->>Page: Metrics, equipment and trends
+        par each panel is its own request
+            Query->>Cache: Current readings, 1 s TTL
+        and
+            Query->>Cache: Equipment status, 1 s TTL
+        and
+            Query->>Cache: Fuel events, 1 s TTL
+        and
+            Query->>Cache: Trends, 30 s TTL
+        end
+        Cache->>Grafana: Only on cache miss
+        Grafana->>DB: SQL
+        DB-->>Grafana: Rows
+        Grafana-->>Page: Each panel renders as its rows arrive
     else Single site
-        Query->>Rules: Match discovered sensor codes
-        Rules-->>Query: Panel definitions and metadata flags
-        Query-->>Page: Health, alarms and sensor definitions
-        Page->>Query: querySensorPanels, queryMultiSitePanels and queryStateTimeline
-        Query->>Grafana: Reading and alarm-transition queries
-        Grafana->>DB: Execute SQL
+        Page->>Rules: Match discovered sensor codes
+        Rules-->>Page: Panel definitions and metadata flags
+        par in parallel
+            Page->>Query: querySensorPanels (batches of up to 32 codes, 6 batches at a time)
+        and
+            Page->>Query: queryMultiSitePanels (comparisons, equipment, fuel events)
+        and
+            Page->>Query: queryStateTimeline (alarm transitions)
+        end
+        Query->>Grafana: Snapshot and trend queries per batch
+        Grafana->>DB: SQL
         DB-->>Grafana: Readings and transitions
-        Grafana-->>Page: Sensor and timeline rows
+        Grafana-->>Page: Sensor, comparison and timeline rows
     end
     Page-->>User: Render panels, loading states or errors
+    loop every refresh interval (default 5 s)
+        Page->>Query: Re-run queries (trends served from cache for 30 s)
+    end
 ```
-
-Queries are asynchronous; the diagram simplifies concurrent requests. Focusing a site on the global view additionally loads that site's alarm details. Dragging on a time-series chart or the state timeline updates the shared time range. Hovering a chart shows its nearest actual bucket time, series and value; site bars show the site, sensor, value and reading or bucket time. Aggregate trends show totals, not individual site values. Use the information icon on a panel to see what it shows, its source and applicable sensor-code or data limitations; chart explanations are kept there rather than repeated under the titles.
+Queries are asynchronous and each panel renders when its own query returns. Focusing a site on the global view additionally loads that site's alarm details. Dragging on a time-series chart or the state timeline updates the shared time range. Hovering a chart shows its nearest actual bucket time, series and value; site bars show the site, sensor, value and reading or bucket time. Aggregate trends show totals, not individual site values. Use the information icon on a panel to see what it shows, its source and applicable sensor-code or data limitations; chart explanations are kept there rather than repeated under the titles.
 
 ## Data and behavior
 
@@ -204,6 +293,6 @@ node --experimental-strip-types --test tests/sensor-query-batches.test.mts tests
 npm run build
 ```
 
-The build uses `@grafana/toolkit`, which is deprecated; the current project still depends on it for build/watch and its configuration. The Node test runner may print a module-type warning for this project. Selector data is loaded once when opened; sensor batches run up to three requests concurrently, and trends are cached for 30 seconds. Multi-site current readings and trends are displayed independently as their queries finish; pending panels show a loading state. Manual refresh bypasses the trend cache. Query errors are shown in the app rather than replaced with sample values.
+The build uses `@grafana/toolkit`, which is deprecated; the current project still depends on it for build/watch and its configuration. The Node test runner may print a module-type warning for this project. Selector data is loaded once when opened; sensor batches run up to six requests concurrently, and trends are cached for 30 seconds. Multi-site current readings, equipment, fuel events and trends are each requested separately and displayed independently as their queries finish; pending panels show a loading state. Manual refresh bypasses the trend cache. Query errors are shown in the app rather than replaced with sample values.
 
 If installation fails, capture the complete error and run `npm config get registry`, `node -v`, and `npm -v`. Use only your organization's approved npm registry/proxy settings. If Grafana or the plugin fails to load, check the build output, `docker compose logs grafana`, datasource permissions, and the container's plugin mount. Keep `package-lock.json` for reproducible installs; do not delete it as a first troubleshooting step.
