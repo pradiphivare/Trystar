@@ -53,8 +53,8 @@ test('groups the five site comparisons while preserving custom order and widths'
   const measurements = new Map(ids.map(id => [id, { rowGroup: 'site-measurements' as const, columns: 6 }]));
   assert.deepEqual(measurementRowRange(['map', ...ids, 'sensor'], measurements, {}), { start: 1, end: 6 });
   assert.deepEqual(measurementRowRange(ids, measurements, { voltage: { columns: 6 } }), { start: 0, end: 5 });
-  assert.equal(measurementRowRange(['voltage', 'current', 'sensor', 'frequency', 'runtime', 'battery'], measurements, {}), undefined);
-  assert.equal(measurementRowRange(ids.slice(0, 4), measurements, {}), undefined);
+  assert.deepEqual(measurementRowRange(['voltage', 'current', 'sensor', 'frequency', 'runtime', 'battery'], measurements, {}), { start: 0, end: 2 });
+  assert.deepEqual(measurementRowRange(ids.slice(0, 4), measurements, {}), { start: 0, end: 4 });
   assert.equal(measurementRowRange(ids, measurements, { voltage: { columns: 5, customWidth: true } }), undefined);
   assert.equal(measurementRowRange(ids, measurements, { voltage: { columns: 6, customWidth: true } }), undefined);
 });

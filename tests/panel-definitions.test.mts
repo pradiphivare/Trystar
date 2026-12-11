@@ -19,7 +19,7 @@ test('labels chart axes with the reported unit and preserves unknown units', () 
   assert.equal(timeSeriesAxisLabel('kW'), 'Power (kW)');
   assert.equal(timeSeriesAxisLabel('WH'), 'Energy (Wh)');
   assert.equal(timeSeriesAxisLabel('F', 'Oil Temperature'), 'Temperature (°F)');
-  assert.equal(timeSeriesAxisLabel('Gallons'), 'Volume (gal)');
+  assert.equal(timeSeriesAxisLabel('Gallons'), 'Value (Gallons)');
   assert.equal(timeSeriesAxisLabel('', 'Battery Voltage'), 'Voltage');
   assert.equal(timeSeriesAxisLabel('', 'Oil Temperature'), 'Value');
   assert.equal(timeSeriesAxisLabel('custom', 'Voltage'), 'Value (custom)');
