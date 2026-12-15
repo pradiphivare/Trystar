@@ -16,6 +16,7 @@ import { GlobalAttentionPanel, GlobalGlobePanel, GlobalSitesPanel, SiteAlarmDeta
 import { fuelSiteBars, generatorSiteCounts, latestPowerSiteBars, powerSiteSummary, type PowerSiteBar, type SiteBar } from './global-sites';
 import { stateAtTime, stateTimelineRows, timelineFraction, type StateTimelineRow, type StateTransition } from './state-timeline';
 import { DashboardLoader } from './DashboardLoader';
+import { ChartMenu, useChartOptions } from './ChartEditor';
 import type {
   DashboardQueryResults,
   MultiSitePanelResults,
@@ -1027,7 +1028,7 @@ function multiSitePanelsForLayout(
             <h3>Total fuel level trend</h3>
           </div>
         </div>
-        <TimeSeriesChart rows={fuelTrends} unit="L" onTimeRangeSelect={onTimeRangeSelect} compact />
+        <TimeSeriesChart rows={fuelTrends} unit="L" chartId="Total fuel level trend" onTimeRangeSelect={onTimeRangeSelect} compact />
       </Card> },
     { id: 'fuel-by-site', title: 'Fuel level by site', columns: 2, rowGroup: 'bar-chart', group: 'chart', info: panelInformation.fuelBySite,
       content: <FuelBySiteChart equipment={data.equipment ?? []} sites={sites} /> },
@@ -1037,7 +1038,7 @@ function multiSitePanelsForLayout(
             <h3>Total power draw trend</h3>
           </div>
         </div>
-        <TimeSeriesChart rows={powerTrends} unit="kW" onTimeRangeSelect={onTimeRangeSelect} compact />
+        <TimeSeriesChart rows={powerTrends} unit="kW" chartId="Total power draw trend" onTimeRangeSelect={onTimeRangeSelect} compact />
       </Card> },
     { id: 'power-by-site', title: 'Power draw by site', columns: 2, rowGroup: 'bar-chart', group: 'chart', info: panelInformation.powerBySite,
       content: <PowerBySiteChart bars={powerBars} ambiguousSites={powerSummary.ambiguousSites} /> },
@@ -1151,6 +1152,7 @@ function measurementPanelsForLayout(rows: QueryRow[] | undefined, singleSite: bo
       ? phaseImbalanceRows(rows, kind)
       : rows.filter(row => row.kind === (kind === 'ac-energy' ? 'ac-energy' : kind) && row.serial_no != null)}
       unit={unit}
+        chartId={title}
         onTimeRangeSelect={onTimeRangeSelect} compact showLegend />
     </Card> : pendingPanel(title, failed),
   }));
@@ -1561,6 +1563,7 @@ function SensorPanel({
         rows={sensorTrend}
         unit={sensor.panel.displayUnit ?? ''}
         sensorName={sensor.panel.title}
+        chartId={sensor.panel.title || sensor.name || `Sensor ${sensor.code}`}
         valueScale={sensor.panel.valueScale}
         valueOffset={sensor.panel.valueOffset}
         thresholds={sensor.panel.thresholds}
@@ -1693,18 +1696,20 @@ const MAX_POINTS_PER_SERIES = 300;
 
 function TimeSeriesChart({
   rows,
-  unit,
+  unit: defaultUnit,
   sensorName,
+  chartId,
   valueScale = 1,
   valueOffset = 0,
   compact = false,
-  showLegend = false,
-  thresholds,
+  showLegend: defaultShowLegend = false,
+  thresholds: defaultThresholds,
   onTimeRangeSelect,
 }: {
   rows: QueryRow[];
   unit: string;
   sensorName?: string;
+  chartId?: string;
   valueScale?: number;
   valueOffset?: number;
   compact?: boolean;
@@ -1713,6 +1718,15 @@ function TimeSeriesChart({
   onTimeRangeSelect: (startTime: number, endTime: number) => void;
 }) {
   const theme = useTheme2();
+  const menuTitle = chartId ?? sensorName ?? 'Time series';
+  const { options, update: updateOptions, reset: resetOptions } = useChartOptions(`${menuTitle}|${defaultUnit}`);
+  const unit = options.unit || defaultUnit;
+  const decimals = options.decimals.trim() === '' ? undefined : Math.min(10, Math.max(0, Math.round(Number(options.decimals))));
+  const formatValue = (value: number) => decimals !== undefined && Number.isFinite(decimals)
+    ? new Intl.NumberFormat(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(value)
+    : formatNumber(value);
+  const activeThresholds = options.thresholds ?? defaultThresholds;
+  const legendVisible = options.showLegend ?? (!compact || defaultShowLegend);
   const [selection, setSelection] = useState<{ start: number; end: number } | null>(null);
   const [hover, setHover] = useChartHover<{ metric: string; point: ChartPoint; x: number; y: number }>();
   const dragStart = useRef<number | null>(null);
@@ -1772,14 +1786,19 @@ function TimeSeriesChart({
     return () => observer.disconnect();
   }, [hasPoints]);
   if (points.length === 0) {
-    return <div className={compact ? 'sb-chart-empty' : 'sb-no-data'}>No readings in this time range.</div>;
+    return <div className="sb-chart-wrap">
+      <ChartMenu title={menuTitle} options={options} defaultThresholds={defaultThresholds ?? []} defaultUnit={defaultUnit}
+        defaultShowLegend={!compact || defaultShowLegend} onChange={updateOptions} onReset={resetOptions} />
+      <div className={compact ? 'sb-chart-empty' : 'sb-no-data'}>No readings in this time range.</div>
+    </div>;
   }
 
   const { minTime, maxTime, minValue, maxValue } = bounds;
   const meanValue = bounds.total / points.length;
-  const sortedThresholds = [...(thresholds ?? [])].sort((left, right) => left.value - right.value);
-  const firstThreshold = sortedThresholds[0]?.value;
-  const lastThreshold = sortedThresholds.at(-1)?.value;
+  const sortedThresholds = [...(activeThresholds ?? [])].sort((left, right) => left.value - right.value);
+  const drawnThresholds = options.thresholdStyle === 'off' ? [] : sortedThresholds;
+  const firstThreshold = drawnThresholds[0]?.value;
+  const lastThreshold = drawnThresholds.at(-1)?.value;
   const domainMin = firstThreshold === undefined ? minValue : Math.min(minValue, firstThreshold);
   const thresholdPadding = lastThreshold === undefined
     ? 0
@@ -1787,12 +1806,19 @@ function TimeSeriesChart({
   const domainMax = lastThreshold === undefined ? maxValue : Math.max(maxValue, lastThreshold + thresholdPadding);
   const valueSpan = domainMax - domainMin || Math.max(Math.abs(domainMax) * 0.1, 1);
   const axisPadding = valueSpan * 0.04;
-  const axisMin = domainMin - axisPadding;
-  const axisMax = domainMax + axisPadding;
+  const customMin = options.yMin.trim() === '' ? undefined : Number(options.yMin);
+  const customMax = options.yMax.trim() === '' ? undefined : Number(options.yMax);
+  let axisMin = customMin !== undefined && Number.isFinite(customMin) ? customMin : domainMin - axisPadding;
+  let axisMax = customMax !== undefined && Number.isFinite(customMax) ? customMax : domainMax + axisPadding;
+  if (axisMax <= axisMin) {
+    axisMin = domainMin - axisPadding;
+    axisMax = domainMax + axisPadding;
+  }
   const axisSpan = axisMax - axisMin;
   const rowCount = compact ? 3 : 5;
   const tickStep = axisSpan / (rowCount - 1);
-  const tickDecimals = Math.min(12, Math.max(0, 1 - Math.floor(Math.log10(tickStep))));
+  const tickDecimals = decimals !== undefined && Number.isFinite(decimals)
+    ? decimals : Math.min(12, Math.max(0, 1 - Math.floor(Math.log10(tickStep))));
   const tickFormat = new Intl.NumberFormat(undefined, { maximumFractionDigits: tickDecimals });
   const tickLabels = Array.from({ length: rowCount }, (_, index) =>
     tickFormat.format(axisMax - (axisSpan * index) / (rowCount - 1))
@@ -1811,12 +1837,22 @@ function TimeSeriesChart({
   const x = (time: number) => chart.left + ((time - minTime) / (maxTime - minTime || 1)) * plotWidth;
   const y = (value: number) => chart.top + ((axisMax - value) / axisSpan) * plotHeight;
   const colors = ['#73bf69', '#5798e5', '#f2cc0c', '#ff9830', '#b877d9', '#56d2d2'];
-  const thresholdBands = sortedThresholds.map((threshold, index) => ({
+  const thresholdBands = (options.thresholdStyle === 'lines' ? [] : drawnThresholds).map((threshold, index) => ({
     from: index === 0 ? axisMin : threshold.value,
-    to: sortedThresholds[index + 1]?.value ?? axisMax,
+    to: drawnThresholds[index + 1]?.value ?? axisMax,
     tone: threshold.tone,
   })).filter(band => band.to > band.from);
-  const thresholdTones = [...new Set(sortedThresholds.map(threshold => threshold.tone))];
+  const thresholdLines = options.thresholdStyle === 'bands' ? [] : drawnThresholds;
+  const thresholdTones = [...new Set(drawnThresholds.map(threshold => threshold.tone))];
+  const seriesColor = (name: string, index: number) => {
+    if (options.colorMode === 'single') {
+      return options.color;
+    }
+    if (options.colorMode === 'thresholds') {
+      return toneColor(sensorThresholdTone(series.get(name)?.at(-1)?.value, sortedThresholds) ?? 'neutral');
+    }
+    return colors[index % colors.length];
+  };
   const canSelectRange = maxTime - minTime >= 1_000;
   const formatTime = (time: number) => new Date(time).toLocaleString(undefined,
     chart.width < 480
@@ -1899,10 +1935,12 @@ function TimeSeriesChart({
   const selectionStart = selection ? Math.min(selection.start, selection.end) : 0;
   const selectionWidth = selection ? Math.abs(selection.end - selection.start) : 0;
 
-  return <div ref={chartRef} className={`sb-chart-wrap ${compact ? 'sb-chart-compact' : ''}`} style={{
+  return <div ref={chartRef} className={`sb-chart-wrap ${compact ? 'sb-chart-compact' : ''} ${options.showGrid ? '' : 'sb-chart-no-grid'}`} style={{
     '--sb-chart-text': theme.colors.text.primary,
     '--sb-chart-grid': theme.colors.border.medium,
   } as React.CSSProperties}>
+    <ChartMenu title={menuTitle} options={options} defaultThresholds={defaultThresholds ?? []} defaultUnit={defaultUnit}
+      defaultShowLegend={!compact || defaultShowLegend} onChange={updateOptions} onReset={resetOptions} />
     <svg
       className="sb-chart sb-chart-interactive"
       viewBox={`0 0 ${chart.width} ${chart.height}`}
@@ -1938,7 +1976,7 @@ function TimeSeriesChart({
         x2={chart.left + plotWidth * fraction} y2={chart.height - chart.bottom} className="sb-chart-grid" />)}
       <line x1={chart.left} y1={chart.top} x2={chart.left} y2={chart.height - chart.bottom} className="sb-chart-axis" />
       <line x1={chart.left} y1={chart.height - chart.bottom} x2={chart.width - chart.right} y2={chart.height - chart.bottom} className="sb-chart-axis" />
-      {sortedThresholds.map(threshold => (
+      {thresholdLines.map(threshold => (
         <line
           key={threshold.value}
           x1={chart.left}
@@ -1970,7 +2008,9 @@ function TimeSeriesChart({
         {axisLabel}
       </text>
       <ChartSeries series={series} minTime={minTime} maxTime={maxTime} axisMax={axisMax} axisSpan={axisSpan}
-        left={chart.left} top={chart.top} bottom={chart.height - chart.bottom} plotWidth={plotWidth} plotHeight={plotHeight} />
+        left={chart.left} top={chart.top} bottom={chart.height - chart.bottom} plotWidth={plotWidth} plotHeight={plotHeight}
+        colorMode={options.colorMode} singleColor={options.color} thresholds={sortedThresholds}
+        lineWidth={options.lineWidth} fillOpacity={options.fillOpacity} showPoints={options.showPoints} />
       {hover && !selection && <>
         <line x1={x(hover.point.time)} x2={x(hover.point.time)} y1={chart.top} y2={chart.height - chart.bottom}
           className="sb-chart-hover-line" />
@@ -1984,23 +2024,23 @@ function TimeSeriesChart({
         className="sb-chart-selection"
       />}
     </svg>
-    <div className="sb-chart-summary" aria-label="Time series summary">
+    {options.showSummary && <div className="sb-chart-summary" aria-label="Time series summary">
       {[
         ['Min', minValue],
         ['Max', maxValue],
         ['Mean', meanValue],
       ].map(([label, value]) => <div key={label}>
         <span>{label}</span>
-        <strong>{formatNumber(value)}{unit ? ` ${unit}` : ''}</strong>
+        <strong>{formatValue(Number(value))}{unit ? ` ${unit}` : ''}</strong>
       </div>)}
-    </div>
+    </div>}
     {thresholdTones.length > 0 && <div className="sb-threshold-key">
       {thresholdTones.map(tone => <span key={tone}>
         <i className={`sb-threshold-swatch sb-threshold-${tone}`} />
         {tone}
       </span>)}
     </div>}
-    {(!compact || showLegend) && <div className="sb-chart-legend sb-chart-legend-table" role="region" aria-label="Chart series" tabIndex={0}>
+    {legendVisible && <div className="sb-chart-legend sb-chart-legend-table" role="region" aria-label="Chart series" tabIndex={0}>
       <table>
         <thead>
           <tr><th>Name</th><th>Min</th><th>Mean</th><th>Max</th><th>Last</th></tr>
@@ -2010,9 +2050,9 @@ function TimeSeriesChart({
             const values = seriesPoints.map(point => point.value);
             const sum = values.reduce((total, value) => total + value, 0);
             const format = (value: number | undefined) =>
-              value === undefined ? '—' : `${formatNumber(value)}${unit ? ` ${unit}` : ''}`;
+              value === undefined ? '—' : `${formatValue(value)}${unit ? ` ${unit}` : ''}`;
             return <tr key={name}>
-              <td title={name}><i style={{ backgroundColor: colors[index % colors.length] }} />{name}</td>
+              <td title={name}><i style={{ backgroundColor: seriesColor(name, index) }} />{name}</td>
               <td>{format(values.length ? Math.min(...values) : undefined)}</td>
               <td>{format(values.length ? sum / values.length : undefined)}</td>
               <td>{format(values.length ? Math.max(...values) : undefined)}</td>
@@ -2026,11 +2066,12 @@ function TimeSeriesChart({
     {hover && !selection && <ChartTooltip x={hover.x} y={hover.y} title={hover.metric}
       value={`${new Intl.NumberFormat(undefined, { maximumSignificantDigits: 8 }).format(hover.point.value)}${unit ? ` ${unit}` : ''}`}
       time={hover.point.time} timeLabel="Nearest bucket"
-      color={colors[[...series.keys()].indexOf(hover.metric) % colors.length]} />}
+      color={seriesColor(hover.metric, [...series.keys()].indexOf(hover.metric))} />}
   </div>;
 }
 
-const ChartSeries = React.memo(function ChartSeries({ series, minTime, maxTime, axisMax, axisSpan, left, top, bottom, plotWidth, plotHeight }: {
+const ChartSeries = React.memo(function ChartSeries({ series, minTime, maxTime, axisMax, axisSpan, left, top, bottom, plotWidth, plotHeight,
+  colorMode, singleColor, thresholds, lineWidth, fillOpacity, showPoints }: {
   series: ReadonlyMap<string, readonly ChartPoint[]>;
   minTime: number;
   maxTime: number;
@@ -2041,20 +2082,35 @@ const ChartSeries = React.memo(function ChartSeries({ series, minTime, maxTime, 
   bottom: number;
   plotWidth: number;
   plotHeight: number;
+  colorMode: 'palette' | 'single' | 'thresholds';
+  singleColor: string;
+  thresholds: SensorThreshold[];
+  lineWidth: number;
+  fillOpacity: number;
+  showPoints: boolean;
 }) {
   const x = (time: number) => left + ((time - minTime) / (maxTime - minTime || 1)) * plotWidth;
   const y = (value: number) => top + ((axisMax - value) / axisSpan) * plotHeight;
   const colors = ['#73bf69', '#5798e5', '#f2cc0c', '#ff9830', '#b877d9', '#56d2d2'];
+  const thresholdColor = (value: number) => toneColor(sensorThresholdTone(value, thresholds) ?? 'neutral');
   return <>{[...series.entries()].map(([name, values], index) => {
-    const color = colors[index % colors.length];
+    const color = colorMode === 'single' ? singleColor
+      : colorMode === 'thresholds' ? thresholdColor(values[values.length - 1].value)
+        : colors[index % colors.length];
     const coordinates = values.map(point => `${x(point.time)},${y(point.value)}`).join(' ');
     return <g key={name}>
-      {values.length > 1 && <polygon
+      {values.length > 1 && fillOpacity > 0 && <polygon
         points={`${x(values[0].time)},${bottom} ${coordinates} ${x(values[values.length - 1].time)},${bottom}`}
-        fill={color} fillOpacity="0.15"
+        fill={color} fillOpacity={fillOpacity}
       />}
-      <polyline points={coordinates} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-      {values.length === 1 && <circle cx={x(values[0].time)} cy={y(values[0].value)} r="3" fill={color} />}
+      {colorMode === 'thresholds' && values.length > 1
+        ? values.slice(1).map((point, position) => <line key={position}
+          x1={x(values[position].time)} y1={y(values[position].value)} x2={x(point.time)} y2={y(point.value)}
+          stroke={thresholdColor((point.value + values[position].value) / 2)} strokeWidth={lineWidth} strokeLinecap="round" />)
+        : <polyline points={coordinates} fill="none" stroke={color} strokeWidth={lineWidth} strokeLinejoin="round" strokeLinecap="round" />}
+      {(showPoints || values.length === 1) && values.map((point, position) => <circle key={position}
+        cx={x(point.time)} cy={y(point.value)} r={values.length === 1 ? 3 : lineWidth + 1}
+        fill={colorMode === 'thresholds' ? thresholdColor(point.value) : color} />)}
     </g>;
   })}</>;
 });
