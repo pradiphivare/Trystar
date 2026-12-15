@@ -8,7 +8,7 @@ import type { QueryRow, SiteHealth, SiteSelection } from '../types';
 import { equipmentBySite, powerSource, readingTime, type EquipmentMetric } from './global-sites';
 
 const MAP_LIMIT = 1000;
-const GLOBE_ROTATION_SPEED = 0.3; // radians per second
+const GLOBE_ROTATION_SPEED = 0.002; // radians per second
 
 const COLORS: Record<SiteHealth['status'], string> = {
   online: '#73bf69',
@@ -230,11 +230,11 @@ export function SiteGlobe({ sites, selected, onSelect, focusSiteId, showControls
     let pointer: { x: number; y: number; startX: number; startY: number; moved: boolean } | null = null;
     let lastFrame: number | undefined;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const rotationAxis = new THREE.Vector3(0, 1, 0);
+    const rotationAxis = new THREE.Vector3(1, 0, 0);
     const rotation = new THREE.Quaternion();
     let hoveredSerialNo: string | undefined;
     const render = (time: number) => {
-      // Spin continuously (about one turn every 20 s); pause only while dragging, hovering a site or when the tab is hidden.
+      // Spin very slowly about the horizontal axis (top-to-bottom); pause only while dragging, hovering a site or when the tab is hidden.
       if (lastFrame !== undefined && !pointer && !hoveredSerialNo && !document.hidden) {
         const elapsed = Math.min((time - lastFrame) / 1000, 0.1);
         globe.quaternion.premultiply(rotation.setFromAxisAngle(rotationAxis, elapsed * GLOBE_ROTATION_SPEED));
@@ -426,18 +426,6 @@ export function SiteGlobe({ sites, selected, onSelect, focusSiteId, showControls
         <i style={{ backgroundColor: COLORS[status] }} />{status}{status === 'offline' ? ' (blinking ring)' : status === 'stale' ? ' (yellow ring)' : ''}
       </span>)}
     </div>
-    <label className="sb-globe-picker">
-      Select a site
-      <select value={selected?.kind === 'site' ? selected.id : ''} onChange={event => {
-        const site = located.find(item => item.serial_no === event.target.value);
-        if (site) {
-          onSelect(site);
-        }
-      }}>
-        <option value="">Choose a site</option>
-        {located.map(site => <option key={site.serial_no} value={site.serial_no}>{site.ip_address} ({site.status})</option>)}
-      </select>
-    </label>
     {validSites.length > MAP_LIMIT && <small className="sb-map-limit-notice">
       Showing {MAP_LIMIT.toLocaleString()} of {validSites.length.toLocaleString()} sites with coordinates.
     </small>}</>}
