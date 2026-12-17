@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { canCombineSiteLayouts, compareSensorCategories, measurementRowRange, orderGlobalPanels, reconcilePanelOrder, sensorLayoutRange, sensorPanelColumns } from '../src/pages/dashboard-layout.ts';
+import { canCombineSiteLayouts, compareSensorCategories, measurementRowRange, orderGlobalPanels, reconcilePanelOrder, sensorLayoutRange, sensorPanelColumns, siteStatusPanelIds } from '../src/pages/dashboard-layout.ts';
 import { formatHoverTime, nearestSeriesPoint, nearestTimePoint } from '../src/pages/chart-hover.ts';
 
 const panels = new Map([
@@ -87,6 +87,16 @@ test('groups contiguous stats and charts and supports stat-only results', () => 
   assert.deepEqual(sensorLayoutRange(['summary', 'stat-a', 'other'], panels, {}), { start: 1, split: 2, end: 2 });
   assert.deepEqual(sensorLayoutRange(['stat-a', 'chart-a', 'timeline', 'other'], panels, {}),
     { start: 0, split: 1, end: 3 });
+});
+
+test('collects status panels for the site-map sidebar in saved order', () => {
+  const sitePanels = new Map([
+    ['map', {}],
+    ['status-a', { group: 'stat' as const }],
+    ['chart', { group: 'chart' as const }],
+    ['status-b', { group: 'stat' as const }],
+  ]);
+  assert.deepEqual(siteStatusPanelIds(['map', 'status-b', 'chart', 'status-a'], sitePanels), ['status-b', 'status-a']);
 });
 
 test('preserves custom cross-group ordering and stat widths in the regular grid', () => {

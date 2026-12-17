@@ -1,0 +1,275 @@
+Sensor Code	,Sensor Name,	Group	,Sensor Type,	Unit,	Example Current State	State / Value Options
+0	0					
+83	Firmware Update	System				
+84	Site Security Zone 1	System				
+85	Site Security Zone 2	System				
+86	Site Security Zone 3	System				
+87	Site Security Zone 4	System				
+88	Site Security	System				
+89	Maintenance Mode	System				
+90	Access Control - Reader 1	System				
+91	Access Control - Reader 2	System				
+92	Access Control - Reader 3	System				
+93	Duplicate Sensor ID	System				
+94	Duplicate Sensor Name	System				
+95	Firmware Version Too Low	System				
+96	Auth Failure	System				
+97	Status	System				
+98	Access Control	System				
+99	Site Heartbeat	System				
+100	Oil Temp	Analog Inputs	a		Normal	""
+101	Gen Frequency	Analog Inputs	a		Normal	""
+102	Engine RPM	Analog Inputs	a		Normal	""
+103	Run Hours	Analog Inputs	a		Normal	""
+104	Coolant Temp	Analog Inputs	a		Normal	""
+105	Oil Pressure	Analog Inputs	a		Normal	""
+106	Coolant Level	Analog Inputs	a		Normal	""
+107	Battery Voltage	Analog Inputs	a		Normal	""
+108	Aveg Current	Analog Inputs	a		Very Low	""
+109	Aveg Voltage	Analog Inputs	a		Normal	""
+110	Total Power KW	Analog Inputs	a		Normal	""
+111	Total PF	Analog Inputs	a		Normal	""
+112	Shelter Door	Contact Closures	c		Closed	["Closed","Open"]
+113	Motion Sensor	Contact Closures	c		Motion Cleared	["Motion Cleared","Motion Detected"]
+114	AC Monitor Average Current	AC Meter	a	A	Normal	""
+115	AC Monitor Phase A Current	AC Meter	a	A		""
+116	AC Monitor Phase B Current	AC Meter	a	A		""
+117	AC Monitor Phase C Current	AC Meter	a	A		""
+118	AC Monitor Energy VA Total	AC Meter	a	WH		""
+119	AC Monitor Energy VAR TOTAL	AC Meter	a	WH		""
+120	AC Monitor WH Total	AC Meter	a	WH		""
+121	AC Monitor Frequency	AC Meter	a	Hz	High	""
+122	AC Monitor VA Phase A	AC Meter	a	W		""
+123	AC Monitor VA Phase B	AC Meter	a	W		""
+124	AC Monitor VA Phase C	AC Meter	a	W		""
+125	AC Monitor Ap Total	AC Meter	a	W		""
+126	AC Monitor PF Phase A	AC Meter	a			""
+127	AC Monitor PF Phase B	AC Meter	a			""
+128	AC Monitor PF Phase C	AC Meter	a			""
+129	AC Monitor PF Total	AC Meter	a	W	Normal	""
+130	AC Monitor VAR Phase A	AC Meter	a	W		""
+131	AC Monitor VAR Phase B	AC Meter	a	W		""
+132	AC Monitor VAR Phase C	AC Meter	a	W		""
+133	AC Monitor VAR Total	AC Meter	a	W		""
+134	AC Monitor Watts Phase A	AC Meter	a	W		""
+135	AC Monitor Watts Phase B	AC Meter	a	W		""
+136	AC Monitor Watts Phase C	AC Meter	a	W		""
+137	AC Monitor Watts Total (Real)	AC Meter	a	W	Very High	""
+138	AC Monitor Average Voltage	AC Meter	a	V	Normal	""
+139	AC Monitor Phase A Voltage	AC Meter	a	V		""
+140	AC Monitor Phase B Voltage	AC Meter	a	V		""
+141	AC Monitor Phase C Voltage	AC Meter	a	V		""
+142	Diesel Level Disconnect	Genset	f		Reconnected	""
+143	Diesel Level Slow Change	Genset	f		Slow Change	""
+144	Diesel Level Sudden Change	Genset	f			""
+145	Diesel Level	Genset	f	Gallons	Normal	""
+146	Heat Detector	Contact Closures	c		High Temperature	["High Temperature","Temperature Normal"]
+147	Water Leak Sensor	Environment	c		No Water Leak	["No Water Leak","Water Leak Detected"]
+148	Fuel X Disconnect Disconnect	Genset	f			
+149	Fuel X Disconnect Slow Change	Genset	f			
+150	Fuel X Disconnect Sudden Change	Genset	f			
+151	Fuel X Disconnect	Genset	f	Liters	Very Low	
+152	Smoke / Fire	Environment	c		Present	["Present","Not Present"]
+153	Battery	Contact Closures	c		Normal	["Discharging","Normal"]
+154	Multiple Rectifier	Contact Closures	c		Okay	["Failure","Okay"]
+155	Rectifier	Contact Closures	c		Okay	["Failure","Okay"]
+156	Temperature 2	Environment	c		Not Too Low	["Too Low","Not Too Low"]
+157	Surge Suppressor / Lightning Arrestor	Contact Closures	c		Okay	["In Alarm","Okay"]
+158	Tower Light	Contact Closures	c		Operational	["Failure","Operational"]
+159	Tower Light Beacon	Contact Closures	c		On	["On","Off - Failure"]
+160	Tower Light Strobe	Contact Closures	c		On	["On","Off - Failure"]
+161	Tower Light Power	Contact Closures	c		Okay	["Okay","Failure"]
+162	Tower Light Side	Contact Closures	c		On	["On","Off - Failure"]
+163	Commercial Power	Contact Closures	c		Normal	["Failure","Normal"]
+164	Converter	Contact Closures	c		Okay	["Failure","Okay"]
+165	Tower Mounted Amplifier	Contact Closures	c		Okay	["Failure","Okay"]
+166	Explosive Gas	Environment	c		Not Present	["Present","Not Present"]
+167	2nd HVAC Compressor	Environment	c		Off	["On","Off"]
+168	HVAC	Environment	c		Okay	["Failure","Okay"]
+169	HVAC 2	Environment	c		Okay	["Okay","Failure"]
+170	Temperature 3	Environment	c		Not Too Low	["Not Too Low","Too Low"]
+171	AC Power	Contact Closures	c		OPEN	["OPEN","CLOSE"]
+172	Microwave Major	Contact Closures	c		Okay	["Okay","Failure"]
+173	Microwave Minor	Contact Closures	c		Okay	["Okay","Failure"]
+174	Door	Security	c		Closed	["Open","Closed"]
+175	RRH Power	Contact Closures	c		Okay	["Okay","Failure"]
+176	RRH Humidity	Environment	c		Normal	["Normal","Alarm"]
+177	RRH Intrusion	Security	c		Not Detected	["Not Detected","Detected"]
+178	Tech	Security	c		Not On Site	["Not On Site","On Site"]
+179	Generator Status	Contact Closures	c		Normal	["Failure","Normal"]
+180	Generator Fuel	Contact Closures	c		Fuel Not Too Low	["Fuel Low","Fuel Not Too Low"]
+181	Generator On/Off	Contact Closures	c		Running	["Running","Not Running"]
+182	Temperature 1	Environment	c		Not Too High	["High","Not Too High"]
+183	Fuse C/B	Contact Closures	c		Okay	["Okay","Alarm"]
+184	Humidity Sensor	Environment	h	%	Normal	
+185	Temperature Sensor	Environment	t	F	Info	
+186	AirGradient CO2	Analog Inputs	a		Very Low	
+187	AirGradient VOC	Analog Inputs	a		Normal	
+188	Smoke Detector	Contact Closures	c		Smoke Detected	["Smoke Detected","No Smoke"]
+189	Diesel level Disconnect	Genset	f			""
+190	Diesel level Slow Change	Genset	f			""
+191	Diesel level Sudden Change	Genset	f			""
+192	Water Leak Detector	Environment	c		Water Leak Detected	["Water Leak Detected","No Water Leak"]
+193	Smoke Sensor	Contact Closures	c		Smoke Detected	["Smoke Detected","No Smoke"]
+194	sdsdsdadsdss23232	Contact Closures	c		Inactive	
+195	shelter door	Contact Closures	c		Active	["Close", "Open"]
+196	Grid X Average Voltage	AC Meter	a	V	Very Low	""
+197	AC1	Contact Closures	c		Active	["Motion Detected","Motion Cleared"]
+198	coolant Level	Analog Inputs	a		Very Low	""
+199	Motion Detector	Contact Closures	c		Motion Detected	["Motion Detected","No Motion"]
+200	Propane Tank Level Disconnect	Genset	f			
+201	Propane Tank Level Slow Change	Genset	f			
+202	Propane Tank Level Sudden Change	Genset	f			
+203	Propane Tank Level	Genset	f	Liters	Very Low	
+204	smoke	Contact Closures	c		Inactive	
+205	fire	Contact Closures	c		Active	
+206	Humidity	Environment	h	%	Normal	""
+207	Temperature	Environment	t	F	Low	""
+208	Surge Suppressor	Contact Closures	c		Normal	["In Alarm","Normal"]
+209	Power Converter	Contact Closures	c		Normal	["Failure","Normal"]
+210	Technician	Security	c		Left Site	["Left Site","On Site"]
+211	Water Sensor	Contact Closures	c		Flooding Detected	["Flooding Detected","Flooding Cleared"]
+212	Airflow	Environment	c		Detected	["Not Detected","Detected"]
+213	Circuit Breaker	Contact Closures	c		Normal	["Normal","Alarm"]
+214	Oil Temperature	Analog Inputs	a		Normal	""
+215	Generator Frequency	Analog Inputs	a		Normal	""
+216	Coolant Temperature	Analog Inputs	a		Normal	""
+217	Average Current	Analog Inputs	a		Normal	""
+218	Average Voltage	Analog Inputs	a		Normal	""
+219	Total Power Factor	Analog Inputs	a		Normal	""
+220	Load Current	Analog Inputs	a		Very Low	
+221	AC -2	Environment	c		Okay	["Okay","Failure"]
+222	Diesel Level Disconnect Disconnect Disconnect	Genset	f			
+223	Door Sensor	HVAC	c		Door Closed	["Door Closed","Door Open"]
+224	Diesel Level Disconnect Disconnect	Genset	f			
+225	test Coolant lvl	Environment	a		Very Low	
+226	Gasoline Tank Level Disconnect	Genset	f			
+227	Gasoline Tank Level Slow Change	Genset	f			
+228	Gasoline Tank Level Sudden Change	Genset	f			
+229	Gasoline Tank Level	Genset	f	Liters	Very Low	
+230	Fuel X Slow Change	Genset	f			
+231	Fuel X Sudden Change	Genset	f			
+232	Fuel X	Genset	f	Liters	Very Low	
+233	test sensor	Contact Closures	c		close	["close","open"]
+234	Diesel level	Genset	f	Liters	Very Low	""
+235	Channel 1	Contact Closures	c		Inactive	
+236	Channel 10	Contact Closures	c		Inactive	
+237	Channel 11	Contact Closures	c		Inactive	
+238	Channel 12	Contact Closures	c		Inactive	
+239	Channel 13	Contact Closures	c		Inactive	
+240	Channel 14	Contact Closures	c		Inactive	
+241	Channel 15	Contact Closures	c		Inactive	
+242	Channel 16	Contact Closures	c		Inactive	
+243	Channel 17	Contact Closures	c		Inactive	
+244	Channel 18	Contact Closures	c		Inactive	
+245	Channel 19	Contact Closures	c		Inactive	
+246	Channel 2	Contact Closures	c		Inactive	
+247	Channel 20	Contact Closures	c		Inactive	
+248	Channel 21	Contact Closures	c		Inactive	
+249	Channel 22	Contact Closures	c		Inactive	
+250	Channel 23	Contact Closures	c		Inactive	
+251	Channel 24	Contact Closures	c		Inactive	
+252	Channel 25	Contact Closures	c		Inactive	
+253	Channel 26	Contact Closures	c		Inactive	
+254	Channel 27	Contact Closures	c		Inactive	
+255	Channel 28	Contact Closures	c		Inactive	
+256	Channel 29	Contact Closures	c		Inactive	
+257	Channel 3	Contact Closures	c		Inactive	
+258	Channel 30	Contact Closures	c		Inactive	
+259	Channel 31	Contact Closures	c		Inactive	
+260	Channel 32	Contact Closures	c		Inactive	
+261	Channel 4	Contact Closures	c		Inactive	
+262	Channel 5	Contact Closures	c		Inactive	
+263	Channel 6	Contact Closures	c		Inactive	
+264	Channel 7	Contact Closures	c		Inactive	
+265	Channel 8	Contact Closures	c		Inactive	
+266	Channel 9	Contact Closures	c		Inactive	
+267	AC Monitor X1 Average Current	AC Meter	a	A	Normal	
+268	AC Monitor X2 Average Current	AC Meter	a	A	Normal	
+269	AC Monitor X1 Phase A Current	AC Meter	a	A		
+270	AC Monitor X2 Phase A Current	AC Meter	a	A		
+271	AC Monitor X1 Phase B Current	AC Meter	a	A		
+272	AC Monitor X2 Phase B Current	AC Meter	a	A		
+273	AC Monitor X1 Phase C Current	AC Meter	a	A		
+274	AC Monitor X2 Phase C Current	AC Meter	a	A		
+275	AC Monitor X1 Energy VA Total	AC Meter	a	WH		
+276	AC Monitor X2 Energy VA Total	AC Meter	a	WH		
+277	AC Monitor X1 Energy VAR TOTAL	AC Meter	a	WH		
+278	AC Monitor X2 Energy VAR TOTAL	AC Meter	a	WH		
+279	AC Monitor X1 WH Total	AC Meter	a	WH		
+280	AC Monitor X2 WH Total	AC Meter	a	WH		
+281	AC Monitor X1 Frequency	AC Meter	a	Hz	Normal	
+282	AC Monitor X2 Frequency	AC Meter	a	Hz	High	
+283	AC Monitor X1 VA Phase A	AC Meter	a	W		
+284	AC Monitor X2 VA Phase A	AC Meter	a	W		
+285	AC Monitor X1 VA Phase B	AC Meter	a	W		
+286	AC Monitor X2 VA Phase B	AC Meter	a	W		
+287	AC Monitor X1 VA Phase C	AC Meter	a	W		
+288	AC Monitor X2 VA Phase C	AC Meter	a	W		
+289	AC Monitor X1 Ap Total	AC Meter	a	W		
+290	AC Monitor X2 Ap Total	AC Meter	a	W		
+291	AC Monitor X1 PF Phase A	AC Meter	a			
+292	AC Monitor X2 PF Phase A	AC Meter	a			
+293	AC Monitor X1 PF Phase B	AC Meter	a			
+294	AC Monitor X2 PF Phase B	AC Meter	a			
+295	AC Monitor X1 PF Phase C	AC Meter	a			
+296	AC Monitor X2 PF Phase C	AC Meter	a			
+297	AC Monitor X1 PF Total	AC Meter	a	W	Normal	
+298	AC Monitor X2 PF Total	AC Meter	a	W	Normal	
+299	AC Monitor X1 VAR Phase A	AC Meter	a	W		
+300	AC Monitor X2 VAR Phase A	AC Meter	a	W		
+301	AC Monitor X1 VAR Phase B	AC Meter	a	W		
+302	AC Monitor X2 VAR Phase B	AC Meter	a	W		
+303	AC Monitor X1 VAR Phase C	AC Meter	a	W		
+304	AC Monitor X2 VAR Phase C	AC Meter	a	W		
+305	AC Monitor X1 VAR Total	AC Meter	a	W		
+306	AC Monitor X2 VAR Total	AC Meter	a	W		
+307	AC Monitor X1 Watts Phase A	AC Meter	a	W		
+308	AC Monitor X2 Watts Phase A	AC Meter	a	W		
+309	AC Monitor X1 Watts Phase B	AC Meter	a	W		
+310	AC Monitor X2 Watts Phase B	AC Meter	a	W		
+311	AC Monitor X1 Watts Phase C	AC Meter	a	W		
+312	AC Monitor X2 Watts Phase C	AC Meter	a	W		
+313	AC Monitor X1 Watts Total (Real)	AC Meter	a	W	Normal	
+314	AC Monitor X2 Watts Total (Real)	AC Meter	a	W	Very High	
+315	AC Monitor X1 Average Voltage	AC Meter	a	V	Normal	
+316	AC Monitor X2 Average Voltage	AC Meter	a	V	Normal	
+317	AC Monitor X1 Phase A Voltage	AC Meter	a	V		
+318	AC Monitor X2 Phase A Voltage	AC Meter	a	V		
+319	AC Monitor X1 Phase B Voltage	AC Meter	a	V		
+320	AC Monitor X2 Phase B Voltage	AC Meter	a	V		
+321	AC Monitor X1 Phase C Voltage	AC Meter	a	V		
+322	AC Monitor X2 Phase C Voltage	AC Meter	a	V		
+323	Generator	Contact Closures	c		Inactive	
+324	Tower Light	Contact Closures	c		Active	["off","on"]
+325	water sensor	AC Meter	c		Close	["Close","Open"]
+326	temperature test	Contact Closures	c		normal	["normal","high"]
+327	Light Switch	Output/Relay	r		Inactive	["Active","Inactive"]
+329	Grid X Average Current	AC Meter	a	A	Normal	""
+330	Grid X Phase A Current	AC Meter	a	A		""
+331	Grid X Phase B Current	AC Meter	a	A		""
+332	Grid X Phase C Current	AC Meter	a	A		""
+333	Grid X Energy VA Total	AC Meter	a	WH		""
+334	Grid X Energy VAR TOTAL	AC Meter	a	WH		""
+335	Grid X WH Total	AC Meter	a	WH		""
+336	Grid X Frequency	AC Meter	a	Hz	Normal	""
+337	Grid X VA Phase A	AC Meter	a	W		""
+338	Grid X VA Phase B	AC Meter	a	W		""
+339	Grid X VA Phase C	AC Meter	a	W		""
+340	Grid X Ap Total	AC Meter	a	W		""
+341	Grid X PF Phase A	AC Meter	a			""
+342	Grid X PF Phase B	AC Meter	a			""
+343	Grid X PF Phase C	AC Meter	a			""
+344	Grid X PF Total	AC Meter	a	W	Low	""
+345	Grid X VAR Phase A	AC Meter	a	W		""
+346	Grid X VAR Phase B	AC Meter	a	W		""
+347	Grid X VAR Phase C	AC Meter	a	W		""
+348	Grid X VAR Total	AC Meter	a	W		""
+349	Grid X Watts Phase A	AC Meter	a	W		""
+350	Grid X Watts Phase B	AC Meter	a	W		""
+351	Grid X Watts Phase C	AC Meter	a	W		""
+352	Grid X Watts Total (Real)	AC Meter	a	W	Normal	""
+353	Grid X Phase A Voltage	AC Meter	a	V		""
+354	Grid X Phase B Voltage	AC Meter	a	V		""
+355	Grid X Phase C Voltage	AC Meter	a	V		""
+356	siren	Output/Relay	r		Active	["Active","Inactive"]

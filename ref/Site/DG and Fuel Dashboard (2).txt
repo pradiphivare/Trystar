@@ -1,0 +1,6960 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "datasource",
+          "uid": "grafana"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "target": {
+          "limit": 100,
+          "matchAny": false,
+          "tags": [],
+          "type": "dashboard"
+        },
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": 550,
+  "iteration": 1761087890034,
+  "links": [
+    {
+      "asDropdown": true,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": true,
+      "tags": [
+        "IHS"
+      ],
+      "targetBlank": true,
+      "title": "Dashboard links",
+      "tooltip": "",
+      "type": "dashboards",
+      "url": ""
+    }
+  ],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 1,
+        "w": 2,
+        "x": 0,
+        "y": 0
+      },
+      "id": 164,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "/^Sites$/",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 14
+        },
+        "textMode": "value_and_name"
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "Sites",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT last(\"Rectifier Major Radio\")  FROM /$Sites2$/ WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Sites",
+            "mode": "reduceRow",
+            "reduce": {
+              "include": [
+                "Sites",
+                "Time"
+              ],
+              "reducer": "count"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 1,
+        "w": 2,
+        "x": 2,
+        "y": 0
+      },
+      "id": 121,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {
+          "titleSize": 14,
+          "valueSize": 14
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "V$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"Bus Voltage\")/100 FROM /^${Sites2}_EATON/ WHERE $timeFilter GROUP BY time(1h) fill(null)",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "V$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"Bus Voltage\")/10 FROM /^${Sites2}_Huawei/ WHERE $timeFilter GROUP BY time(1h) fill(null)",
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "V$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"Bus Voltage\")/1000 FROM /^${Sites2}_ENATEL/ WHERE $timeFilter GROUP BY time(1h) fill(null)",
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "V$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"Bus Voltage\")/100 FROM /^${Sites2}_ELTEK/ WHERE $timeFilter GROUP BY time(1h) fill(null)",
+          "rawQuery": true,
+          "refId": "E",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "V$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"Bus Voltage\")/100 FROM /^${Sites2}_POWERONE/ WHERE $timeFilter GROUP BY time(1h) fill(null)",
+          "rawQuery": true,
+          "refId": "F",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "V$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"DC Voltage Rectif\")/10 FROM /^$Sites2/ WHERE \"DC Voltage Rectif\">400 AND $timeFilter GROUP BY time(1h) fill(null)",
+          "rawQuery": true,
+          "refId": "G",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Rectifiers",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "count"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "gridPos": {
+        "h": 1,
+        "w": 20,
+        "x": 4,
+        "y": 0
+      },
+      "id": 195,
+      "targets": [
+        {
+          "alias": "$m",
+          "query": "SELECT 100*mean(\"ACavailability\") FROM (SELECT last(\"Rectifier Major Radio\")-1 AS \"ACavailability\" FROM /$Sites2$/ WHERE $timeFilter GROUP BY time(1m) fill(none)) WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "mxswat-separator-panel"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "decimals": 6,
+          "links": [],
+          "mappings": [],
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Fuel level"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Rectifier 2 IP"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": true,
+                    "title": "",
+                    "url": "${__value.raw}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 8,
+        "x": 0,
+        "y": 1
+      },
+      "id": 272,
+      "options": {
+        "basemap": {
+          "config": {},
+          "name": "Layer 0",
+          "type": "default"
+        },
+        "controls": {
+          "mouseWheelZoom": true,
+          "showAttribution": true,
+          "showDebug": false,
+          "showScale": true,
+          "showZoom": true
+        },
+        "layers": [
+          {
+            "config": {
+              "showLegend": false,
+              "style": {
+                "color": {
+                  "fixed": "dark-green"
+                },
+                "opacity": 0.3,
+                "rotation": {
+                  "fixed": 0,
+                  "max": 360,
+                  "min": -360,
+                  "mode": "mod"
+                },
+                "size": {
+                  "field": "Tank",
+                  "fixed": 5,
+                  "max": 10,
+                  "min": 1
+                },
+                "symbol": {
+                  "fixed": "img/icons/marker/triangle.svg",
+                  "mode": "fixed"
+                },
+                "text": {
+                  "field": "Site Name",
+                  "fixed": "",
+                  "mode": "fixed"
+                },
+                "textConfig": {
+                  "fontSize": 12,
+                  "offsetX": 8,
+                  "offsetY": 0,
+                  "textAlign": "left",
+                  "textBaseline": "middle"
+                }
+              }
+            },
+            "location": {
+              "latitude": "GPS Latitude",
+              "longitude": "GPS Longitude",
+              "mode": "coords"
+            },
+            "name": "Layer 1",
+            "tooltip": true,
+            "type": "markers"
+          }
+        ],
+        "view": {
+          "id": "coords",
+          "lat": 29.31659,
+          "lon": 47.55959,
+          "shared": false,
+          "zoom": 9
+        }
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "cacheDurationSeconds": 300,
+          "datasource": {
+            "type": "grafana-googlesheets-datasource",
+            "uid": "GQN8Pgu7k"
+          },
+          "hide": false,
+          "range": "Geohash!A1:R300",
+          "refId": "C",
+          "spreadsheet": "1q7RoqqRoXGS0uNTRo4e86pLylZTULMRmyFKNotnx-58",
+          "useTimeFilter": false
+        },
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "hide": false,
+          "query": "SELECT last(\"Fuel Sensor INTEGER\") / 10 FROM /^$Sites2/ WHERE $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Fuel tank size",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Site Name"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Site Code": false,
+              "Site Name": false
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "geomap"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg."
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 8,
+        "y": 1
+      },
+      "id": 277,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "8.2.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT first(\"Fuel Sensor INTEGER\")/10 FROM /$Sites2/ WHERE \"Fuel Sensor INTEGER\">0 AND $timeFilter GROUP BY time(1d) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. Fuel Level/Site (l)",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Avg.",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 1,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg."
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 1
+      },
+      "id": 250,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "8.2.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"AC_Source:3Ph Active power\")/last(\"DG Nominal Power\")/10 FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0 AND \"DG Nominal Power\">0 AND $timeFilter GROUP BY time($g_interval) fill(null) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. DG Load (%)",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Avg.",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 2,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg."
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 16,
+        "y": 1
+      },
+      "id": 263,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "8.2.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"rate\")/10 FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m)) as \"rate\" FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"< 100 AND $timeFilter GROUP BY time(1d) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. CPH (liters/h)",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Avg.",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 1,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg."
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 20,
+        "y": 1
+      },
+      "id": 264,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "8.2.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT 1000*mean(\"rate\") FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m))/mean(\"AC_Source:3Ph Active power\") as \"rate\" FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0  AND $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"<10000 AND $timeFilter GROUP BY time(1d) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. liters/kWh",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Avg.",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 8,
+        "y": 6
+      },
+      "id": 235,
+      "options": {
+        "bucketOffset": 0,
+        "bucketSize": 500,
+        "combine": true,
+        "legend": {
+          "calcs": [],
+          "displayMode": "hidden",
+          "placement": "bottom"
+        }
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "Site Count",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT last(\"Fuel Sensor INTEGER\")/10 FROM /$Sites2/ WHERE \"Fuel Sensor INTEGER\">0 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Fuel Level Histogram",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "disabled": true,
+          "id": "histogram",
+          "options": {
+            "bucketSize": 500,
+            "combine": true,
+            "fields": {}
+          }
+        }
+      ],
+      "type": "histogram"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 6
+      },
+      "id": 252,
+      "options": {
+        "bucketOffset": 0,
+        "legend": {
+          "calcs": [],
+          "displayMode": "hidden",
+          "placement": "bottom"
+        }
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"AC_Source:3Ph Active power\")/last(\"DG Nominal Power\")/10 FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0 AND \"DG Nominal Power\">0 AND $timeFilter GROUP BY time($g_interval) fill(null) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "DG Load (%) Histogram",
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": true,
+            "mode": "reduceFields",
+            "reducers": [
+              "mean"
+            ]
+          }
+        },
+        {
+          "id": "histogram",
+          "options": {
+            "bucketSize": 20,
+            "combine": true,
+            "fields": {}
+          }
+        }
+      ],
+      "type": "histogram"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 16,
+        "y": 6
+      },
+      "id": 237,
+      "options": {
+        "bucketOffset": 0,
+        "legend": {
+          "calcs": [],
+          "displayMode": "hidden",
+          "placement": "bottom"
+        }
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "Site Count",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT mean(\"rate\")/10 FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m)) as \"rate\" FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"< 100 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "CPH l/h Histogram",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "mean"
+            ]
+          }
+        },
+        {
+          "id": "histogram",
+          "options": {
+            "bucketSize": 0.5,
+            "combine": true,
+            "fields": {}
+          }
+        }
+      ],
+      "type": "histogram"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 80
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 20,
+        "y": 6
+      },
+      "id": 238,
+      "options": {
+        "bucketOffset": 0,
+        "legend": {
+          "calcs": [],
+          "displayMode": "hidden",
+          "placement": "bottom"
+        }
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT 1000*mean(\"rate\") FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m))/mean(\"AC_Source:3Ph Active power\") as \"rate\" FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0  AND $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"<.01 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Liters/kWh Histogram",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "IHS_312": true,
+              "IHS_570": true,
+              "IHS_598": false,
+              "IHS_5989": true
+            },
+            "indexByName": {},
+            "renameByName": {}
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "labelsToFields": false,
+            "reducers": [
+              "mean"
+            ]
+          }
+        },
+        {
+          "id": "histogram",
+          "options": {
+            "bucketSize": 0.2,
+            "combine": true,
+            "fields": {}
+          }
+        }
+      ],
+      "type": "histogram"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "mappings": [],
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 8,
+        "y": 11
+      },
+      "id": 276,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {},
+        "textMode": "auto"
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m AC",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "1d"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "/.*/",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"Fuel Sensor INTEGER\")/10 FROM /$Sites2/ WHERE \"Fuel Sensor INTEGER\">0 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. Fuel Level",
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "labelsToFields": false,
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "max": 100,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 12,
+        "y": 11
+      },
+      "id": 248,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {},
+        "textMode": "auto"
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m AC",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "1d"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "/.*/",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"AC_Source:3Ph Active power\")/last(\"DG Nominal Power\")/10 FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0 AND \"DG Nominal Power\">0 AND $timeFilter GROUP BY time($g_interval) fill(null) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. DG Load (%)",
+      "transformations": [
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 1,
+          "mappings": [],
+          "max": 100,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 16,
+        "y": 11
+      },
+      "id": 259,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {},
+        "textMode": "auto"
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m AC",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "1d"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "/.*/",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"rate\")/10 FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m)) as \"rate\" FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"< 100 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. CPH (liters/h)",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            }
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "max": 100,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 20,
+        "y": 11
+      },
+      "id": 261,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {},
+        "textMode": "auto"
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m AC",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "1d"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "/.*/",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT 1000*mean(\"rate\") FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m))/mean(\"AC_Source:3Ph Active power\") as \"rate\" FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0  AND $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"<10000 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. liters/kWh",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            }
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "displayMode": "color-background-solid",
+            "inspect": false
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 5
+              },
+              {
+                "color": "green",
+                "value": 10
+              }
+            ]
+          },
+          "unit": "days"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 138
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "auto"
+              },
+              {
+                "id": "custom.align",
+                "value": "center"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Autonomy"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Change"
+            },
+            "properties": [
+              {
+                "id": "custom.displayMode",
+                "value": "auto"
+              },
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "custom.width",
+                "value": 106
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 125
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 16,
+        "w": 5,
+        "x": 0,
+        "y": 14
+      },
+      "id": 256,
+      "links": [],
+      "maxDataPoints": 100,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Autonomy"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "Level",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": true,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT ((last(\"Fuel Sensor INTEGER\"))/240) FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait') ",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 10000"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "IHS_[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT MOVING_AVERAGE(mean(\"rate\"), 24)/2.4 FROM (SELECT (last(\"Fuel Sensor INTEGER\")/(10*max(\"Refuel Amount\")) - last(\"Fuel Sensor INTEGER\")/(10*difference(last(\"Fuel Sensor INTEGER\"))) - last(\"Fuel Sensor INTEGER\")/(10*max(\"Theft Amount\")/10)) as \"rate\" FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait'))  WHERE \"rate\">0 AND $timeFilter GROUP BY time(1h),site fill(previous) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 10000"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Fuel autonomy",
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Fuel availability",
+            "binary": {
+              "left": "Level",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "Rate"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": true
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "labelsToFields": false,
+            "reducers": [
+              "lastNotNull",
+              "diffperc"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Difference percent": "Change",
+              "Field": "Site",
+              "Last *": "Autonomy"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 1,
+            "drawStyle": "bars",
+            "fillOpacity": 57,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 5,
+        "y": 14
+      },
+      "id": 204,
+      "links": [],
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "max",
+            "sum"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"refill\") FROM (SELECT derivative(last(\"Refuel Amount\"), 6m)/10 AS \"refill\" FROM /^$Sites2/ WHERE $timeFilter GROUP BY time(6m) fill(none) tz('Asia/Kuwait')) WHERE \"refill\">0 AND \"refill\">300 AND $timeFilter GROUP BY time(6m),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Fuel refills (l)",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 85
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 134
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Min"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Field"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 138
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 74
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Refill Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 101
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "First *"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 77
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Last *"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 7,
+        "x": 17,
+        "y": 14
+      },
+      "id": 214,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "hide": true,
+          "query": "SELECT last(\"refill\") FROM (SELECT derivative(last(\"Refuel Amount\"), 6m)/10 AS \"refill\" FROM /^$Sites2/ WHERE $timeFilter GROUP BY time(6m) fill(null) tz('Asia/Kuwait')) WHERE \"refill\">0 AND $timeFilter GROUP BY time(6m),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        },
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "hide": false,
+          "query": "SELECT sum(\"dist\") FROM (SELECT (distinct(\"Refuel Amount\")/10) AS \"dist\" FROM /$Sites2$/ WHERE $timeFilter AND \"Refuel Amount\">-0.01  GROUP BY time(1d) fill(none) tz('Asia/Kuwait')) WHERE $timeFilter AND \"dist\">0 GROUP BY time(1d),\"site\" fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Aggregated Fuel Refills (l)",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "count",
+              "sum",
+              "distinctCount",
+              "firstNotNull",
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Refill Count",
+            "binary": {
+              "left": "Distinct Count",
+              "operator": "-",
+              "reducer": "sum",
+              "right": "1"
+            },
+            "mode": "binary",
+            "reduce": {
+              "include": [
+                "Distinct Count"
+              ],
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Distinct Count": true
+            },
+            "indexByName": {
+              "Count": 3,
+              "Distinct Count": 5,
+              "Field": 0,
+              "First *": 1,
+              "Last *": 2,
+              "Refill Count": 6,
+              "Total": 4
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 1,
+            "drawStyle": "bars",
+            "fillOpacity": 57,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 0,
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "x"
+            },
+            "properties": [
+              {
+                "id": "custom.hideFrom",
+                "value": {
+                  "legend": true,
+                  "tooltip": true,
+                  "viz": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 5,
+        "y": 22
+      },
+      "id": 287,
+      "links": [],
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "max",
+            "sum"
+          ],
+          "displayMode": "table",
+          "placement": "right"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": true,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"theft\") FROM (SELECT derivative(last(\"Theft Amount\"), 6m)/10 AS \"theft\" FROM /^$Sites2/ WHERE $timeFilter GROUP BY time(6m) fill(none) tz('Asia/Kuwait')) WHERE \"theft\">300 AND $timeFilter GROUP BY time(6m),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT sum(\"dist\") FROM (SELECT (distinct(\"Theft Amount\")/10) AS \"dist\" FROM /$Sites2$/ WHERE $timeFilter AND \"Theft Amount\">-0.1  GROUP BY time(1d) fill(none) tz('Asia/Kuwait')) WHERE $timeFilter AND \"dist\">0 GROUP BY time(1d),\"site\" fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Fuel theft/loss (l)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 85
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 134
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 168
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Min"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Field"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 138
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Max"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 74
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Refill Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 101
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "First *"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 77
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Last *"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 75
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 7,
+        "x": 17,
+        "y": 22
+      },
+      "id": 286,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Total"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "hide": true,
+          "query": "SELECT last(\"refill\") FROM (SELECT derivative(last(\"Refuel Amount\"), 6m)/10 AS \"refill\" FROM /^$Sites2/ WHERE $timeFilter GROUP BY time(6m) fill(null) tz('Asia/Kuwait')) WHERE \"refill\">0 AND $timeFilter GROUP BY time(6m),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        },
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "hide": false,
+          "query": "SELECT sum(\"dist\") FROM (SELECT (distinct(\"Theft Amount\")/10) AS \"dist\" FROM /$Sites2$/ WHERE $timeFilter AND \"Theft Amount\">-0.01  GROUP BY time(1d) fill(none) tz('Asia/Kuwait')) WHERE $timeFilter AND \"dist\">0 GROUP BY time(1d),\"site\" fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Aggregated Fuel Theft/Loss (l)",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "count",
+              "sum",
+              "distinctCount",
+              "firstNotNull",
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Refill Count",
+            "binary": {
+              "left": "Distinct Count",
+              "operator": "-",
+              "reducer": "sum",
+              "right": "1"
+            },
+            "mode": "binary",
+            "reduce": {
+              "include": [
+                "Distinct Count"
+              ],
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Count": true,
+              "Distinct Count": true
+            },
+            "indexByName": {
+              "Count": 3,
+              "Distinct Count": 5,
+              "Field": 0,
+              "First *": 1,
+              "Last *": 2,
+              "Refill Count": 6,
+              "Total": 4
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "fixedColor": "orange",
+            "mode": "fixed"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "line",
+            "fillOpacity": 35,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              }
+            ]
+          },
+          "unit": "litre"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 30
+      },
+      "id": 225,
+      "links": [],
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "mean",
+            "max",
+            "range",
+            "lastNotNull"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "8.2.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"Fuel Sensor INTEGER\") / 10 FROM /^$Sites2/ WHERE $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Fuel Sensor INTEGER"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 10"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Total Fuel Level (l)",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": true
+          }
+        },
+        {
+          "disabled": true,
+          "id": "calculateField",
+          "options": {
+            "alias": "Change (%)",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "diffperc"
+            }
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Difference percent"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 24,
+        "x": 0,
+        "y": 38
+      },
+      "id": 239,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.76,
+        "colorByField": "Mean",
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "hidden",
+          "placement": "bottom"
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "text": {
+          "valueSize": 16
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "Site",
+        "xTickLabelRotation": -60,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT mean(\"AC_Source:3Ph Active power\")/last(\"DG Nominal Power\")/10 FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0 AND \"DG Nominal Power\">0 AND $timeFilter GROUP BY time($g_interval),site fill(null) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Avg. DG Load (%)",
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "labelsToFields": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "mean"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Difference percent": "Change",
+              "Field": "Site"
+            }
+          }
+        }
+      ],
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Difference percent"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 45
+      },
+      "id": 231,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.76,
+        "colorByField": "Mean",
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "hidden",
+          "placement": "bottom"
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "text": {
+          "valueSize": 16
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "Site",
+        "xTickLabelRotation": -60,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT mean(\"rate\")/10 FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m)) as \"rate\" FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"< 100 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Avg. Site CPH (l/h)",
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "labelsToFields": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "mean"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Difference percent": "Change",
+              "Field": "Site"
+            }
+          }
+        }
+      ],
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "axisSoftMin": 0,
+            "fillOpacity": 80,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineWidth": 1,
+            "scaleDistribution": {
+              "type": "linear"
+            }
+          },
+          "decimals": 1,
+          "mappings": [],
+          "max": 1.3,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Difference percent"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 6,
+        "w": 24,
+        "x": 0,
+        "y": 51
+      },
+      "id": 240,
+      "options": {
+        "barRadius": 0,
+        "barWidth": 0.76,
+        "colorByField": "Mean",
+        "groupWidth": 0.7,
+        "legend": {
+          "calcs": [],
+          "displayMode": "hidden",
+          "placement": "bottom"
+        },
+        "orientation": "auto",
+        "showValue": "auto",
+        "stacking": "none",
+        "text": {
+          "valueSize": 16
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        },
+        "xField": "Site",
+        "xTickLabelRotation": -60,
+        "xTickLabelSpacing": 0
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT 1000*mean(\"rate\") FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m))/mean(\"AC_Source:3Ph Active power\") as \"rate\" FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0  AND $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"<10000 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Avg. l/kWh",
+      "transformations": [
+        {
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "labelsToFields": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "mean"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Difference percent": "Change",
+              "Field": "Site"
+            }
+          }
+        }
+      ],
+      "type": "barchart"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 82
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 138
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Count"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 76
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Difference percent"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 7,
+        "x": 0,
+        "y": 57
+      },
+      "id": 228,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Max"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT last(\"Fuel Sensor INTEGER\") / 10 FROM /^$Sites2/ WHERE $timeFilter GROUP BY time($g_interval),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Site Fuel Levels (l)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "min",
+              "max",
+              "lastNotNull",
+              "diffperc"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Difference percent": "Change",
+              "Field": "Site"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 70
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 189
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 6,
+        "x": 7,
+        "y": 57
+      },
+      "id": 229,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Max"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "query": "SELECT mean(\"rate\")/10 FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m)) as \"rate\" FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"< 100 AND $timeFilter GROUP BY time($g_interval),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Aggregated Site CPH (l/h)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Difference percent": "Change",
+              "Field": "Site"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 70
+          },
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 189
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 6,
+        "x": 13,
+        "y": 57
+      },
+      "id": 230,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Mean"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "hide": false,
+          "query": "SELECT 1000*mean(\"rate\") FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m))/mean(\"AC_Source:3Ph Active power\") as \"rate\" FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0  AND $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"<10000 AND $timeFilter GROUP BY time($g_interval),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Fuel efficiency (l/kWh)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "labelsToFields": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Field": "Site"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "fixed"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 70
+          },
+          "decimals": 2,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "light-red"
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 124
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 5,
+        "x": 19,
+        "y": 57
+      },
+      "id": 279,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Mean."
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "hide": false,
+          "query": "SELECT 1000*mean(\"rate\") FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m))/mean(\"AC_Source:3Ph Active power\") as \"rate\" FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0  AND $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"<10000 AND $timeFilter GROUP BY time($g_interval),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "title": "Fuel efficiency (kWh/l)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "disabled": true,
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "labelsToFields": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Field": "Site"
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Mean.",
+            "binary": {
+              "left": "1",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "Mean"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Min.",
+            "binary": {
+              "left": "1",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "Min"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Max.",
+            "binary": {
+              "left": "1",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "Max"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Max": true,
+              "Mean": true,
+              "Min": true
+            },
+            "indexByName": {
+              "Max": 3,
+              "Max.": 6,
+              "Mean": 2,
+              "Mean.": 5,
+              "Min": 1,
+              "Min.": 4,
+              "Site": 0
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "color-background-solid",
+            "inspect": false,
+            "width": 70
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              },
+              {
+                "color": "#EAB839",
+                "value": 25
+              },
+              {
+                "color": "green",
+                "value": 49.9998
+              },
+              {
+                "color": "#EF843C",
+                "value": 75
+              }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 188
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "auto"
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 6,
+        "x": 0,
+        "y": 67
+      },
+      "id": 220,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 10,
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Mean"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_350",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT mean(\"AC_Source:3Ph Active power\")/last(\"DG Nominal Power\")/10 FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0 AND \"DG Nominal Power\">0 AND $timeFilter GROUP BY time($g_interval),site fill(null) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "DG Nominal Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "DG Load (%)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Field": "Site"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 90
+          },
+          "decimals": 0,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 171
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 4,
+        "x": 6,
+        "y": 67
+      },
+      "id": 242,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "measurement": "IHS_350",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"DG Nominal Power\")/10 FROM /$Sites2/ WHERE $timeFilter GROUP BY time($g_interval),site fill(null) limit 2 tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "DG Nominal Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "DG Nom.Capacity (kW)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "includeTimeField": false,
+            "mode": "seriesToRows",
+            "reducers": [
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Field": "Site",
+              "Mean": "",
+              "Min": ""
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "color-background-solid",
+            "inspect": false,
+            "width": 70
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              },
+              {
+                "color": "red",
+                "value": 11.8
+              },
+              {
+                "color": "green",
+                "value": 13.8
+              },
+              {
+                "color": "yellow",
+                "value": 14.5
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Site"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 188
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "auto"
+              },
+              {
+                "id": "unit",
+                "value": "none"
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 6,
+        "x": 10,
+        "y": 67
+      },
+      "id": 280,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 10,
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Last *"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_350",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"Battery Voltage Genset\")/10 FROM /$Sites2/ WHERE $timeFilter GROUP BY time($g_interval),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "DG Nominal Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "DG Batt. (V)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "min",
+              "max",
+              "lastNotNull"
+            ]
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {},
+            "indexByName": {},
+            "renameByName": {
+              "Field": "Site"
+            }
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "datasource",
+        "uid": "-- Mixed --"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 2,
+          "mappings": [],
+          "max": 100,
+          "min": 1,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 3,
+        "w": 4,
+        "x": 16,
+        "y": 67
+      },
+      "id": 262,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "text": {},
+        "textMode": "auto"
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "$m AC",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "1d"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "/.*/",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT 1000*mean(\"rate\") FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m))/mean(\"AC_Source:3Ph Active power\") as \"rate\" FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0  AND $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"<10000 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. kWh/liter",
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Avg",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            },
+            "replaceFields": true
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "kWh/liter",
+            "binary": {
+              "left": "1",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "Avg"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "id": "reduce",
+          "options": {
+            "reducers": [
+              "min",
+              "mean",
+              "max"
+            ]
+          }
+        }
+      ],
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 4,
+        "x": 20,
+        "y": 67
+      },
+      "id": 281,
+      "targets": [
+        {
+          "alias": "$m",
+          "query": "SELECT 100*mean(\"ACavailability\") FROM (SELECT last(\"Rectifier Major Radio\")-1 AS \"ACavailability\" FROM /$Sites2$/ WHERE $timeFilter GROUP BY time(1m) fill(none)) WHERE $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "calculateField",
+          "options": {
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "mxswat-separator-panel"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "bars",
+            "fillOpacity": 70,
+            "gradientMode": "none",
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "auto",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "none"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "decimals": 1,
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Avg."
+            },
+            "properties": [
+              {
+                "id": "color",
+                "value": {
+                  "fixedColor": "dark-yellow",
+                  "mode": "fixed"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 4,
+        "x": 16,
+        "y": 70
+      },
+      "id": 265,
+      "options": {
+        "legend": {
+          "calcs": [
+            "min",
+            "mean",
+            "max"
+          ],
+          "displayMode": "table",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "pluginVersion": "8.2.2",
+      "targets": [
+        {
+          "alias": "$m",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_302_EATON",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT 1000*mean(\"rate\") FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m))/mean(\"AC_Source:3Ph Active power\") as \"rate\" FROM /$Sites2/ WHERE \"AC_Source:3Ph Active power\">0  AND $timeFilter GROUP BY time(1h) fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"<10000 AND $timeFilter GROUP BY time($g_interval) fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "Bus Voltage"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Avg. kWh/liter",
+      "transformations": [
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Avg.",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "mean"
+            },
+            "replaceFields": true
+          }
+        },
+        {
+          "id": "calculateField",
+          "options": {
+            "alias": "Avg.",
+            "binary": {
+              "left": "1",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "Avg."
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": true
+          }
+        }
+      ],
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "continuous-GrYlRd"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "filterable": false,
+            "inspect": false,
+            "width": 150
+          },
+          "decimals": 0,
+          "links": [],
+          "mappings": [],
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 154
+              },
+              {
+                "id": "custom.displayMode",
+                "value": "auto"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Total"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 77
+      },
+      "id": 212,
+      "links": [],
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Time"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"Fuel Sensor INTEGER\") / 10 FROM /^$Sites2/ WHERE $timeFilter GROUP BY time($g_interval),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "Site Fuel Levels (l)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "calculateField",
+          "options": {
+            "alias": "IHS_359_Enatel",
+            "binary": {
+              "left": "IHS_359_ENATEL",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "10"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "disabled": true,
+          "id": "calculateField",
+          "options": {
+            "alias": "Total",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": false
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "IHS_359_ENATEL": true
+            },
+            "indexByName": {
+              "IHS_110_EATON": 16,
+              "IHS_1284_EATON": 17,
+              "IHS_1376": 1,
+              "IHS_1921_EATON": 18,
+              "IHS_301_EATON": 19,
+              "IHS_302_EATON": 20,
+              "IHS_305_EATON": 21,
+              "IHS_308_EATON": 22,
+              "IHS_312_EATON": 23,
+              "IHS_313_EATON": 24,
+              "IHS_314_EATON": 25,
+              "IHS_321_EATON": 26,
+              "IHS_322_EATON": 27,
+              "IHS_323_EATON": 28,
+              "IHS_325_EATON": 29,
+              "IHS_326_EATON": 30,
+              "IHS_327_EATON": 31,
+              "IHS_328_EATON": 32,
+              "IHS_334_EATON": 33,
+              "IHS_335_EATON": 34,
+              "IHS_338_EATON": 35,
+              "IHS_341_EATON": 36,
+              "IHS_342_EATON": 37,
+              "IHS_345_EATON": 38,
+              "IHS_346_EATON": 39,
+              "IHS_350_EATON": 40,
+              "IHS_353_EATON": 41,
+              "IHS_359_ENATEL": 42,
+              "IHS_359_Enatel": 43,
+              "IHS_362_EATON": 44,
+              "IHS_368_EATON": 45,
+              "IHS_373_EATON": 46,
+              "IHS_376": 2,
+              "IHS_380": 3,
+              "IHS_384_EATON": 47,
+              "IHS_387_EATON": 48,
+              "IHS_4078": 4,
+              "IHS_4109_EATON": 49,
+              "IHS_4157_EATON": 50,
+              "IHS_4158_EATON": 51,
+              "IHS_4162_EATON": 52,
+              "IHS_4168_EATON": 53,
+              "IHS_4169_EATON": 54,
+              "IHS_4172_EATON": 55,
+              "IHS_4393_EATON": 56,
+              "IHS_4490_EATON": 57,
+              "IHS_4504_EATON": 58,
+              "IHS_4544_ENATEL": 59,
+              "IHS_4574_EATON": 60,
+              "IHS_4598_EATON": 61,
+              "IHS_4656_EATON": 62,
+              "IHS_4657_EATON": 63,
+              "IHS_4674_EATON": 64,
+              "IHS_4688_EATON": 65,
+              "IHS_4690_EATON": 66,
+              "IHS_4693_EATON": 67,
+              "IHS_4768": 5,
+              "IHS_4796_EATON": 68,
+              "IHS_4884_EATON": 69,
+              "IHS_4917_EATON": 70,
+              "IHS_4944_EATON": 71,
+              "IHS_5989_EATON": 72,
+              "IHS_5995_EATON": 73,
+              "IHS_5996_EATON": 74,
+              "IHS_5999_EATON": 75,
+              "IHS_801_EATON": 76,
+              "IHS_804": 6,
+              "IHS_806_ENATEL": 77,
+              "IHS_818_EATON": 78,
+              "IHS_819": 7,
+              "IHS_821_EATON": 79,
+              "IHS_822_EATON": 80,
+              "IHS_824_EATON": 81,
+              "IHS_826_EATON": 82,
+              "IHS_827_EATON": 83,
+              "IHS_832_EATON": 84,
+              "IHS_836": 8,
+              "IHS_837": 9,
+              "IHS_838_EATON": 85,
+              "IHS_840_EATON": 86,
+              "IHS_845_EATON": 87,
+              "IHS_847_EATON": 88,
+              "IHS_859": 10,
+              "IHS_861": 11,
+              "IHS_867_EATON": 89,
+              "IHS_869_EATON": 90,
+              "IHS_873_EATON": 91,
+              "IHS_879_EATON": 92,
+              "IHS_881": 12,
+              "IHS_889_EATON": 93,
+              "IHS_891": 13,
+              "IHS_895": 14,
+              "IHS_897": 15,
+              "Time": 0,
+              "Total": 94
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "displayMode": "auto",
+            "inspect": false
+          },
+          "decimals": 0,
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 87
+      },
+      "hideTimeOverride": true,
+      "id": 285,
+      "links": [],
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": true,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT 24*mean(\"rate\")/10 FROM (SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - difference(last(\"Fuel Sensor INTEGER\")) - non_negative_derivative(last(\"Theft Amount\"),6m)) as \"rate\" FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h),site fill(none) tz('Asia/Kuwait')) WHERE \"rate\">0 AND \"rate\"< 100 AND $timeFilter GROUP BY time(1d),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": true,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT first(\"Fuel Sensor INTEGER\")/10-last(\"Fuel Sensor INTEGER\") /10 -max(\"Refuel Amount\")/10+max(\"Theft Amount\")/10 FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1d),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "B",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": true,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT (non_negative_derivative(last(\"Refuel Amount\"),6m) - non_negative_derivative(last(\"Theft Amount\"),6m)) FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1h),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "C",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "[[tag_site]] first",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": true,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT first(\"Fuel Sensor INTEGER\")/10 FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1d),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "D",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "[[tag_site]] last",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": true,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT last(\"Fuel Sensor INTEGER\") /10 FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1d),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "E",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "[[tag_site]] refuel",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": true,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT max(\"Refuel Amount\") /10 FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1d),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "F",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        },
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "none"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_1754",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT first(\"Fuel Sensor INTEGER\") /10 + max(\"Refuel Amount\") /10 + min(\"Refuel Amount\")/10 - max(\"Theft Amount\") /10 - min(\"Theft Amount\")/10 - last(\"Fuel Sensor INTEGER\")/10 FROM /$Sites2/ WHERE $timeFilter GROUP BY time(1d),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "G",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "AC_Source:3Ph Active power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "last"
+              },
+              {
+                "params": [
+                  " / 100"
+                ],
+                "type": "math"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "timeShift": "1d/d",
+      "title": "Site Fuel Consumed In last 24h(l)",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "calculateField",
+          "options": {
+            "alias": "IHS_359_Enatel",
+            "binary": {
+              "left": "IHS_359_ENATEL",
+              "operator": "/",
+              "reducer": "sum",
+              "right": "10"
+            },
+            "mode": "binary",
+            "reduce": {
+              "reducer": "sum"
+            }
+          }
+        },
+        {
+          "disabled": true,
+          "id": "calculateField",
+          "options": {
+            "alias": "Total",
+            "mode": "reduceRow",
+            "reduce": {
+              "reducer": "sum"
+            },
+            "replaceFields": false
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "IHS_359_ENATEL": true
+            },
+            "indexByName": {
+              "IHS_110_EATON": 16,
+              "IHS_1284_EATON": 17,
+              "IHS_1376": 1,
+              "IHS_1921_EATON": 18,
+              "IHS_301_EATON": 19,
+              "IHS_302_EATON": 20,
+              "IHS_305_EATON": 21,
+              "IHS_308_EATON": 22,
+              "IHS_312_EATON": 23,
+              "IHS_313_EATON": 24,
+              "IHS_314_EATON": 25,
+              "IHS_321_EATON": 26,
+              "IHS_322_EATON": 27,
+              "IHS_323_EATON": 28,
+              "IHS_325_EATON": 29,
+              "IHS_326_EATON": 30,
+              "IHS_327_EATON": 31,
+              "IHS_328_EATON": 32,
+              "IHS_334_EATON": 33,
+              "IHS_335_EATON": 34,
+              "IHS_338_EATON": 35,
+              "IHS_341_EATON": 36,
+              "IHS_342_EATON": 37,
+              "IHS_345_EATON": 38,
+              "IHS_346_EATON": 39,
+              "IHS_350_EATON": 40,
+              "IHS_353_EATON": 41,
+              "IHS_359_ENATEL": 42,
+              "IHS_359_Enatel": 43,
+              "IHS_362_EATON": 44,
+              "IHS_368_EATON": 45,
+              "IHS_373_EATON": 46,
+              "IHS_376": 2,
+              "IHS_380": 3,
+              "IHS_384_EATON": 47,
+              "IHS_387_EATON": 48,
+              "IHS_4078": 4,
+              "IHS_4109_EATON": 49,
+              "IHS_4157_EATON": 50,
+              "IHS_4158_EATON": 51,
+              "IHS_4162_EATON": 52,
+              "IHS_4168_EATON": 53,
+              "IHS_4169_EATON": 54,
+              "IHS_4172_EATON": 55,
+              "IHS_4393_EATON": 56,
+              "IHS_4490_EATON": 57,
+              "IHS_4504_EATON": 58,
+              "IHS_4544_ENATEL": 59,
+              "IHS_4574_EATON": 60,
+              "IHS_4598_EATON": 61,
+              "IHS_4656_EATON": 62,
+              "IHS_4657_EATON": 63,
+              "IHS_4674_EATON": 64,
+              "IHS_4688_EATON": 65,
+              "IHS_4690_EATON": 66,
+              "IHS_4693_EATON": 67,
+              "IHS_4768": 5,
+              "IHS_4796_EATON": 68,
+              "IHS_4884_EATON": 69,
+              "IHS_4917_EATON": 70,
+              "IHS_4944_EATON": 71,
+              "IHS_5989_EATON": 72,
+              "IHS_5995_EATON": 73,
+              "IHS_5996_EATON": 74,
+              "IHS_5999_EATON": 75,
+              "IHS_801_EATON": 76,
+              "IHS_804": 6,
+              "IHS_806_ENATEL": 77,
+              "IHS_818_EATON": 78,
+              "IHS_819": 7,
+              "IHS_821_EATON": 79,
+              "IHS_822_EATON": 80,
+              "IHS_824_EATON": 81,
+              "IHS_826_EATON": 82,
+              "IHS_827_EATON": 83,
+              "IHS_832_EATON": 84,
+              "IHS_836": 8,
+              "IHS_837": 9,
+              "IHS_838_EATON": 85,
+              "IHS_840_EATON": 86,
+              "IHS_845_EATON": 87,
+              "IHS_847_EATON": 88,
+              "IHS_859": 10,
+              "IHS_861": 11,
+              "IHS_867_EATON": 89,
+              "IHS_869_EATON": 90,
+              "IHS_873_EATON": 91,
+              "IHS_879_EATON": 92,
+              "IHS_881": 12,
+              "IHS_889_EATON": 93,
+              "IHS_891": 13,
+              "IHS_895": 14,
+              "IHS_897": 15,
+              "Time": 0,
+              "Total": 94
+            },
+            "renameByName": {}
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 130
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 97
+      },
+      "id": 282,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 10,
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Metric\\Time"
+          }
+        ]
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_350",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT difference(last(\"Genset1 Runhours\")) FROM /^$Sites2/ WHERE $timeFilter GROUP BY time(1d),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "DG Nominal Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "DG1 Runtime/Day",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "disabled": true,
+          "id": "seriesToRows",
+          "options": {}
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "concatenate",
+          "options": {}
+        },
+        {
+          "disabled": true,
+          "id": "groupingToMatrix",
+          "options": {
+            "columnField": "Time",
+            "rowField": "Metric",
+            "valueField": "Value"
+          }
+        }
+      ],
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "influxdb",
+        "uid": "VC00b0h7z"
+      },
+      "description": "",
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "center",
+            "displayMode": "auto",
+            "inspect": false,
+            "width": 130
+          },
+          "decimals": 1,
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red"
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Time"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 107
+      },
+      "id": 283,
+      "options": {
+        "footer": {
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "frameIndex": 10,
+        "showHeader": true,
+        "sortBy": []
+      },
+      "pluginVersion": "8.5.2",
+      "targets": [
+        {
+          "alias": "[[tag_site]]",
+          "datasource": {
+            "type": "influxdb",
+            "uid": "VC00b0h7z"
+          },
+          "groupBy": [
+            {
+              "params": [
+                "$__interval"
+              ],
+              "type": "time"
+            },
+            {
+              "params": [
+                "null"
+              ],
+              "type": "fill"
+            }
+          ],
+          "hide": false,
+          "measurement": "IHS_350",
+          "orderByTime": "ASC",
+          "policy": "default",
+          "query": "SELECT difference(last(\"Genset2 Runhours\")) FROM /^$Sites2/ WHERE $timeFilter GROUP BY time(1d),site fill(none) tz('Asia/Kuwait')",
+          "rawQuery": true,
+          "refId": "A",
+          "resultFormat": "time_series",
+          "select": [
+            [
+              {
+                "params": [
+                  "DG Nominal Power"
+                ],
+                "type": "field"
+              },
+              {
+                "params": [],
+                "type": "mean"
+              }
+            ]
+          ],
+          "tags": []
+        }
+      ],
+      "title": "DG2 Runtime/Day",
+      "transformations": [
+        {
+          "disabled": true,
+          "id": "renameByRegex",
+          "options": {
+            "regex": "IHS_",
+            "renamePattern": ""
+          }
+        },
+        {
+          "disabled": true,
+          "id": "seriesToRows",
+          "options": {}
+        },
+        {
+          "id": "seriesToColumns",
+          "options": {
+            "byField": "Time"
+          }
+        },
+        {
+          "disabled": true,
+          "id": "concatenate",
+          "options": {}
+        },
+        {
+          "disabled": true,
+          "id": "groupingToMatrix",
+          "options": {
+            "columnField": "Time",
+            "rowField": "Metric",
+            "valueField": "Value"
+          }
+        }
+      ],
+      "type": "table"
+    }
+  ],
+  "refresh": "",
+  "schemaVersion": 36,
+  "style": "dark",
+  "tags": [],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW MEASUREMENTS WITH MEASUREMENT =~ /^IHS_[1-9][0-9][-,0-9]*[0-9]$/",
+        "hide": 2,
+        "includeAll": true,
+        "label": "Sites",
+        "multi": true,
+        "name": "Sites",
+        "options": [],
+        "query": "SHOW MEASUREMENTS WITH MEASUREMENT =~ /^IHS_[1-9][0-9][-,0-9]*[0-9]$/",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "tagValuesQuery": "",
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW MEASUREMENTS WITH MEASUREMENT =~ /^IHS_[1-9][0-9][-,0-9]*[0-9]_EATON|Huawei|ELTEK|ENATEL|POWERONE$/",
+        "hide": 2,
+        "includeAll": true,
+        "label": "Rectifiers",
+        "multi": true,
+        "name": "Rectifiers",
+        "options": [],
+        "query": "SHOW MEASUREMENTS WITH MEASUREMENT =~ /^IHS_[1-9][0-9][-,0-9]*[0-9]_EATON|Huawei|ELTEK|ENATEL|POWERONE$/",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "tagValuesQuery": "",
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW TAG VALUES WITH KEY = \"owned\"",
+        "description": "Select one or more site power source categories",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Owned",
+        "multi": true,
+        "name": "owned",
+        "options": [],
+        "query": "SHOW TAG VALUES WITH KEY = \"owned\"",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW TAG VALUES WITH KEY = \"gov\"",
+        "description": "Select one or more site power source categories",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Gov",
+        "multi": true,
+        "name": "gov",
+        "options": [],
+        "query": "SHOW TAG VALUES WITH KEY = \"gov\"",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW TAG VALUES WITH KEY = \"site_type\"",
+        "description": "Select one or more site power source categories",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Site Type",
+        "multi": true,
+        "name": "site_type",
+        "options": [],
+        "query": "SHOW TAG VALUES WITH KEY = \"site_type\"",
+        "refresh": 1,
+        "regex": "/.*(GRD|Monopole|RT|Rooftop Guyed Mast|Self Supported|Camouflage|Stub Tower|Free Standing Pole|Guyed Supported)/",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW TAG VALUES WITH KEY = \"site_severity\"",
+        "description": "Select one or more site severities",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Severity",
+        "multi": true,
+        "name": "severity",
+        "options": [],
+        "query": "SHOW TAG VALUES WITH KEY = \"site_severity\"",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "Dual DGs",
+            "MEW & Standby DG",
+            "Single DG"
+          ],
+          "value": [
+            "Dual DGs",
+            "MEW & Standby DG",
+            "Single DG"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW TAG VALUES WITH KEY = \"power_source\"",
+        "description": "Select one or more site power source categories",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Power Source",
+        "multi": true,
+        "name": "power_source",
+        "options": [],
+        "query": "SHOW TAG VALUES WITH KEY = \"power_source\"",
+        "refresh": 1,
+        "regex": "/.*(Dual DGs|^MEW.*|Single DG)/",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW MEASUREMENTS WITH MEASUREMENT =~ /^IHS_[1-9][0-9][-,0-9]*[0-9]$/ WHERE \"gov\" =~ /^$gov$/ AND \"owned\" =~ /^$owned$/ AND \"site_severity\" =~ /^$severity$/ AND \"site_type\" =~ /^$site_type$/ AND \"power_source\" =~ /^$power_source$/ ",
+        "description": "Select one or more sites based on filters",
+        "hide": 0,
+        "includeAll": true,
+        "label": "Site List",
+        "multi": true,
+        "name": "Sites2",
+        "options": [],
+        "query": "SHOW MEASUREMENTS WITH MEASUREMENT =~ /^IHS_[1-9][0-9][-,0-9]*[0-9]$/ WHERE \"gov\" =~ /^$gov$/ AND \"owned\" =~ /^$owned$/ AND \"site_severity\" =~ /^$severity$/ AND \"site_type\" =~ /^$site_type$/ AND \"power_source\" =~ /^$power_source$/ ",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": false,
+          "text": "2025-10-21",
+          "value": "2025-10-21"
+        },
+        "datasource": {
+          "type": "influxdb",
+          "uid": "VC00b0h7z"
+        },
+        "definition": "SHOW DIAGNOSTICS",
+        "hide": 2,
+        "includeAll": false,
+        "multi": false,
+        "name": "date",
+        "options": [],
+        "query": "SHOW DIAGNOSTICS",
+        "refresh": 1,
+        "regex": "/([0-9]{4}[-]{1}[0-9]{2}[-]{1}[0-9]{2})/",
+        "skipUrlSync": false,
+        "sort": 0,
+        "type": "query"
+      },
+      {
+        "auto": true,
+        "auto_count": 30,
+        "auto_min": "1h",
+        "current": {
+          "selected": false,
+          "text": "1d",
+          "value": "1d"
+        },
+        "hide": 0,
+        "label": "Grouping Interval",
+        "name": "g_interval",
+        "options": [
+          {
+            "selected": false,
+            "text": "auto",
+            "value": "$__auto_interval_g_interval"
+          },
+          {
+            "selected": false,
+            "text": "1m",
+            "value": "1m"
+          },
+          {
+            "selected": false,
+            "text": "5m",
+            "value": "5m"
+          },
+          {
+            "selected": false,
+            "text": "15m",
+            "value": "15m"
+          },
+          {
+            "selected": false,
+            "text": "30m",
+            "value": "30m"
+          },
+          {
+            "selected": false,
+            "text": "1h",
+            "value": "1h"
+          },
+          {
+            "selected": false,
+            "text": "4h",
+            "value": "4h"
+          },
+          {
+            "selected": false,
+            "text": "6h",
+            "value": "6h"
+          },
+          {
+            "selected": false,
+            "text": "12h",
+            "value": "12h"
+          },
+          {
+            "selected": true,
+            "text": "1d",
+            "value": "1d"
+          },
+          {
+            "selected": false,
+            "text": "1w",
+            "value": "1w"
+          },
+          {
+            "selected": false,
+            "text": "30d",
+            "value": "30d"
+          }
+        ],
+        "query": "1m,5m,15m,30m,1h,4h,6h,12h,1d,1w,30d",
+        "queryValue": "",
+        "refresh": 2,
+        "skipUrlSync": false,
+        "type": "interval"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-7d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "DG and Fuel Dashboard",
+  "uid": "XScVRnT4k",
+  "version": 13,
+  "weekStart": ""
+}

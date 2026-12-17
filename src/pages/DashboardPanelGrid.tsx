@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Alert, Button, Icon, Modal, Tooltip } from '@grafana/ui';
-import { canCombineSiteLayouts, measurementRowRange, reconcilePanelOrder, sensorLayoutRange } from './dashboard-layout';
+import { canCombineSiteLayouts, measurementRowRange, reconcilePanelOrder, sensorLayoutRange, siteStatusPanelIds } from './dashboard-layout';
 import type { PanelInformation } from './panel-information';
 import './dashboard-panel-grid.css';
 
@@ -179,10 +179,12 @@ export function DashboardPanelGrid({ panels, storageKey, globalView = false }: {
   };
   const items: React.ReactNode[] = [];
   const summaryIds = visibleOrder.filter(id => panelById.get(id)?.rowGroup === 'summary');
-  const contentOrder = visibleOrder.filter(id => panelById.get(id)?.rowGroup !== 'summary');
+  const siteStatusIds = panelById.has('site-map') ? siteStatusPanelIds(visibleOrder, panelById) : [];
+  const siteStatusSet = new Set(siteStatusIds);
+  const contentOrder = visibleOrder.filter(id => panelById.get(id)?.rowGroup !== 'summary' && !siteStatusSet.has(id));
   const sensorRange = sensorLayoutRange(contentOrder, panelById, layout.sizes);
   const measurementRange = measurementRowRange(contentOrder, panelById, layout.sizes);
-  const combineSiteLayouts = canCombineSiteLayouts(measurementRange, sensorRange);
+  const combineSiteLayouts = !panelById.has('site-map') && canCombineSiteLayouts(measurementRange, sensorRange);
   const mapThenSummary = contentOrder[0] === 'global-globe' && contentOrder[1] === 'global-attention';
   const summaryRow = summaryIds.length > 0
     ? <div className="sb-summary-row" key={`summary-${summaryIds.join('-')}`}>{summaryIds
@@ -200,6 +202,19 @@ export function DashboardPanelGrid({ panels, storageKey, globalView = false }: {
     }
     if (mapThenSummary && index === 2 && summaryRow) {
       items.push(summaryRow);
+    }
+    if (contentOrder[index] === 'site-map' && siteStatusIds.length > 0) {
+      items.push(<div className="sb-site-map-status-layout" key="site-map-status">
+        {renderPanel('site-map')}
+        <aside className="sb-site-status-panel">
+          <div className="sb-sensor-sidebar-heading">Status sensors</div>
+          <div className="sb-site-status-list" role="region" aria-label="Status sensors" tabIndex={0}>
+            {siteStatusIds.map(renderPanel)}
+          </div>
+        </aside>
+      </div>);
+      index++;
+      continue;
     }
     const chartPanel = panelById.get(contentOrder[index]);
     // Full-width panels must be handled before chart rows. A panel can be both

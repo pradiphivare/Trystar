@@ -1,6 +1,13 @@
 type SensorGroup = 'stat' | 'chart' | 'visual';
 type GroupablePanel = { group?: SensorGroup };
 
+export function siteStatusPanelIds(
+  order: string[],
+  panels: ReadonlyMap<string, GroupablePanel>
+): string[] {
+  return order.filter(id => panels.get(id)?.group === 'stat');
+}
+
 export function orderGlobalPanels<T extends { id: string }>(panels: T[]): T[] {
   const order = [
     'total-fuel', 'average-fuel', 'power-draw', 'power-factor', 'power-reporting', 'ac-availability',
